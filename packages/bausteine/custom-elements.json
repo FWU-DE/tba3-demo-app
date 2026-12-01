@@ -1,0 +1,3375 @@
+{
+  "schemaVersion": "2.1.0",
+  "readme": "README.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/kompetenzstufen-leiste.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "KompetenzstufenLeisteElement",
+          "tagName": "tba3-kompetenzstufen-leiste",
+          "customElement": true,
+          "summary": "Kompetenzstufen-Leiste",
+          "description": "Kompetenzstufen-Leiste — Wie verteilt sich eine Gruppe über die Kompetenzstufen? Gestapelt, mit dem Mindeststandard als Marke und einer Farbskala, die die Ordnung der Stufen trägt statt sie zu verwischen. — Daten aus: /groups/{id}/competence-levels",
+          "members": [
+            {
+              "kind": "field",
+              "name": "rows",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ label, total?, fair?, levels: [{ nameShort, pct, color? }] }]"
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "domain",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            }
+          ],
+          "events": [
+            {
+              "name": "stufe-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "stufe-betreten",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "stufe-verlassen",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-raster",
+              "description": "Vorgabe hell: #ededed, dunkel: #2c3038"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-stufe-1",
+              "description": "Vorgabe hell: #cf3f3f, dunkel: #f07070"
+            },
+            {
+              "name": "--tba3-stufe-2",
+              "description": "Vorgabe hell: #e8833a, dunkel: #f0a15e"
+            },
+            {
+              "name": "--tba3-stufe-3",
+              "description": "Vorgabe hell: #d9b23a, dunkel: #e8c65e"
+            },
+            {
+              "name": "--tba3-stufe-4",
+              "description": "Vorgabe hell: #4a9e5c, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-stufe-5",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #4da86a"
+            },
+            {
+              "name": "--tba3-stufe-1-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-2-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-3-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-4-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-5-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "KompetenzstufenLeisteElement",
+          "declaration": {
+            "name": "KompetenzstufenLeisteElement",
+            "module": "webcomponents/kompetenzstufen-leiste.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-kompetenzstufen-leiste",
+          "declaration": {
+            "name": "KompetenzstufenLeisteElement",
+            "module": "webcomponents/kompetenzstufen-leiste.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/aufgaben-tabelle.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "AufgabenTabelleElement",
+          "tagName": "tba3-aufgaben-tabelle",
+          "customElement": true,
+          "summary": "Aufgaben-Tabelle",
+          "description": "Aufgaben-Tabelle — Welche Aufgaben sind auffällig? Die Lösungshäufigkeit der Gruppe gegen den Referenzbereich, sortierbar — die Abweichung ist die Information, nicht der absolute Wert. — Daten aus: /groups/{id}/items",
+          "members": [
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ label, level, exercise?, actual, expected? }]"
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "sortierung",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"position\"",
+              "description": "Spaltenkennung, nach der sortiert wird."
+            },
+            {
+              "kind": "field",
+              "name": "richtung",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"auf\"",
+              "description": "'auf' | 'ab'"
+            }
+          ],
+          "events": [
+            {
+              "name": "sortiert",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "aufgabe-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-mono",
+              "description": "Vorgabe: ui-monospace, SFMono-Regular, Menlo, monospace"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-text-invers",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-hervorhebung",
+              "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
+            },
+            {
+              "name": "--tba3-stufe-1",
+              "description": "Vorgabe hell: #cf3f3f, dunkel: #f07070"
+            },
+            {
+              "name": "--tba3-stufe-2",
+              "description": "Vorgabe hell: #e8833a, dunkel: #f0a15e"
+            },
+            {
+              "name": "--tba3-stufe-3",
+              "description": "Vorgabe hell: #d9b23a, dunkel: #e8c65e"
+            },
+            {
+              "name": "--tba3-stufe-4",
+              "description": "Vorgabe hell: #4a9e5c, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-stufe-5",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #4da86a"
+            },
+            {
+              "name": "--tba3-stufe-1-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-2-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-3-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-4-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-5-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-farbe-ueber",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-farbe-unter",
+              "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AufgabenTabelleElement",
+          "declaration": {
+            "name": "AufgabenTabelleElement",
+            "module": "webcomponents/aufgaben-tabelle.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-aufgaben-tabelle",
+          "declaration": {
+            "name": "AufgabenTabelleElement",
+            "module": "webcomponents/aufgaben-tabelle.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/mittelwert-vergleich.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MittelwertVergleichElement",
+          "tagName": "tba3-mittelwert-vergleich",
+          "customElement": true,
+          "summary": "Mittelwert-Vergleich",
+          "description": "Mittelwert-Vergleich — Ein Wert je Bezugsgruppe auf einer gemeinsamen Skala, mit Unsicherheitsbereich. Kleine Kohorten sollen keine überdeutlichen Aussagen ergeben — der Bereich sagt, wie weit man dem Punkt trauen darf. — Daten aus: /groups, /schools, /states (items)",
+          "members": [
+            {
+              "kind": "field",
+              "name": "rows",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ label, mean, ciLow?, ciHigh?, n?, fair? }]"
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "domain",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "xLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Mittlere Lösungsquote\""
+            }
+          ],
+          "events": [
+            {
+              "name": "zeile-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-raster",
+              "description": "Vorgabe hell: #ededed, dunkel: #2c3038"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-text-invers",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MittelwertVergleichElement",
+          "declaration": {
+            "name": "MittelwertVergleichElement",
+            "module": "webcomponents/mittelwert-vergleich.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-mittelwert-vergleich",
+          "declaration": {
+            "name": "MittelwertVergleichElement",
+            "module": "webcomponents/mittelwert-vergleich.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/erwartet-tatsaechlich.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ErwartetTatsaechlichElement",
+          "tagName": "tba3-erwartet-tatsaechlich",
+          "customElement": true,
+          "summary": "Erwartete und tatsächliche Lösungsquote",
+          "description": "Erwartete und tatsächliche Lösungsquote — Dieselbe Frage als Bild: tatsächliche gegen erwartete Lösungsquote je Aufgabe. Was weit unter der Diagonalen liegt, ist schwerer gefallen als anderswo. — Daten aus: /groups/{id}/items",
+          "members": [
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ label, level, actual, expected }]"
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "domain",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "schwelle",
+              "type": {
+                "text": "number"
+              },
+              "default": "7",
+              "description": "Ab welcher Abweichung in Prozentpunkten eine Aufgabe auffällt."
+            }
+          ],
+          "events": [
+            {
+              "name": "aufgabe-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-mono",
+              "description": "Vorgabe: ui-monospace, SFMono-Regular, Menlo, monospace"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-raster",
+              "description": "Vorgabe hell: #ededed, dunkel: #2c3038"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-text-invers",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-stufe-1",
+              "description": "Vorgabe hell: #cf3f3f, dunkel: #f07070"
+            },
+            {
+              "name": "--tba3-stufe-2",
+              "description": "Vorgabe hell: #e8833a, dunkel: #f0a15e"
+            },
+            {
+              "name": "--tba3-stufe-3",
+              "description": "Vorgabe hell: #d9b23a, dunkel: #e8c65e"
+            },
+            {
+              "name": "--tba3-stufe-4",
+              "description": "Vorgabe hell: #4a9e5c, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-stufe-5",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #4da86a"
+            },
+            {
+              "name": "--tba3-stufe-1-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-2-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-3-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-4-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-5-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-farbe-ueber",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-farbe-im-rahmen",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-unter",
+              "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ErwartetTatsaechlichElement",
+          "declaration": {
+            "name": "ErwartetTatsaechlichElement",
+            "module": "webcomponents/erwartet-tatsaechlich.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-erwartet-tatsaechlich",
+          "declaration": {
+            "name": "ErwartetTatsaechlichElement",
+            "module": "webcomponents/erwartet-tatsaechlich.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/perzentilbaender.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PerzentilbaenderElement",
+          "tagName": "tba3-perzentilbaender",
+          "customElement": true,
+          "summary": "Perzentilbänder",
+          "description": "Perzentilbänder — Wo liegt der mittlere Bereich je Teilbereich — und wo darin steht eine einzelne Schüler:in? Zeigt Streuung statt nur Mittelwert. — Daten aus: /groups/{id}/aggregations",
+          "members": [
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ label, bandLeft, bandRight, studentScore? }]"
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "markerLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"einzelne Schüler:in\""
+            },
+            {
+              "kind": "field",
+              "name": "bandLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"mittlerer Bereich\""
+            },
+            {
+              "kind": "field",
+              "name": "xAxisLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Lösungsquote (%)\""
+            }
+          ],
+          "events": [
+            {
+              "name": "bereich-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-mono",
+              "description": "Vorgabe: ui-monospace, SFMono-Regular, Menlo, monospace"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-text-invers",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-band",
+              "description": "Vorgabe hell: rgba(90,155,210,0.50), dunkel: rgba(120,170,220,0.40)"
+            },
+            {
+              "name": "--tba3-band-kante",
+              "description": "Vorgabe hell: rgba(60,125,185,0.70), dunkel: rgba(140,185,230,0.60)"
+            },
+            {
+              "name": "--tba3-band-unten",
+              "description": "Vorgabe hell: rgba(251,146,60,0.28), dunkel: rgba(230,140,70,0.26)"
+            },
+            {
+              "name": "--tba3-band-oben",
+              "description": "Vorgabe hell: rgba(74,222,128,0.28), dunkel: rgba(90,200,130,0.26)"
+            },
+            {
+              "name": "--tba3-band-grund",
+              "description": "Vorgabe hell: #e8f2f9, dunkel: #1d2630"
+            },
+            {
+              "name": "--tba3-band-marker",
+              "description": "Vorgabe hell: #1e3a5f, dunkel: #cdd9e8"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PerzentilbaenderElement",
+          "declaration": {
+            "name": "PerzentilbaenderElement",
+            "module": "webcomponents/perzentilbaender.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-perzentilbaender",
+          "declaration": {
+            "name": "PerzentilbaenderElement",
+            "module": "webcomponents/perzentilbaender.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/schueler-tabelle.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SchuelerTabelleElement",
+          "tagName": "tba3-schueler-tabelle",
+          "customElement": true,
+          "summary": "Schüler-Tabelle",
+          "description": "Schüler-Tabelle — Lösungsanteile je Schüler:in und Teilbereich, sortierbar und auswählbar. Die Tabelle ist die ehrlichste Darstellung: sie verdichtet nichts und verschweigt nichts. — Daten aus: /groups/{id}/items?type=students",
+          "members": [
+            {
+              "kind": "field",
+              "name": "rows",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, name, gender?, absent?, absentMessage?, domains: { key: { pctCorrect, pctOmitted, pctIncorrect } } }]"
+            },
+            {
+              "kind": "field",
+              "name": "domains",
+              "type": {
+                "text": "array"
+              },
+              "default": "[{\"key\":\"total\",\"label\":\"Insgesamt\"},{\"key\":\"reading\",\"label\":\"Lesen\"},{\"key\":\"listening\",\"label\":\"Zuhören\"}]",
+              "description": "[{ key, label }] — welche Teilbereiche als Spalten erscheinen."
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "sortierung",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"total\"",
+              "description": "Teilbereichs-Schlüssel, nach dem sortiert wird, oder 'name'."
+            },
+            {
+              "kind": "field",
+              "name": "richtung",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"ab\"",
+              "description": "'auf' | 'ab'"
+            },
+            {
+              "kind": "field",
+              "name": "auswahl",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "Ausgewählte Zeilen-Kennungen."
+            },
+            {
+              "kind": "field",
+              "name": "auswaehlbar",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Auswahl überhaupt anbieten."
+            }
+          ],
+          "events": [
+            {
+              "name": "sortiert",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "schueler-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "auswahl-geaendert",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-hervorhebung",
+              "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
+            },
+            {
+              "name": "--tba3-farbe-unter",
+              "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SchuelerTabelleElement",
+          "declaration": {
+            "name": "SchuelerTabelleElement",
+            "module": "webcomponents/schueler-tabelle.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-schueler-tabelle",
+          "declaration": {
+            "name": "SchuelerTabelleElement",
+            "module": "webcomponents/schueler-tabelle.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/uebersichtskarten.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "UebersichtskartenElement",
+          "tagName": "tba3-uebersichtskarten",
+          "customElement": true,
+          "summary": "Übersichtskarten",
+          "description": "Übersichtskarten — Je Bereich eine Karte mit Ring, Kennzahl und aufklappbarem Detail. Die Zusammenfassung, die man aufklappen kann, statt der Zusammenfassung, der man glauben muss. — Daten aus: /groups/{id}/aggregations",
+          "members": [
+            {
+              "kind": "field",
+              "name": "karten",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, label, wert, einheit?, anteile: [{ label, wert, farbe? }], details?: [{ label, wert }] }]"
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "geoeffnet",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "Kennungen der aufgeklappten Karten."
+            },
+            {
+              "kind": "field",
+              "name": "spalten",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "Wie viele Karten nebeneinander passen sollen."
+            }
+          ],
+          "events": [
+            {
+              "name": "karte-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "karte-geoeffnet",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-stufe-1",
+              "description": "Vorgabe hell: #cf3f3f, dunkel: #f07070"
+            },
+            {
+              "name": "--tba3-stufe-2",
+              "description": "Vorgabe hell: #e8833a, dunkel: #f0a15e"
+            },
+            {
+              "name": "--tba3-stufe-3",
+              "description": "Vorgabe hell: #d9b23a, dunkel: #e8c65e"
+            },
+            {
+              "name": "--tba3-stufe-4",
+              "description": "Vorgabe hell: #4a9e5c, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-stufe-5",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #4da86a"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UebersichtskartenElement",
+          "declaration": {
+            "name": "UebersichtskartenElement",
+            "module": "webcomponents/uebersichtskarten.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-uebersichtskarten",
+          "declaration": {
+            "name": "UebersichtskartenElement",
+            "module": "webcomponents/uebersichtskarten.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/streudiagramm.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "StreudiagrammElement",
+          "tagName": "tba3-streudiagramm",
+          "customElement": true,
+          "summary": "Streudiagramm der Schüler:innen",
+          "description": "Streudiagramm der Schüler:innen — Schüler:innen als Punkte in zwei Dimensionen. Zeigt Gruppen und Ausreißer, die in Tabelle und Balken untergehen. — Daten aus: /groups/{id}/items?type=students",
+          "members": [
+            {
+              "kind": "field",
+              "name": "punkte",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, initialen?, name, x, y, details? }]"
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "xTitel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Kompetenzstufe\""
+            },
+            {
+              "kind": "field",
+              "name": "yTitel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Lösungsquote (%)\""
+            },
+            {
+              "kind": "field",
+              "name": "stufen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[\"I\",\"II\",\"III\",\"IV\",\"V\"]",
+              "description": "Stufen auf der X-Achse."
+            },
+            {
+              "kind": "field",
+              "name": "mittelwert",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "null",
+              "description": "Waagerechte Marke, etwa der Klassenmittelwert."
+            }
+          ],
+          "events": [
+            {
+              "name": "punkt-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "punkt-betreten",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "punkt-verlassen",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-stufe-1",
+              "description": "Vorgabe hell: #cf3f3f, dunkel: #f07070"
+            },
+            {
+              "name": "--tba3-stufe-2",
+              "description": "Vorgabe hell: #e8833a, dunkel: #f0a15e"
+            },
+            {
+              "name": "--tba3-stufe-3",
+              "description": "Vorgabe hell: #d9b23a, dunkel: #e8c65e"
+            },
+            {
+              "name": "--tba3-stufe-4",
+              "description": "Vorgabe hell: #4a9e5c, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-stufe-5",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #4da86a"
+            },
+            {
+              "name": "--tba3-stufe-1-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-2-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-3-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-4-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-5-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "StreudiagrammElement",
+          "declaration": {
+            "name": "StreudiagrammElement",
+            "module": "webcomponents/streudiagramm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-streudiagramm",
+          "declaration": {
+            "name": "StreudiagrammElement",
+            "module": "webcomponents/streudiagramm.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/bista-verteilung.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BistaVerteilungElement",
+          "tagName": "tba3-bista-verteilung",
+          "customElement": true,
+          "summary": "BISTA-Verteilung",
+          "description": "BISTA-Verteilung — Jede Schüler:in als eigene Marke auf einer durchgehenden Punkteskala, die Kompetenzstufen als Zonen darunter. Macht sichtbar, wie nah jemand an der nächsten Stufe steht — die Stufe allein sagt das nicht. — Daten aus: /groups/{id}/aggregations",
+          "members": [
+            {
+              "kind": "field",
+              "name": "schueler",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, name, initialen?, punkte }]"
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "punkteMax",
+              "type": {
+                "text": "number"
+              },
+              "default": "565"
+            },
+            {
+              "kind": "field",
+              "name": "punkteMin",
+              "type": {
+                "text": "number"
+              },
+              "default": "300"
+            },
+            {
+              "kind": "field",
+              "name": "zonen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[{\"id\":\"ks1\",\"label\":\"KS I\",\"von\":0,\"bis\":430},{\"id\":\"ks2\",\"label\":\"KS II\",\"von\":430,\"bis\":500},{\"id\":\"ks3\",\"label\":\"KS III\",\"von\":500,\"bis\":565}]",
+              "description": "[{ id, label, von, bis, farbe? }]"
+            },
+            {
+              "kind": "field",
+              "name": "mittelwert",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "null",
+              "description": "Waagerechte Marke, etwa der Mittelwert der Gruppe."
+            }
+          ],
+          "events": [
+            {
+              "name": "schueler-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "zone-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-stufe-1",
+              "description": "Vorgabe hell: #cf3f3f, dunkel: #f07070"
+            },
+            {
+              "name": "--tba3-stufe-2",
+              "description": "Vorgabe hell: #e8833a, dunkel: #f0a15e"
+            },
+            {
+              "name": "--tba3-stufe-3",
+              "description": "Vorgabe hell: #d9b23a, dunkel: #e8c65e"
+            },
+            {
+              "name": "--tba3-stufe-4",
+              "description": "Vorgabe hell: #4a9e5c, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-stufe-5",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #4da86a"
+            },
+            {
+              "name": "--tba3-stufe-1-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-2-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-3-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-4-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-5-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "BistaVerteilungElement",
+          "declaration": {
+            "name": "BistaVerteilungElement",
+            "module": "webcomponents/bista-verteilung.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-bista-verteilung",
+          "declaration": {
+            "name": "BistaVerteilungElement",
+            "module": "webcomponents/bista-verteilung.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/lernstands-verlauf.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "LernstandsVerlaufElement",
+          "tagName": "tba3-lernstands-verlauf",
+          "customElement": true,
+          "summary": "Lernstands-Verlauf",
+          "description": "Lernstands-Verlauf — Mehrere Erhebungen als Linie, mit Band und Vergleichslinie. Der einzige Baustein, der eine Entwicklung zeigen kann statt eines Zustands. — Daten aus: /groups/{id}/aggregations",
+          "members": [
+            {
+              "kind": "field",
+              "name": "punkte",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ label, mean, ciLow?, ciHigh?, n? }] — ein Eintrag je Erhebung."
+            },
+            {
+              "kind": "field",
+              "name": "vergleich",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "Optionaler Vergleich, gleiche Länge: [{ mean }] — etwa der faire Vergleich."
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "vergleichLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"fairer Vergleich\""
+            },
+            {
+              "kind": "field",
+              "name": "yTitel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Lösungsquote (%)\""
+            },
+            {
+              "kind": "field",
+              "name": "yMin",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "yMax",
+              "type": {
+                "text": "number"
+              },
+              "default": "100"
+            }
+          ],
+          "events": [
+            {
+              "name": "zeitpunkt-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LernstandsVerlaufElement",
+          "declaration": {
+            "name": "LernstandsVerlaufElement",
+            "module": "webcomponents/lernstands-verlauf.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-lernstands-verlauf",
+          "declaration": {
+            "name": "LernstandsVerlaufElement",
+            "module": "webcomponents/lernstands-verlauf.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/aufgaben-heatmap.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "AufgabenHeatmapElement",
+          "tagName": "tba3-aufgaben-heatmap",
+          "customElement": true,
+          "summary": "Aufgaben-Heatmap",
+          "description": "Aufgaben-Heatmap — Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung. Das Muster ist die Aussage: eine Zeile, die durchgehend kühl ist, betrifft alle; eine kühle Spalte betrifft eine Person. — Daten aus: /groups/{id}/items",
+          "members": [
+            {
+              "kind": "field",
+              "name": "zeilen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id?, label }] — die Zeilen, etwa Aufgaben."
+            },
+            {
+              "kind": "field",
+              "name": "spalten",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id?, label }] — die Spalten, etwa Gruppen."
+            },
+            {
+              "kind": "field",
+              "name": "werte",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ zeile, spalte, wert, erwartet? }] — wert und erwartet in Prozent."
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "spanne",
+              "type": {
+                "text": "number"
+              },
+              "default": "20",
+              "description": "Ab welcher Abweichung in Punkten die Farbe voll ausschlägt."
+            },
+            {
+              "kind": "field",
+              "name": "skala",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"abweichung\"",
+              "description": "'abweichung' färbt nach Erwartung, 'wert' nach roher Quote."
+            }
+          ],
+          "events": [
+            {
+              "name": "zelle-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-ueber",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-farbe-unter",
+              "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AufgabenHeatmapElement",
+          "declaration": {
+            "name": "AufgabenHeatmapElement",
+            "module": "webcomponents/aufgaben-heatmap.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-aufgaben-heatmap",
+          "declaration": {
+            "name": "AufgabenHeatmapElement",
+            "module": "webcomponents/aufgaben-heatmap.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/kennzahl-kachel.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "KennzahlKachelElement",
+          "tagName": "tba3-kennzahl-kachel",
+          "customElement": true,
+          "summary": "Kennzahl-Kachel",
+          "description": "Kennzahl-Kachel — Eine Zahl, ein Bezugswert, ein kleiner Verlauf. Der Einstieg in jede Übersicht — und die Stelle, an der am leichtesten gelogen wird, wenn der Bezugswert fehlt. — Daten aus: /groups/{id}/aggregations",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "wert",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "einheit",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"%\""
+            },
+            {
+              "kind": "field",
+              "name": "vergleich",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "null",
+              "description": "Woran gemessen wird — etwa der faire Vergleich."
+            },
+            {
+              "kind": "field",
+              "name": "vergleichLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"fairer Vergleich\""
+            },
+            {
+              "kind": "field",
+              "name": "verlauf",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "Frühere Werte, ältester zuerst — für den kleinen Verlauf."
+            },
+            {
+              "kind": "field",
+              "name": "schwelle",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "Ab welcher Abweichung die Kachel etwas behauptet."
+            },
+            {
+              "kind": "field",
+              "name": "hinweis",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "100"
+            }
+          ],
+          "events": [
+            {
+              "name": "kachel-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-ueber",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-farbe-unter",
+              "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "KennzahlKachelElement",
+          "declaration": {
+            "name": "KennzahlKachelElement",
+            "module": "webcomponents/kennzahl-kachel.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-kennzahl-kachel",
+          "declaration": {
+            "name": "KennzahlKachelElement",
+            "module": "webcomponents/kennzahl-kachel.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/kontextmerkmal-ring.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "KontextmerkmalRingElement",
+          "tagName": "tba3-kontextmerkmal-ring",
+          "customElement": true,
+          "summary": "Kontextmerkmal als Ring",
+          "description": "Kontextmerkmal als Ring — Ein kategoriales Merkmal der Gruppe — sozioökonomischer Status, Teilnahmequote, Geschlecht, Sprache zuhause — als Ring mit Legende, die Mitte trägt die Gesamtzahl oder die mittlere Kategorie. Ergebnisse ohne Zusammensetzung der Gruppe sind nicht einzuordnen; deshalb steht dieser Ring in der Schulrückmeldung viermal nebeneinander. — Daten aus: /groups/{id}/items?type=students",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "segmente",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ label, wert, farbe? }] — Anteile in beliebiger Einheit, es wird normiert."
+            },
+            {
+              "kind": "field",
+              "name": "mitte",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Was in der Mitte steht. Leer = die Summe der Segmente."
+            },
+            {
+              "kind": "field",
+              "name": "mitteLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Kleine Zeile unter der Mitte, etwa „Schul-Median\"."
+            },
+            {
+              "kind": "field",
+              "name": "geordnet",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Sind die Kategorien geordnet (A–E, Stufen)? Dann ist der Median sinnvoll."
+            }
+          ],
+          "events": [
+            {
+              "name": "segment-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-stufe-1",
+              "description": "Vorgabe hell: #cf3f3f, dunkel: #f07070"
+            },
+            {
+              "name": "--tba3-stufe-2",
+              "description": "Vorgabe hell: #e8833a, dunkel: #f0a15e"
+            },
+            {
+              "name": "--tba3-stufe-3",
+              "description": "Vorgabe hell: #d9b23a, dunkel: #e8c65e"
+            },
+            {
+              "name": "--tba3-stufe-4",
+              "description": "Vorgabe hell: #4a9e5c, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-stufe-5",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #4da86a"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "KontextmerkmalRingElement",
+          "declaration": {
+            "name": "KontextmerkmalRingElement",
+            "module": "webcomponents/kontextmerkmal-ring.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-kontextmerkmal-ring",
+          "declaration": {
+            "name": "KontextmerkmalRingElement",
+            "module": "webcomponents/kontextmerkmal-ring.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/standard-erreichung.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "StandardErreichungElement",
+          "tagName": "tba3-standard-erreichung",
+          "customElement": true,
+          "summary": "Standard-Erreichung",
+          "description": "Standard-Erreichung — Ein Prozentwert als Schlagzeile — wie viele erreichen den Mindeststandard —, darunter je Fach oder Domäne ein Balken. Die eine Zahl, nach der zuerst gefragt wird, mit der Aufschlüsselung direkt daneben, damit sie nicht allein stehen bleibt. — Daten aus: /groups/{id}/competence-levels",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Mindeststandard erreicht\""
+            },
+            {
+              "kind": "field",
+              "name": "zeilen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ label, wert, gesamt? }] — Wert in Prozent."
+            },
+            {
+              "kind": "field",
+              "name": "einheit",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"%\""
+            },
+            {
+              "kind": "field",
+              "name": "schwelle",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "description": "Ab welchem Abstand zum Gesamtwert eine Zeile auffällt."
+            },
+            {
+              "kind": "field",
+              "name": "wert",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "null",
+              "description": "Gesamtwert; leer = das gewichtete Mittel der Zeilen."
+            },
+            {
+              "kind": "field",
+              "name": "hinweis",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            }
+          ],
+          "events": [
+            {
+              "name": "zeile-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-ueber",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-farbe-unter",
+              "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "StandardErreichungElement",
+          "declaration": {
+            "name": "StandardErreichungElement",
+            "module": "webcomponents/standard-erreichung.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-standard-erreichung",
+          "declaration": {
+            "name": "StandardErreichungElement",
+            "module": "webcomponents/standard-erreichung.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/zeugnissaetze.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ZeugnissaetzeElement",
+          "tagName": "tba3-zeugnissaetze",
+          "customElement": true,
+          "summary": "Zeugnissätze",
+          "description": "Zeugnissätze — Aus den Ergebnissen formulierte Sätze zum Übernehmen und Abwandeln. Der Schritt, den eine Lehrkraft nach der Rückmeldung ohnehin tut — und der einzige Baustein hier, dessen Ausgabe Text ist und kein Bild. — Daten aus: /groups/{id}/competence-levels",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "saetze",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, vorlage, grundlage?, stufe?, wenn? }] `vorlage` darf Platzhalter in geschweiften Klammern tragen. `wenn` ist eine Bedingung über `werte` — fehlt sie, gilt der Satz immer."
+            },
+            {
+              "kind": "field",
+              "name": "werte",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "description": "Werte für die Platzhalter, etwa { name: 'Anna', stufe: 'III' }."
+            },
+            {
+              "kind": "field",
+              "name": "leerHinweis",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Zu dieser Auswahl gibt es keinen Satz.\"",
+              "description": "Anrede in der Ausgabe — nur zur Auswahl, der Baustein wertet sie nicht."
+            }
+          ],
+          "events": [
+            {
+              "name": "satz-kopiert",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ZeugnissaetzeElement",
+          "declaration": {
+            "name": "ZeugnissaetzeElement",
+            "module": "webcomponents/zeugnissaetze.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-zeugnissaetze",
+          "declaration": {
+            "name": "ZeugnissaetzeElement",
+            "module": "webcomponents/zeugnissaetze.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/lernverlauf-figuren.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "LernverlaufFigurenElement",
+          "tagName": "tba3-lernverlauf-figuren",
+          "customElement": true,
+          "summary": "Lernverlauf als Figuren",
+          "description": "Lernverlauf als Figuren — Jede Schüler:in als eigene Figur auf einer Fläche aus Messzeitpunkt und Fähigkeit, die Kompetenzstufen als benannte Zonen statt als Zahlen. In der Messwiederholung sind es Vögel, deren Art die Stufe trägt — eine Darstellung, die eine Drittklässlerin über sich selbst lesen kann. — Daten aus: mehrere Erhebungen je Schüler:in",
+          "members": [
+            {
+              "kind": "field",
+              "name": "zeitpunkte",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id?, label }] — die Messzeitpunkte, ältester zuerst."
+            },
+            {
+              "kind": "field",
+              "name": "zonen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ label, von, bis, farbe? }] — benannte Bänder, etwa Kompetenzstufen."
+            },
+            {
+              "kind": "field",
+              "name": "personen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, name, zeichen?, farbe?, werte: [{ zeitpunkt, wert }] }]"
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "yTitel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "100"
+            },
+            {
+              "kind": "field",
+              "name": "linien",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Verbindet die Punkte einer Person; ohne Linie ist der Verlauf nicht zu lesen."
+            }
+          ],
+          "events": [
+            {
+              "name": "person-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-raster",
+              "description": "Vorgabe hell: #ededed, dunkel: #2c3038"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-text-invers",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-stufe-1",
+              "description": "Vorgabe hell: #cf3f3f, dunkel: #f07070"
+            },
+            {
+              "name": "--tba3-stufe-2",
+              "description": "Vorgabe hell: #e8833a, dunkel: #f0a15e"
+            },
+            {
+              "name": "--tba3-stufe-3",
+              "description": "Vorgabe hell: #d9b23a, dunkel: #e8c65e"
+            },
+            {
+              "name": "--tba3-stufe-4",
+              "description": "Vorgabe hell: #4a9e5c, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-stufe-5",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #4da86a"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LernverlaufFigurenElement",
+          "declaration": {
+            "name": "LernverlaufFigurenElement",
+            "module": "webcomponents/lernverlauf-figuren.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-lernverlauf-figuren",
+          "declaration": {
+            "name": "LernverlaufFigurenElement",
+            "module": "webcomponents/lernverlauf-figuren.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/selbsteinschaetzung.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SelbsteinschaetzungElement",
+          "tagName": "tba3-selbsteinschaetzung",
+          "customElement": true,
+          "summary": "Selbsteinschätzung gegen Ergebnis",
+          "description": "Selbsteinschätzung gegen Ergebnis — Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwischen beidem ist pädagogisch oft der interessantere Befund als das Ergebnis allein — und sie taucht in keiner Ergebnisrückmeldung auf, die nur Ergebnisse kennt. — Daten aus: erhobene Selbsteinschätzung, nicht Teil der Schnittstelle",
+          "members": [
+            {
+              "kind": "field",
+              "name": "zeilen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ label, selbst, gemessen }] — beide Werte in Prozent."
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "selbstLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Selbsteinschätzung\""
+            },
+            {
+              "kind": "field",
+              "name": "gemessenLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Gemessen\""
+            },
+            {
+              "kind": "field",
+              "name": "schwelle",
+              "type": {
+                "text": "number"
+              },
+              "default": "15",
+              "description": "Ab welcher Lücke in Prozentpunkten eine Zeile auffällt."
+            },
+            {
+              "kind": "field",
+              "name": "xTitel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Anteil (%)\""
+            }
+          ],
+          "events": [
+            {
+              "name": "zeile-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-raster",
+              "description": "Vorgabe hell: #ededed, dunkel: #2c3038"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-ueber",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-farbe-unter",
+              "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SelbsteinschaetzungElement",
+          "declaration": {
+            "name": "SelbsteinschaetzungElement",
+            "module": "webcomponents/selbsteinschaetzung.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-selbsteinschaetzung",
+          "declaration": {
+            "name": "SelbsteinschaetzungElement",
+            "module": "webcomponents/selbsteinschaetzung.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/glossar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "GlossarElement",
+          "tagName": "tba3-glossar",
+          "customElement": true,
+          "summary": "Glossar mit Suche",
+          "description": "Glossar mit Suche — Die Fachbegriffe an einer Stelle, durchsuchbar, aus jeder Ansicht erreichbar. „Kompetenzstufe\", „fairer Vergleich\", „Lösungshäufigkeit\" sind für die Lesenden nicht selbsterklärend, und ein Tooltip beantwortet nur die Frage, die man an genau dieser Stelle stellt. — Daten aus: keine — datenunabhängig gehalten",
+          "members": [
+            {
+              "kind": "field",
+              "name": "eintraege",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id?, begriff, erklaerung, auch?: string[] }]"
+            },
+            {
+              "kind": "field",
+              "name": "suche",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Der aktuelle Suchtext — der Baustein hält ihn nicht selbst."
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "platzhalter",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Begriff suchen …\""
+            },
+            {
+              "kind": "field",
+              "name": "leerHinweis",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Kein Eintrag passt zu dieser Suche.\""
+            }
+          ],
+          "events": [
+            {
+              "name": "suche-geaendert",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "begriff-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GlossarElement",
+          "declaration": {
+            "name": "GlossarElement",
+            "module": "webcomponents/glossar.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-glossar",
+          "declaration": {
+            "name": "GlossarElement",
+            "module": "webcomponents/glossar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/merkmal-gradient.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MerkmalGradientElement",
+          "tagName": "tba3-merkmal-gradient",
+          "customElement": true,
+          "summary": "Lösungsquote nach Merkmal",
+          "description": "Lösungsquote nach Merkmal — Wie hängt das Ergebnis mit einem Hintergrundmerkmal zusammen? Die Lösungsquote je Ausprägung (Sozialindex, Geschlecht, Herkunftssprache) neben den Vergleichsgruppen, mit Spannweite. Zeigt Ungleichheit als Verlauf statt als Einzelwert. — Daten aus: /groups/{id}/aggregations?aggregation=gender",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "merkmal",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Wie das Merkmal heißt, etwa „Geschlecht“."
+            },
+            {
+              "kind": "field",
+              "name": "auspraegungen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "Die Ausprägungen in der Reihenfolge, in der sie stehen sollen."
+            },
+            {
+              "kind": "field",
+              "name": "reihen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "Bezugsgruppen: [{ id, label, werte: { [auspraegung]: 0…100 }, n?: { [auspraegung]: Zahl } }]"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "100"
+            },
+            {
+              "kind": "field",
+              "name": "einheit",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"%\""
+            }
+          ],
+          "events": [
+            {
+              "name": "auspraegung-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-raster",
+              "description": "Vorgabe hell: #ededed, dunkel: #2c3038"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-hervorhebung",
+              "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MerkmalGradientElement",
+          "declaration": {
+            "name": "MerkmalGradientElement",
+            "module": "webcomponents/merkmal-gradient.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-merkmal-gradient",
+          "declaration": {
+            "name": "MerkmalGradientElement",
+            "module": "webcomponents/merkmal-gradient.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/abweichung-je-gruppe.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "AbweichungJeGruppeElement",
+          "tagName": "tba3-abweichung-je-gruppe",
+          "customElement": true,
+          "summary": "Abweichung je Lerngruppe",
+          "description": "Abweichung je Lerngruppe — Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je Klasse um eine Nulllinie. Für die Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt. — Daten aus: /groups/{id}/competence-levels · /schools/{id}/competence-levels",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "bezug",
+              "type": {
+                "text": "object"
+              },
+              "default": "{\"label\":\"Schule\",\"wert\":null}",
+              "description": "Der Bezugswert, etwa die Schule: { label, wert }"
+            },
+            {
+              "kind": "field",
+              "name": "gruppen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, label, wert, n? }]"
+            },
+            {
+              "kind": "field",
+              "name": "einheit",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"%\""
+            },
+            {
+              "kind": "field",
+              "name": "schwelle",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "Ab welcher Abweichung in Prozentpunkten ein Balken als auffällig gilt."
+            }
+          ],
+          "events": [
+            {
+              "name": "gruppe-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-raster",
+              "description": "Vorgabe hell: #ededed, dunkel: #2c3038"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-hervorhebung",
+              "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
+            },
+            {
+              "name": "--tba3-farbe-ueber",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-farbe-im-rahmen",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-unter",
+              "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AbweichungJeGruppeElement",
+          "declaration": {
+            "name": "AbweichungJeGruppeElement",
+            "module": "webcomponents/abweichung-je-gruppe.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-abweichung-je-gruppe",
+          "declaration": {
+            "name": "AbweichungJeGruppeElement",
+            "module": "webcomponents/abweichung-je-gruppe.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/gruppen-pyramide.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "GruppenPyramideElement",
+          "tagName": "tba3-gruppen-pyramide",
+          "customElement": true,
+          "summary": "Zwei Gruppen gespiegelt",
+          "description": "Zwei Gruppen gespiegelt — Zwei Gruppen links und rechts einer Mittelachse, nach Kompetenzstufen oder Punkten — wie eine Bevölkerungspyramide. Macht Unterschiede in der Form der Verteilung sichtbar, nicht nur im Mittelwert. — Daten aus: /groups/{id}/competence-levels",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "links",
+              "type": {
+                "text": "object"
+              },
+              "default": "{\"label\":\"\",\"stufen\":[]}",
+              "description": "{ label, stufen: [{ stufe: 'I'…'V', anteil: 0…100, anzahl? }] }"
+            },
+            {
+              "kind": "field",
+              "name": "rechts",
+              "type": {
+                "text": "object"
+              },
+              "default": "{\"label\":\"\",\"stufen\":[]}"
+            },
+            {
+              "kind": "field",
+              "name": "stufen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[\"I\",\"II\",\"III\",\"IV\",\"V\"]",
+              "description": "Reihenfolge der Stufen, unterste zuerst."
+            }
+          ],
+          "events": [
+            {
+              "name": "stufe-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-hervorhebung",
+              "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
+            },
+            {
+              "name": "--tba3-stufe-1",
+              "description": "Vorgabe hell: #cf3f3f, dunkel: #f07070"
+            },
+            {
+              "name": "--tba3-stufe-2",
+              "description": "Vorgabe hell: #e8833a, dunkel: #f0a15e"
+            },
+            {
+              "name": "--tba3-stufe-3",
+              "description": "Vorgabe hell: #d9b23a, dunkel: #e8c65e"
+            },
+            {
+              "name": "--tba3-stufe-4",
+              "description": "Vorgabe hell: #4a9e5c, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-stufe-5",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #4da86a"
+            },
+            {
+              "name": "--tba3-stufe-1-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-2-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-3-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-4-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-5-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GruppenPyramideElement",
+          "declaration": {
+            "name": "GruppenPyramideElement",
+            "module": "webcomponents/gruppen-pyramide.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-gruppen-pyramide",
+          "declaration": {
+            "name": "GruppenPyramideElement",
+            "module": "webcomponents/gruppen-pyramide.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/netzdiagramm.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "NetzdiagrammElement",
+          "tagName": "tba3-netzdiagramm",
+          "customElement": true,
+          "summary": "Netzdiagramm der Teilkompetenzen",
+          "description": "Netzdiagramm der Teilkompetenzen — Mehrere Teilkompetenzen auf je einer Achse, eine Person gegen Klasse und Vergleichsgruppen. Das Profil ist die Aussage — ob es rund ist oder an einer Stelle einknickt. — Daten aus: /groups/{id}/items?type=students",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "achsen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, label }] — eine Achse je Teilkompetenz"
+            },
+            {
+              "kind": "field",
+              "name": "reihen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, label, werte: { [achse]: 0…100 } }] — die erste Reihe ist die hervorgehobene"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "100"
+            },
+            {
+              "kind": "field",
+              "name": "ringe",
+              "type": {
+                "text": "array"
+              },
+              "default": "[25,50,75,100]"
+            },
+            {
+              "kind": "field",
+              "name": "einheit",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"%\""
+            }
+          ],
+          "events": [
+            {
+              "name": "reihe-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-raster",
+              "description": "Vorgabe hell: #ededed, dunkel: #2c3038"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "NetzdiagrammElement",
+          "declaration": {
+            "name": "NetzdiagrammElement",
+            "module": "webcomponents/netzdiagramm.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-netzdiagramm",
+          "declaration": {
+            "name": "NetzdiagrammElement",
+            "module": "webcomponents/netzdiagramm.js"
+          }
+        }
+      ]
+    }
+  ]
+}

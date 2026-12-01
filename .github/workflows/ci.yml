@@ -70,6 +70,12 @@ jobs:
           pruefe /gemeinsam/konsortium.json 200
           pruefe /sitemap.xml 200
           pruefe /robots.txt 200
+          pruefe /llms.txt 200
+          pruefe /llms-full.txt 200
+          pruefe /bausteine/custom-elements.json 200
+          pruefe /skill/tba3-rueckmeldung/SKILL.md 200
+          pruefe /skill/tba3-rueckmeldung/references/bausteine.md 200
+          pruefe /skill/tba3-rueckmeldung/references/katalog.md 200
           pruefe /groups/3a-deutsch/competence-levels 200
           pruefe /materials 200
           pruefe /groups/gibtsnicht/items 404

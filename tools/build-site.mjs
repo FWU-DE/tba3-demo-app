@@ -12,6 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DOKUMENTE, seite, stand, uebersicht } from './dokumente.mjs';
 import { konsortiumJson, robots, sitemap } from './maschinenlesbar.mjs';
+import { NAME as SKILL_NAME, ORDNER as SKILL_ORDNER, llmsFullTxt, llmsTxt } from './skill.mjs';
 import { demo as demoOhneJs, katalog as katalogOhneJs } from './ohne-javascript.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -141,7 +142,11 @@ for (const ordner of BAUSTEIN_ORDNER) {
     bausteineDateien += 1;
   }
 }
-console.log(`✓ packages/bausteine → dist/bausteine/ (${bausteineDateien} Dateien)`);
+// Das Custom Elements Manifest (tools/custom-elements.mjs) liegt neben den
+// Ordnern: Editoren und Sprachmodelle finden darin Eigenschaften, Ereignisse
+// und CSS-Variablen jedes Bausteins.
+copyFileSync(join(bausteineQuelle, 'custom-elements.json'), join(dist, 'bausteine', 'custom-elements.json'));
+console.log(`✓ packages/bausteine → dist/bausteine/ (${bausteineDateien} Dateien + custom-elements.json)`);
 
 // Swagger UI rendert die API-Referenz unter /schnittstelle. Die Dateien kommen aus
 // node_modules statt von einem CDN — sonst hinge das Deployment an fremder Infrastruktur.
@@ -175,5 +180,13 @@ writeFileSync(join(dist, 'gemeinsam/konsortium.json'), `${JSON.stringify(konsort
 writeFileSync(join(dist, 'sitemap.xml'), sitemap());
 writeFileSync(join(dist, 'robots.txt'), robots());
 console.log('✓ ohne JavaScript: demo/, katalog/ · gemeinsam/konsortium.json · sitemap.xml · robots.txt');
+
+// Der Skill für Sprachmodelle (tools/skill.mjs): eingecheckt unter skills/,
+// ausgeliefert unter /skill/, dazu /llms.txt als Einstieg. Kopiert wird, was
+// eingecheckt ist — dass die erzeugten Teile aktuell sind, prüft tools/skill.test.mjs.
+cpSync(SKILL_ORDNER, join(dist, 'skill', SKILL_NAME), { recursive: true });
+writeFileSync(join(dist, 'llms.txt'), llmsTxt());
+writeFileSync(join(dist, 'llms-full.txt'), llmsFullTxt());
+console.log(`✓ skills/${SKILL_NAME} → dist/skill/${SKILL_NAME}/ · llms.txt · llms-full.txt`);
 
 console.log('\nSite gebaut → dist/  (lokal ansehen: npm run preview)');

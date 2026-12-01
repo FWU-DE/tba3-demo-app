@@ -6,6 +6,11 @@ Request.
 
 ## [Unreleased]
 
+### Added
+- Skill „tba3-rueckmeldung“ für Sprachmodelle unter `/skill/tba3-rueckmeldung/` (Ablauf, Regeln, Datenschutz; Bausteine und Katalog erzeugt, `npm run skill:update`) und `/llms.txt`.
+- `/llms-full.txt`: Skill und alle Dokumente als ein Markdown.
+- Custom Elements Manifest der Bausteine (`packages/bausteine/custom-elements.json`, `/bausteine/custom-elements.json`; `npm run bausteine:manifest`).
+
 ## [1.1.0] — 2026-11-05
 
 ### Added
