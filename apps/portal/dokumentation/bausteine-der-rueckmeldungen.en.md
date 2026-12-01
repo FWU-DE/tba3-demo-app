@@ -308,7 +308,7 @@ From a finding to fitting support material without leaving the application. The 
 
 The teacher assembles learning paths from recommended items, which students work through and tick off. Closes the gap between finding and teaching: what a report recommends ends up as a task with the children.
 
-*Data:* Item catalogue and recommendations — not part of the API (the material draft touches on it) · *Library:* none yet · *Found at:* ISQ Berlin
+*Data:* Item catalogue and recommendations — not part of the API (the material draft touches on it) · *Library:* `<tba3-lernpfade>` · *Found at:* ISQ Berlin
 
 ### Item browser
 
@@ -494,8 +494,8 @@ quarter of what was built.
 Distribution across competence levels, Solution frequency per item, Progress across measurement points, Table per person, Comparison levels, Strengths and development needs, Support groups, Material link-up, Individual report, Automatic insights, Explanatory texts. This is the reliable core of a
 report — anyone building a new one starts here.
 
-**What is not yet a building block in `@tba3/bausteine`** (18 entries):
-Area map, Material link-up, Learning paths from item recommendations, Item browser, Individual report, Guided sequence, Awards, Questionnaire scales next to the test result, Role views, Filter bar, Working state, Export the report, Explanatory texts, Bilingualism, Accessibility, Item preview, Names versus codes, Export with a selection. Some of these are not
+**What is not yet a building block in `@tba3/bausteine`** (17 entries):
+Area map, Material link-up, Item browser, Individual report, Guided sequence, Awards, Questionnaire scales next to the test result, Role views, Filter bar, Working state, Export the report, Explanatory texts, Bilingualism, Accessibility, Item preview, Names versus codes, Export with a selection. Some of these are not
 visualisations but frames, and do not belong in a visualisation library either.
 The rest is a list of open work.
 

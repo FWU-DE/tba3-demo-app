@@ -43,6 +43,7 @@ import { BAUPLAN as HOMOGEN, HomogenitaetElement } from './homogenitaet.js';
 import { BAUPLAN as RINGE, AufgabenringElement } from './aufgabenring.js';
 import { BAUPLAN as HINWEISE, HinweiseElement } from './hinweise.js';
 import { BAUPLAN as TEILGRUPPEN, TeilgruppenTabelleElement } from './teilgruppen-tabelle.js';
+import { BAUPLAN as LERNPFADE, LernpfadeElement } from './lernpfade.js';
 import { elementKlasse, spracheVon } from './baustein-element.js';
 
 export const PRAEFIX = 'tba3-';
@@ -61,7 +62,7 @@ export const BAUPLAENE = [
   RING, ERREICHUNG, SAETZE,
   FIGUREN, SELBST, GLOSSAR,
   GRADIENT, ABWEICHUNG, PYRAMIDE, NETZ,
-  HOMOGEN, RINGE, HINWEISE, TEILGRUPPEN,
+  HOMOGEN, RINGE, HINWEISE, TEILGRUPPEN, LERNPFADE,
 ];
 
 /** Elementklassen, nach Elementnamen. */
@@ -92,6 +93,7 @@ export const ELEMENTE = {
   [`${PRAEFIX}${RINGE.name}`]: AufgabenringElement,
   [`${PRAEFIX}${HINWEISE.name}`]: HinweiseElement,
   [`${PRAEFIX}${TEILGRUPPEN.name}`]: TeilgruppenTabelleElement,
+  [`${PRAEFIX}${LERNPFADE.name}`]: LernpfadeElement,
 };
 
 /**

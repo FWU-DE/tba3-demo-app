@@ -225,6 +225,16 @@ const DATEN = {
       { id: 'klasse', label: '8a', werte: { zo: 58, gm: 52, rf: 61, ms: 49, dh: 57 } },
     ],
   },
+  lernpfade: {
+    titel: 'Lernpfade der 3b',
+    ansicht: 'schueler',
+    pfade: [
+      { id: 'lesen-2', titel: 'Genau lesen', fuer: 'Stufe II, Leseverstehen', schritte: [
+        { id: 'a', titel: 'Geheimsache, Teil 1', art: 'Aufgabe', erledigt: true },
+        { id: 'b', titel: 'Fragen zum Text', art: 'Übung', link: 'https://example.org/uebung' },
+      ] },
+    ],
+  },
   hinweise: {
     titel: 'Hinweise zur Klasse',
     kennzahlen: { unterMindest: 41, schuleUnterMindest: 17, abRegel: 41 },

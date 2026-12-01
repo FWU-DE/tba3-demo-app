@@ -347,3 +347,40 @@ describe('Streudiagramm: Auswahl per Rahmen (zepf, Englisch)', () => {
     expect(g.punkte.find((p) => p.id === 'a').gewaehlt).toBe(false);
   });
 });
+
+describe('Lernpfade aus Aufgabenempfehlungen (ISQ)', () => {
+  const pfade = [
+    { id: 'p', titel: 'Genau lesen', schritte: [{ id: 'a', titel: 'A', erledigt: true }, { id: 'b', titel: 'B', link: 'javascript:alert(1)' }] },
+    { id: 'leer', titel: 'Ohne Schritte', schritte: [] },
+    null,
+  ];
+
+  it('rechnet den Fortschritt und lässt nur http(s)-Links durch', async () => {
+    const { lernpfade } = await import('../kern/lernpfade.js');
+    const g = lernpfade({ pfade });
+    expect(g.pfade).toHaveLength(1);
+    expect(g.pfade[0]).toMatchObject({ erledigt: 1, gesamt: 2, anteil: 50, fertig: false });
+    expect(g.pfade[0].schritte[1].link).toBeNull();
+    expect(lernpfade({ pfade: 'x' }).leer).toBe(true);
+  });
+
+  it('schaltet einen Schritt um, ohne die Eingabe zu ändern, und meldet das Abhaken', async () => {
+    const { umschalten } = await import('../kern/lernpfade.js');
+    const neu = umschalten(pfade, 'p', 'b');
+    expect(neu[0].schritte[1].erledigt).toBe(true);
+    expect(pfade[0].schritte[1].erledigt).toBeUndefined();
+
+    const { registrieren } = await import('../webcomponents/index.js');
+    registrieren();
+    const el = document.createElement('tba3-lernpfade');
+    document.body.append(el);
+    el.ansicht = 'schueler';
+    el.pfade = pfade;
+    await Promise.resolve();
+    const gemeldet = [];
+    el.addEventListener('schritt-erledigt', (e) => gemeldet.push([e.detail.schritt, e.detail.erledigt]));
+    el.shadowRoot.querySelectorAll('input[type=checkbox]')[1].click();
+    expect(gemeldet).toEqual([['b', true]]);
+    el.remove();
+  });
+});

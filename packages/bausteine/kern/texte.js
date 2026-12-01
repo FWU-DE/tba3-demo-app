@@ -195,6 +195,12 @@ export const TEXTE = {
   },
   'netz.aria': { de: 'Netzdiagramm', en: 'Radar chart' },
 
+  // ── Lernpfade ───────────────────────────────────────────────────────────
+  'lernpfade.leer': { de: 'Keine Lernpfade', en: 'No learning paths' },
+  'lernpfade.stand': { de: '{erledigt} von {gesamt} erledigt', en: '{erledigt} of {gesamt} done' },
+  'lernpfade.erledigt': { de: 'erledigt', en: 'done' },
+  'lernpfade.abhaken': { de: '{schritt} als erledigt markieren', en: 'Mark {schritt} as done' },
+
   // ── Als Tabelle anzeigen ────────────────────────────────────────────────
   'tabelle.zeigen': { de: 'Als Tabelle anzeigen', en: 'Show as table' },
   'tabelle.diagramm': { de: 'Als Diagramm anzeigen', en: 'Show as chart' },
@@ -371,6 +377,7 @@ export const TITEL_EN = {
   aufgabenring: 'Item ring per key idea',
   hinweise: 'Hints following disclosed rules',
   'teilgruppen-tabelle': 'Table of subgroups',
+  lernpfade: 'Learning paths from item recommendations',
 };
 
 /** Endpunkte, die kein Pfad sind, sondern ein Satz — nur die brauchen eine Übersetzung. */
@@ -379,6 +386,7 @@ export const ENDPUNKT_EN = {
   selbsteinschaetzung: 'collected self-assessment, not part of the API',
   glossar: 'none — kept independent of data',
   hinweise: 'key figures from /competence-levels or /aggregations, rules supplied from outside',
+  lernpfade: 'item catalogue and recommendations, not part of the API',
 };
 
 /** Platzhalter füllen: `{n}` → werte.n. Ein unbekannter bleibt sichtbar stehen. */

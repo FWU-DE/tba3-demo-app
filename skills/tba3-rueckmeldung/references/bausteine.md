@@ -893,3 +893,30 @@ Beispiel:
   ]
 }
 ```
+
+## `<tba3-lernpfade>` — Lernpfade aus Aufgabenempfehlungen
+
+- Daten aus: `Aufgabenkatalog und Empfehlungen, nicht Teil der Schnittstelle`
+- Ereignisse: `schritt-erledigt`, `pfad-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "pfade": [],
+  "ansicht": "lehrkraft"
+}
+```
+
+Beispiel:
+
+```json
+{
+  "titel": "Lernpfade der 3b",
+  "pfade": [
+    {"id":"lesen-2","titel":"Genau lesen","fuer":"Stufe II, Leseverstehen","schritte":[{"id":"a","titel":"Geheimsache 1","art":"Aufgabe","erledigt":true},{"id":"b","titel":"Geheimsache 2","art":"Aufgabe","erledigt":true},{"id":"c","titel":"Fragen an den Text stellen","art":"Übung"}]},
+    {"id":"hoeren-1","titel":"Gut zuhören","fuer":"Stufe I, Zuhören","schritte":[{"id":"a","titel":"Das kranke Kaninchen","art":"Hörtext"},{"id":"b","titel":"Nacherzählen","art":"Übung"}]}
+  ]
+}
+```

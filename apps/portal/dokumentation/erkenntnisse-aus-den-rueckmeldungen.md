@@ -186,6 +186,7 @@ zurückblieben. Mit dieser Erhebung nachgezogen:
 | Hinweise nach offengelegten Regeln | neu: Regeln über Kennzahlen ergeben Karten mit Priorität, den Zahlen im Satz, einem Impuls und der sichtbaren Regel; nur feste Vergleiche, nie Code |
 | Tabelle der Teilgruppen | neu: Schulen oder Klassen sortierbar, übergeordnete Ebenen fest oben, Kennzahl-Menü, Abstand nach günstig und ungünstig |
 | Punktwolke | Auswahl per Rahmen (`auswahlRahmen`, Ereignis `auswahl-geaendert`) |
+| Lernpfade | neu: Pfade aus empfohlenen Aufgaben mit Fortschritt; Schüler:innen haken Schritte ab (Ansicht `schueler`) |
 | Alle Diagramme | „Als Tabelle anzeigen“: ein Umschalter an jedem Diagramm zeigt dieselben Zahlen als Tabelle, wie bei zepf durchgängig |
 | Homogenität der Lerngruppe | neu: eine Marke je Gruppe aus der Standardabweichung, wie im Klassenbericht Mathematik |
 
@@ -197,10 +198,10 @@ Noch offen:
 | Lernverlauf als Figuren | Klick zur Einzelansicht |
 | Kompetenzstufen-Leiste | Umschalter auf Differenz in Prozentpunkten, Vergleich abschaltbar |
 
-Weiter offen:
-
-- **Lernpfade** (ISQ) stehen im Katalog ohne Element: Aufgabenkatalog und
-  Empfehlungen sind nicht Teil der Schnittstelle.
+Jeder Baustein, den dieser Abgleich neu aufgenommen hat, hat jetzt ein Element. Die
+**Lernpfade** (ISQ) bekommen ihre Daten von außen, weil Aufgabenkatalog und
+Empfehlungen nicht Teil der Schnittstelle sind; der Baustein rechnet nur den
+Fortschritt und meldet, was abgehakt wurde.
 
 ## Quellen und Lizenzen
 
