@@ -6,7 +6,7 @@
 //
 //   el.addEventListener('zelle-gewaehlt', (e) => e.detail);
 
-import { STANDARD, raster } from '../kern/aufgaben-heatmap.js';
+import { STANDARD, ZUSTAENDE, raster, zustandFarbe } from '../kern/aufgaben-heatmap.js';
 import { elementKlasse } from './baustein-element.js';
 import { h } from './svg.js';
 import { TITEL_EN } from '../kern/texte.js';
@@ -54,6 +54,20 @@ function aufbauen(wurzel, zustand, el, t) {
     ...g.spalten.map((sp) => h('th', { class: 'spalte', scope: 'col', text: sp.label })),
   ]);
 
+  // Antwortmatrix: ein Zeichen und ein Wort je Zustand, nicht nur eine Farbe.
+  const ZEICHEN = { richtig: '+', falsch: '−', unbearbeitet: '○' };
+  const zellText = (zelle) => {
+    if (zelle.leer) return '·';
+    if (g.skala === 'zustand') return ZEICHEN[zelle.zustand];
+    return String(Math.round(zelle.wert));
+  };
+  const zellTitel = (zeile, zelle) => {
+    if (zelle.leer) return t('heatmap.ohne-wert', { zeile: zeile.label, spalte: zelle.spaltenLabel });
+    if (g.skala === 'zustand') return `${zeile.label} · ${zelle.spaltenLabel}: ${t(`heatmap.${zelle.zustand}`)}`;
+    return `${zeile.label} · ${zelle.spaltenLabel}: ${Math.round(zelle.wert)} %` +
+      (zelle.erwartet === null ? '' : t('heatmap.erwartet', { soll: Math.round(zelle.erwartet) }));
+  };
+
   const koerper = g.zeilen.map((zeile) =>
     h('tr', {}, [
       h('th', { class: 'zeile', scope: 'row', text: zeile.label }),
@@ -64,11 +78,9 @@ function aufbauen(wurzel, zustand, el, t) {
             type: 'button',
             disabled: zelle.leer,
             style: `background:${zelle.farbe}`,
-            title: zelle.leer
-              ? t('heatmap.ohne-wert', { zeile: zeile.label, spalte: zelle.spaltenLabel })
-              : `${zeile.label} · ${zelle.spaltenLabel}: ${Math.round(zelle.wert)} %` +
-                (zelle.erwartet === null ? '' : t('heatmap.erwartet', { soll: Math.round(zelle.erwartet) })),
-            text: zelle.leer ? '·' : String(Math.round(zelle.wert)),
+            title: zellTitel(zeile, zelle),
+            'aria-label': zellTitel(zeile, zelle),
+            text: zellText(zelle),
             onclick: () => {
               if (!zelle.leer) el.melden('zelle-gewaehlt', { ...zelle, zeileLabel: zeile.label });
             },
@@ -78,7 +90,12 @@ function aufbauen(wurzel, zustand, el, t) {
     ]),
   );
 
-  const skala = h('div', { class: 'skala' }, [
+  const skala = g.skala === 'zustand' ? h('div', { class: 'skala' }, ZUSTAENDE.map((z) =>
+    h('span', { class: 'verlauf' }, [
+      h('i', { style: `background:${zustandFarbe(z)};width:14px;height:14px;border-radius:3px` }),
+      h('span', { text: ` ${ZEICHEN[z]} ${t(`heatmap.${z}`)}` }),
+    ]),
+  )) : h('div', { class: 'skala' }, [
     h('span', { text: g.skala === 'wert' ? t('heatmap.niedrig') : t('heatmap.unter') }),
     h('span', { class: 'verlauf' },
       [-1, -0.5, 0, 0.5, 1].map((wert) =>

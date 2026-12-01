@@ -100,11 +100,17 @@ One value per reference group on a shared scale, with an uncertainty range. Smal
 
 Where does the middle range lie per sub-domain — and where within it does a single student stand? Shows spread rather than only the mean.
 
-*Data:* Aggregations per sub-domain · *Library:* `<tba3-perzentilbaender>` · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin
+*Data:* Aggregations per sub-domain · *Library:* `<tba3-perzentilbaender>` · *Named by:* ISQ Berlin
 
 ![“Homogeneity of the class”: a marker “class” on a scale from rather homogeneous to rather heterogeneous](/beispiele/bilder/originale/streubereich-je-merkmal.jpg "Original: kompetenztest.de (FSU Jena), Competence status, mathematics: class report, grade 8")
 
 ![Rebuilt as <tba3-perzentilbaender>](/dokumentation/bilder/baustein-perzentilbaender-en.png "Rebuild: <tba3-perzentilbaender>, with sample data")
+
+### Homogeneity of the learning group
+
+How varied are the results in the class? One marker on a line from “rather homogeneous” to “rather heterogeneous”, from the standard deviation — not a judgement, but a hint at how much teaching has to differentiate.
+
+*Data:* Standard deviation per group (aggregations) · *Library:* `<tba3-homogenitaet>` · *Found at:* kompetenztest.de (FSU Jena)
 
 ### Progress across measurement points
 
@@ -118,7 +124,7 @@ Several measurements as a line, with a band and a comparison line. The only bloc
 
 ### Profile heat map
 
-Items or characteristics against people or learning groups, coloured by deviation. The pattern is the statement: a row that is cool throughout concerns everyone; a cool column concerns one person.
+Items or characteristics against people or learning groups, coloured by deviation — or as an answer matrix with the states correct, wrong and not attempted. The pattern is the statement: a row that is cool throughout concerns everyone; a cool column concerns one person.
 
 *Data:* Items per student · *Library:* `<tba3-aufgaben-heatmap>` · *Named by:* kompetenztest.de (FSU Jena), indibit
 
@@ -194,7 +200,7 @@ How does the result relate to a background characteristic? The solution rate per
 
 ### Deviation per learning group
 
-How far is each class above or below the school value? One bar per class around a zero line. For school leadership, the quickest answer to where a conversation is worthwhile.
+How far is each class above or below the school value? One bar per class around a zero line. For school leadership, the quickest answer to where a conversation is worthwhile. Coloured by favourable and unfavourable, not by direction: for the share below the minimum standard a bar going up is unfavourable.
 
 *Data:* Competence levels or solution rates per learning group and school · *Library:* `<tba3-abweichung-je-gruppe>` · *Found at:* zepf (RPTU)
 
@@ -354,7 +360,7 @@ Sentences formulated from the results, to adopt and adapt. The step a teacher ta
 
 ### Self-assessment against result
 
-What the student thinks she can do, next to what the test measures. The gap between the two is often the more interesting finding than the result alone — and it appears in no report that knows only results.
+What the student thinks she can do, next to what the test measures. The gap between the two is often the more interesting finding than the result alone — and it appears in no report that knows only results. In the original on five steps against the competence level; one step apart counts as matching.
 
 *Data:* Collected self-assessment, not part of the API · *Library:* `<tba3-selbsteinschaetzung>` · *Found at:* kompetenztest.de (FSU Jena)
 
@@ -454,12 +460,12 @@ Choosing what goes in before exporting. A report containing everything does not 
 
 ## Summary
 
-The catalogue lists **43 building blocks** in three layers:
-29 from the progress reports, 14 from the running
+The catalogue lists **44 building blocks** in three layers:
+29 from the progress reports, 15 from the running
 demos and their source code.
 
 **What only the survey at the artefact revealed:**
-Solution rate by characteristic, Deviation per learning group, Two groups mirrored, Radar chart of sub-competences, Questionnaire scales next to the test result, Context characteristic as a ring, Learning progress as figures, Standard attainment, Report card sentences, Self-assessment against result, Item preview, Names versus codes, Glossary with search, Export with a selection. None of these appears in a
+Homogeneity of the learning group, Solution rate by characteristic, Deviation per learning group, Two groups mirrored, Radar chart of sub-competences, Questionnaire scales next to the test result, Context characteristic as a ring, Learning progress as figures, Standard attainment, Report card sentences, Self-assessment against result, Item preview, Names versus codes, Glossary with search, Export with a selection. None of these appears in a
 progress report — which says nothing about their value, but a lot about how
 complete a project summary can be. Anyone who only reads the reports misses a
 quarter of what was built.

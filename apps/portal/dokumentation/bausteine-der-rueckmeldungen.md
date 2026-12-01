@@ -100,11 +100,17 @@ Ein Wert je Bezugsgruppe auf einer gemeinsamen Skala, mit Unsicherheitsbereich. 
 
 Wo liegt der mittlere Bereich je Teilbereich — und wo darin steht eine einzelne Schüler:in? Zeigt Streuung statt nur Mittelwert.
 
-*Daten:* Aggregationen je Teilbereich · *Bibliothek:* `<tba3-perzentilbaender>` · *Genannt von:* kompetenztest.de (FSU Jena), ISQ Berlin
+*Daten:* Aggregationen je Teilbereich · *Bibliothek:* `<tba3-perzentilbaender>` · *Genannt von:* ISQ Berlin
 
 ![„Homogenität der Klasse“: eine Markierung „Klasse“ auf einer Skala von eher homogener bis eher heterogener Klasse](/beispiele/bilder/originale/streubereich-je-merkmal.jpg "Original: kompetenztest.de (FSU Jena), Kompetenzstand Mathematik: Klassenbericht, Klasse 8")
 
 ![Nachbau als <tba3-perzentilbaender>](/dokumentation/bilder/baustein-perzentilbaender-de.png "Nachbau: <tba3-perzentilbaender>, mit Beispieldaten")
+
+### Homogenität der Lerngruppe
+
+Wie unterschiedlich sind die Ergebnisse in der Klasse? Eine Marke auf einer Strecke von „eher homogen“ bis „eher heterogen“, aus der Standardabweichung — keine Wertung, sondern ein Hinweis darauf, wie stark der Unterricht differenzieren muss.
+
+*Daten:* Standardabweichung je Gruppe (Aggregationen) · *Bibliothek:* `<tba3-homogenitaet>` · *Gefunden bei:* kompetenztest.de (FSU Jena)
 
 ### Verlauf über Messzeitpunkte
 
@@ -118,7 +124,7 @@ Mehrere Erhebungen als Linie, mit Band und Vergleichslinie. Der einzige Baustein
 
 ### Profil-Heatmap
 
-Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung. Das Muster ist die Aussage: eine Zeile, die durchgehend kühl ist, betrifft alle; eine kühle Spalte betrifft eine Person.
+Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung — oder als Antwortmatrix mit den Zuständen richtig, falsch und nicht bearbeitet. Das Muster ist die Aussage: eine Zeile, die durchgehend kühl ist, betrifft alle; eine kühle Spalte betrifft eine Person.
 
 *Daten:* Aufgaben je Schüler:in · *Bibliothek:* `<tba3-aufgaben-heatmap>` · *Genannt von:* kompetenztest.de (FSU Jena), indibit
 
@@ -194,7 +200,7 @@ Wie hängt das Ergebnis mit einem Hintergrundmerkmal zusammen? Die Lösungsquote
 
 ### Abweichung je Lerngruppe
 
-Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je Klasse um eine Nulllinie. Für die Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt.
+Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je Klasse um eine Nulllinie. Für die Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt. Gefärbt wird nach günstig und ungünstig, nicht nach Richtung: beim Anteil unter dem Mindeststandard ist ein Balken nach oben ungünstig.
 
 *Daten:* Kompetenzstufen oder Lösungsquoten je Lerngruppe und Schule · *Bibliothek:* `<tba3-abweichung-je-gruppe>` · *Gefunden bei:* zepf (RPTU)
 
@@ -354,7 +360,7 @@ Aus den Ergebnissen formulierte Sätze zum Übernehmen und Abwandeln. Der Schrit
 
 ### Selbsteinschätzung gegen Ergebnis
 
-Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwischen beidem ist pädagogisch oft der interessantere Befund als das Ergebnis allein — und sie taucht in keiner Ergebnisrückmeldung auf, die nur Ergebnisse kennt.
+Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwischen beidem ist pädagogisch oft der interessantere Befund als das Ergebnis allein — und sie taucht in keiner Ergebnisrückmeldung auf, die nur Ergebnisse kennt. Im Original auf fünf Stufen gegen die Kompetenzstufe, eine Stufe Abstand gilt als stimmig.
 
 *Daten:* Erhobene Selbsteinschätzung, nicht Teil der Schnittstelle · *Bibliothek:* `<tba3-selbsteinschaetzung>` · *Gefunden bei:* kompetenztest.de (FSU Jena)
 
@@ -454,12 +460,12 @@ Vor dem Export auswählen, was hineinkommt. Ein Bericht, der alles enthält, wir
 
 ## Bilanz
 
-Der Katalog führt **43 Bausteine** in drei Schichten:
-29 aus den Sachberichten, 14 aus den laufenden
+Der Katalog führt **44 Bausteine** in drei Schichten:
+29 aus den Sachberichten, 15 aus den laufenden
 Demos und ihrem Quelltext.
 
 **Was erst die Erhebung am Artefakt gezeigt hat:**
-Lösungsquote nach Merkmal, Abweichung je Lerngruppe, Zwei Gruppen gespiegelt, Netzdiagramm der Teilkompetenzen, Fragebogenskalen neben dem Testergebnis, Kontextmerkmal als Ring, Lernverlauf als Figuren, Standard-Erreichung, Zeugnissätze, Selbsteinschätzung gegen Ergebnis, Aufgabenvorschau, Namen gegen Codes, Glossar mit Suche, Export mit Auswahl. Keiner davon steht in einem
+Homogenität der Lerngruppe, Lösungsquote nach Merkmal, Abweichung je Lerngruppe, Zwei Gruppen gespiegelt, Netzdiagramm der Teilkompetenzen, Fragebogenskalen neben dem Testergebnis, Kontextmerkmal als Ring, Lernverlauf als Figuren, Standard-Erreichung, Zeugnissätze, Selbsteinschätzung gegen Ergebnis, Aufgabenvorschau, Namen gegen Codes, Glossar mit Suche, Export mit Auswahl. Keiner davon steht in einem
 Sachbericht — was nichts über ihren Wert sagt, aber alles darüber, wie
 vollständig eine Projektzusammenfassung sein kann. Wer nur die Berichte liest,
 übersieht ein Viertel dessen, was gebaut wurde.

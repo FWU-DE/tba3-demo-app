@@ -160,14 +160,23 @@ did right after the test. Teachers had asked for this.
 
 ## What this means for the building blocks
 
-The comparison also showed where our building blocks fall short of the
-originals. This is the backlog:
+The comparison also showed where our building blocks fell short of the
+originals. Caught up with this survey:
+
+| Building block | New |
+|---|---|
+| Self-assessment | Level scale (`stufen`) instead of percentages, tolerance in levels (`toleranz`, default 1) |
+| Item heatmap | Answer matrix with three states per cell: correct, wrong, not attempted (`skala: 'zustand'`) |
+| Deviation per learning group | Colouring by favourable and unfavourable (`richtung: 'niedriger-besser'`), read out in words |
+| Homogeneity of the learning group | new: one marker per group from the standard deviation, as in the mathematics class report |
+
+Still open:
 
 | Building block | What the original can do in addition |
 |---|---|
-| Self-assessment | Five-step scale instead of percentages, tolerance in levels, learning goals |
-| Item heatmap | Three states per cell (correct, wrong, unattempted), colouring by item attribute, sorting, selecting children for support groups |
-| Deviation per learning group | Metric menu, colouring by favourable and unfavourable |
+| Self-assessment | Agreed learning goals on the printout |
+| Item heatmap | Colouring by item attribute, sorting, selecting children for support groups |
+| Deviation per learning group | Metric menu |
 | Learning progress as figures | Zones per grade, click to the individual view |
 | Scatter plot | Reading against listening with CEFR thresholds, selection as table filter |
 | Competence level bar | Switch to difference in percentage points, comparison can be switched off |
@@ -176,7 +185,6 @@ New building blocks that could be built from the API:
 
 - **Hints** following disclosed rules (all four institutions have them, none is
   reusable as a building block).
-- **Homogeneity of the learning group** from the standard deviation.
 - **Item ring per key idea** (zepf, mathematics).
 - **Table of subgroups** of a school or district (indibit).
 - **"Show as table"** for every chart, as zepf does throughout.

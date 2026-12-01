@@ -256,8 +256,8 @@ export const RUECKMELDUNGEN = [
     },
     bausteine: [
           'loesungshaeufigkeit-je-aufgabe', // Top- und Flop-Aufgaben, „Ergebnisse im Detail“ (Erhebung 14.10.2026)
-          'streubereich-je-merkmal', // „Homogenität der Klasse“: eher homogen ↔ eher heterogen (Erhebung 14.10.2026)
-          'profil-heatmap', // „Ergebnisse im Detail“: Schüler:innen × Aufgaben, richtig/falsch/nicht bearbeitet (Erhebung 14.10.2026)
+          'homogenitaet', // „Homogenität der Klasse“: eine Marke, Standardabweichung / 25 (useAggregations.ts, ConclusionView.vue); Erhebung 1.12.2026, vorher als Streubereich je Merkmal geführt
+          'profil-heatmap', // „Ergebnisse im Detail“: Schüler:innen × Aufgaben, richtig/falsch/nicht bearbeitet → aufgaben-heatmap mit skala 'zustand' (Erhebung 1.12.2026)
           'kennzahl-mit-vergleich', // Gesamtergebnis der Klasse gegen korrigierten Landesmittelwert (Erhebung 14.10.2026)
           'vergleichsebenen', // Klasse, korrigierter Landesmittelwert, Schule (Erhebung 14.10.2026)
           'staerken-und-entwicklungsbedarfe', // Leitideen, „Top Aufgaben“ / „Flop Aufgaben“ (Erhebung 14.10.2026)
@@ -674,6 +674,20 @@ export const BAUSTEINE = [
     beleg: 'sachbericht',
   },
   {
+    id: 'homogenitaet',
+    schicht: 'anzeige',
+    name: { de: 'Homogenität der Lerngruppe', en: 'Homogeneity of the learning group' },
+    zweck: {
+      de: 'Wie unterschiedlich sind die Ergebnisse in der Klasse? Eine Marke auf einer Strecke von „eher homogen“ bis „eher heterogen“, aus der Standardabweichung — keine Wertung, sondern ein Hinweis darauf, wie stark der Unterricht differenzieren muss.',
+      en: 'How varied are the results in the class? One marker on a line from “rather homogeneous” to “rather heterogeneous”, from the standard deviation — not a judgement, but a hint at how much teaching has to differentiate.',
+    },
+    daten: { de: 'Standardabweichung je Gruppe (Aggregationen)', en: 'Standard deviation per group (aggregations)' },
+    element: 'homogenitaet',
+    quelle: null,
+    reiter: null,
+    beleg: 'artefakt',
+  },
+  {
     id: 'verlauf-ueber-messzeitpunkte',
     schicht: 'anzeige',
     name: { de: 'Verlauf über Messzeitpunkte', en: 'Progress across measurement points' },
@@ -692,8 +706,8 @@ export const BAUSTEINE = [
     schicht: 'anzeige',
     name: { de: 'Profil-Heatmap', en: 'Profile heat map' },
     zweck: {
-      de: 'Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung. Das Muster ist die Aussage: eine Zeile, die durchgehend kühl ist, betrifft alle; eine kühle Spalte betrifft eine Person.',
-      en: 'Items or characteristics against people or learning groups, coloured by deviation. The pattern is the statement: a row that is cool throughout concerns everyone; a cool column concerns one person.',
+      de: 'Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung — oder als Antwortmatrix mit den Zuständen richtig, falsch und nicht bearbeitet. Das Muster ist die Aussage: eine Zeile, die durchgehend kühl ist, betrifft alle; eine kühle Spalte betrifft eine Person.',
+      en: 'Items or characteristics against people or learning groups, coloured by deviation — or as an answer matrix with the states correct, wrong and not attempted. The pattern is the statement: a row that is cool throughout concerns everyone; a cool column concerns one person.',
     },
     daten: { de: 'Aufgaben je Schüler:in', en: 'Items per student' },
     element: 'aufgaben-heatmap',
@@ -805,8 +819,8 @@ export const BAUSTEINE = [
     schicht: 'anzeige',
     name: { de: 'Abweichung je Lerngruppe', en: 'Deviation per learning group' },
     zweck: {
-      de: 'Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je Klasse um eine Nulllinie. Für die Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt.',
-      en: 'How far is each class above or below the school value? One bar per class around a zero line. For school leadership, the quickest answer to where a conversation is worthwhile.',
+      de: 'Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je Klasse um eine Nulllinie. Für die Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt. Gefärbt wird nach günstig und ungünstig, nicht nach Richtung: beim Anteil unter dem Mindeststandard ist ein Balken nach oben ungünstig.',
+      en: 'How far is each class above or below the school value? One bar per class around a zero line. For school leadership, the quickest answer to where a conversation is worthwhile. Coloured by favourable and unfavourable, not by direction: for the share below the minimum standard a bar going up is unfavourable.',
     },
     daten: { de: 'Kompetenzstufen oder Lösungsquoten je Lerngruppe und Schule', en: 'Competence levels or solution rates per learning group and school' },
     element: 'abweichung-je-gruppe',
@@ -1151,8 +1165,8 @@ export const BAUSTEINE = [
     schicht: 'element',
     name: { de: 'Selbsteinschätzung gegen Ergebnis', en: 'Self-assessment against result' },
     zweck: {
-      de: 'Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwischen beidem ist pädagogisch oft der interessantere Befund als das Ergebnis allein — und sie taucht in keiner Ergebnisrückmeldung auf, die nur Ergebnisse kennt.',
-      en: 'What the student thinks she can do, next to what the test measures. The gap between the two is often the more interesting finding than the result alone — and it appears in no report that knows only results.',
+      de: 'Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwischen beidem ist pädagogisch oft der interessantere Befund als das Ergebnis allein — und sie taucht in keiner Ergebnisrückmeldung auf, die nur Ergebnisse kennt. Im Original auf fünf Stufen gegen die Kompetenzstufe, eine Stufe Abstand gilt als stimmig.',
+      en: 'What the student thinks she can do, next to what the test measures. The gap between the two is often the more interesting finding than the result alone — and it appears in no report that knows only results. In the original on five steps against the competence level; one step apart counts as matching.',
     },
     daten: { de: 'Erhobene Selbsteinschätzung, nicht Teil der Schnittstelle', en: 'Collected self-assessment, not part of the API' },
     element: 'selbsteinschaetzung',

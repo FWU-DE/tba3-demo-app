@@ -21,7 +21,21 @@ export const STANDARD = {
   einheit: '%',
   /** Ab welcher Abweichung in Prozentpunkten ein Balken als auffällig gilt. */
   schwelle: 5,
+  /**
+   * 'hoeher-besser' oder 'niedriger-besser' — ob ein höherer Wert günstig ist.
+   * Beim Anteil unter dem Mindeststandard ist ein Balken nach oben ungünstig;
+   * gefärbt wird nach günstig und ungünstig, nicht nach Richtung (zepf 1.0).
+   */
+  richtung: 'hoeher-besser',
 };
+
+/** 'guenstig' | 'unguenstig' | 'im-rahmen' — die Färbung eines Balkens. */
+export function wertung(delta, schwelle = STANDARD.schwelle, richtung = STANDARD.richtung) {
+  const b = bewertung(delta, schwelle);
+  if (b === 'im-rahmen') return b;
+  const hoeherGut = richtung !== 'niedriger-besser';
+  return (b === 'ueber') === hoeherGut ? 'guenstig' : 'unguenstig';
+}
 
 export const MASSE = { labelBreite: 130, chartBreite: 360, zeile: 30, oben: 28, unten: 30, rechts: 70 };
 
@@ -32,7 +46,7 @@ export function bewertung(delta, schwelle = STANDARD.schwelle) {
 }
 
 export function abweichung(props = {}) {
-  const { titel, bezug, gruppen, einheit, schwelle } = { ...STANDARD, ...props };
+  const { titel, bezug, gruppen, einheit, schwelle, richtung } = { ...STANDARD, ...props };
   const m = MASSE;
   const liste = (Array.isArray(gruppen) ? gruppen : [])
     .filter((g) => g && Number.isFinite(g.wert));
@@ -53,6 +67,7 @@ export function abweichung(props = {}) {
       delta,
       deltaText: `${delta > 0 ? '+' : ''}${delta}`,
       bewertung: bewertung(delta, schwelle),
+      wertung: wertung(delta, schwelle, richtung),
       y,
       x: Math.min(x(0), x(delta)),
       breite: Math.abs(x(delta) - x(0)),

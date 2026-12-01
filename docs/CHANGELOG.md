@@ -11,9 +11,12 @@ Request.
 - `/llms-full.txt`: Skill und alle Dokumente als ein Markdown.
 - Custom Elements Manifest der Bausteine (`packages/bausteine/custom-elements.json`, `/bausteine/custom-elements.json`; `npm run bausteine:manifest`).
 - Dokument „Erkenntnisse aus den Rückmeldungen“ (DE/EN) aus der Erhebung vom 1.12.2026; der Skill übernimmt die Regeln daraus.
+- Baustein `<tba3-homogenitaet>`: Homogenität der Lerngruppe aus der Standardabweichung (Klassenbericht Mathematik).
+- `<tba3-selbsteinschaetzung>`: Stufenskala mit Toleranz (`stufen`, `toleranz`); `<tba3-aufgaben-heatmap>`: Antwortmatrix (`skala: 'zustand'`); `<tba3-abweichung-je-gruppe>`: Färbung nach günstig/ungünstig (`richtung`).
 
 ### Changed
-- Katalog nach der Erhebung vom 1.12.2026: zepf auf TBA3 1.0, neue Zuordnungen bei kompetenztest.de, Technikangabe indibit.
+- Katalog nach der Erhebung vom 1.12.2026: zepf auf TBA3 1.0, neue Zuordnungen bei kompetenztest.de, Technikangabe indibit; Klassenbericht Mathematik mit Homogenität statt Streubereich je Merkmal.
+- Erhebung der Demos neu (`docs/erhebung/rueckmeldungen.json`), Übersichtsbilder der zepf-Rückmeldungen nach TBA3 1.0.
 
 ### Fixed
 - `.gitattributes` erzwingt LF in Repository und Checkout; 14 mit CRLF eingecheckte Dateien auf LF umgestellt.

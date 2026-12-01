@@ -8,22 +8,49 @@
 // Die Farbe kodiert die Abweichung von der Erwartung, nicht die Quote selbst:
 // 40 % sind bei einer schweren Aufgabe gut und bei einer leichten schlecht,
 // und eine Skala, die das nicht trennt, färbt vor allem die Schwierigkeit.
+//
+// Dritte Skala, 'zustand': die Antwortmatrix aus dem Klassenbericht Mathematik
+// des kompetenztest.de („Ergebnisse im Detail“) — Schüler:innen mal Aufgaben,
+// jede Zelle richtig, falsch oder nicht bearbeitet. „Nicht bearbeitet“ ist ein
+// eigener Befund und kein Fehler; die Schnittstelle liefert ihn mit
+// `descriptiveStatistics.other` (Vorschlag in indibit-eu/tba3 #57).
 
 export const NAME = 'aufgaben-heatmap';
+
+/** Die drei Zustände der Antwortmatrix. */
+export const ZUSTAENDE = ['richtig', 'falsch', 'unbearbeitet'];
 
 export const STANDARD = {
   /** [{ id?, label }] — die Zeilen, etwa Aufgaben. */
   zeilen: [],
   /** [{ id?, label }] — die Spalten, etwa Gruppen. */
   spalten: [],
-  /** [{ zeile, spalte, wert, erwartet? }] — wert und erwartet in Prozent. */
+  /** [{ zeile, spalte, wert, erwartet?, zustand? }] — wert und erwartet in Prozent; zustand 'richtig' | 'falsch' | 'unbearbeitet'. */
   werte: [],
   title: '',
   /** Ab welcher Abweichung in Punkten die Farbe voll ausschlägt. */
   spanne: 20,
-  /** 'abweichung' färbt nach Erwartung, 'wert' nach roher Quote. */
+  /** 'abweichung' färbt nach Erwartung, 'wert' nach roher Quote, 'zustand' nach richtig/falsch/nicht bearbeitet. */
   skala: 'abweichung',
 };
+
+/**
+ * Der Zustand einer Zelle in der Antwortmatrix: angegeben, oder aus dem Wert
+ * (ab 50 % richtig). Ohne Wert und ohne Angabe: kein Zustand.
+ */
+export function zustandVon(eintrag) {
+  if (!eintrag) return null;
+  if (ZUSTAENDE.includes(eintrag.zustand)) return eintrag.zustand;
+  if (Number.isFinite(eintrag.wert)) return eintrag.wert >= 50 ? 'richtig' : 'falsch';
+  return null;
+}
+
+/** Die Farbe einer Zelle der Antwortmatrix. */
+export function zustandFarbe(zustand) {
+  if (zustand === 'richtig') return 'color-mix(in srgb, var(--tba3-_farbe-ueber) 70%, var(--tba3-_farbe-flaeche))';
+  if (zustand === 'falsch') return 'color-mix(in srgb, var(--tba3-_farbe-unter) 70%, var(--tba3-_farbe-flaeche))';
+  return 'var(--tba3-_farbe-flaeche)';
+}
 
 export const MASSE = {
   zelle: 40,
@@ -69,16 +96,18 @@ export function raster(props = {}) {
       zellen: spaltenListe.map((spalte, si) => {
         const spaltenId = spalte.id ?? spalte.label ?? String(si);
         const eintrag = nachOrt.get(`${zeilenId}::${spaltenId}`) ?? null;
-        const aus = ausschlag(eintrag, skala, spanne);
+        const zustand = skala === 'zustand' ? zustandVon(eintrag) : null;
+        const aus = skala === 'zustand' ? null : ausschlag(eintrag, skala, spanne);
         return {
           zeile: zeilenId,
           spalte: spaltenId,
           spaltenLabel: spalte.label ?? String(spaltenId),
           wert: eintrag?.wert ?? null,
           erwartet: eintrag?.erwartet ?? null,
+          zustand,
           ausschlag: aus,
-          farbe: farbe(aus),
-          leer: eintrag === null,
+          farbe: skala === 'zustand' ? zustandFarbe(zustand) : farbe(aus),
+          leer: skala === 'zustand' ? zustand === null : eintrag === null,
           x: m.zeilenkopf + si * m.zelle,
           y: m.spaltenkopf + zi * m.zelle,
         };

@@ -1655,7 +1655,7 @@
           "tagName": "tba3-aufgaben-heatmap",
           "customElement": true,
           "summary": "Aufgaben-Heatmap",
-          "description": "Aufgaben-Heatmap — Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung. Das Muster ist die Aussage: eine Zeile, die durchgehend kühl ist, betrifft alle; eine kühle Spalte betrifft eine Person. — Daten aus: /groups/{id}/items",
+          "description": "Aufgaben-Heatmap — Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung — oder als Antwortmatrix mit den Zuständen richtig, falsch und nicht bearbeitet. Das Muster ist die Aussage: eine Zeile, die durchgehend kühl ist, betrifft alle; eine kühle Spalte betrifft eine Person. — Daten aus: /groups/{id}/items",
           "members": [
             {
               "kind": "field",
@@ -1682,7 +1682,7 @@
                 "text": "array"
               },
               "default": "[]",
-              "description": "[{ zeile, spalte, wert, erwartet? }] — wert und erwartet in Prozent."
+              "description": "[{ zeile, spalte, wert, erwartet?, zustand? }] — wert und erwartet in Prozent; zustand 'richtig' | 'falsch' | 'unbearbeitet'."
             },
             {
               "kind": "field",
@@ -1708,7 +1708,7 @@
                 "text": "string"
               },
               "default": "\"abweichung\"",
-              "description": "'abweichung' färbt nach Erwartung, 'wert' nach roher Quote."
+              "description": "'abweichung' färbt nach Erwartung, 'wert' nach roher Quote, 'zustand' nach richtig/falsch/nicht bearbeitet."
             }
           ],
           "events": [
@@ -2545,7 +2545,7 @@
           "tagName": "tba3-selbsteinschaetzung",
           "customElement": true,
           "summary": "Selbsteinschätzung gegen Ergebnis",
-          "description": "Selbsteinschätzung gegen Ergebnis — Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwischen beidem ist pädagogisch oft der interessantere Befund als das Ergebnis allein — und sie taucht in keiner Ergebnisrückmeldung auf, die nur Ergebnisse kennt. — Daten aus: erhobene Selbsteinschätzung, nicht Teil der Schnittstelle",
+          "description": "Selbsteinschätzung gegen Ergebnis — Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwischen beidem ist pädagogisch oft der interessantere Befund als das Ergebnis allein — und sie taucht in keiner Ergebnisrückmeldung auf, die nur Ergebnisse kennt. Im Original auf fünf Stufen gegen die Kompetenzstufe, eine Stufe Abstand gilt als stimmig. — Daten aus: erhobene Selbsteinschätzung, nicht Teil der Schnittstelle",
           "members": [
             {
               "kind": "field",
@@ -2554,7 +2554,7 @@
                 "text": "array"
               },
               "default": "[]",
-              "description": "[{ label, selbst, gemessen }] — beide Werte in Prozent."
+              "description": "[{ label, selbst, gemessen }] — beide Werte in Prozent, mit `stufen` als Stufe 1…n."
             },
             {
               "kind": "field",
@@ -2587,7 +2587,7 @@
                 "text": "number"
               },
               "default": "15",
-              "description": "Ab welcher Lücke in Prozentpunkten eine Zeile auffällt."
+              "description": "Ab welcher Lücke in Prozentpunkten eine Zeile auffällt (Prozentskala)."
             },
             {
               "kind": "field",
@@ -2596,6 +2596,24 @@
                 "text": "string"
               },
               "default": "\"Anteil (%)\""
+            },
+            {
+              "kind": "field",
+              "name": "stufen",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "null",
+              "description": "['I', 'II', 'III', 'IV', 'V'] — schaltet auf eine Stufenskala; null = Prozent."
+            },
+            {
+              "kind": "field",
+              "name": "toleranz",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Stufenskala: wie viele Stufen Abstand noch als stimmig gelten."
             }
           ],
           "events": [
@@ -2962,7 +2980,7 @@
           "tagName": "tba3-abweichung-je-gruppe",
           "customElement": true,
           "summary": "Abweichung je Lerngruppe",
-          "description": "Abweichung je Lerngruppe — Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je Klasse um eine Nulllinie. Für die Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt. — Daten aus: /groups/{id}/competence-levels · /schools/{id}/competence-levels",
+          "description": "Abweichung je Lerngruppe — Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je Klasse um eine Nulllinie. Für die Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt. Gefärbt wird nach günstig und ungünstig, nicht nach Richtung: beim Anteil unter dem Mindeststandard ist ein Balken nach oben ungünstig. — Daten aus: /groups/{id}/competence-levels · /schools/{id}/competence-levels",
           "members": [
             {
               "kind": "field",
@@ -3006,6 +3024,15 @@
               },
               "default": "5",
               "description": "Ab welcher Abweichung in Prozentpunkten ein Balken als auffällig gilt."
+            },
+            {
+              "kind": "field",
+              "name": "richtung",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"hoeher-besser\"",
+              "description": "'hoeher-besser' oder 'niedriger-besser' — ob ein höherer Wert günstig ist. Beim Anteil unter dem Mindeststandard ist ein Balken nach oben ungünstig; gefärbt wird nach günstig und ungünstig, nicht nach Richtung (zepf 1.0)."
             }
           ],
           "events": [
@@ -3367,6 +3394,120 @@
           "declaration": {
             "name": "NetzdiagrammElement",
             "module": "webcomponents/netzdiagramm.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/homogenitaet.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "HomogenitaetElement",
+          "tagName": "tba3-homogenitaet",
+          "customElement": true,
+          "summary": "Homogenität der Lerngruppe",
+          "description": "Homogenität der Lerngruppe — Wie unterschiedlich sind die Ergebnisse in der Klasse? Eine Marke auf einer Strecke von „eher homogen“ bis „eher heterogen“, aus der Standardabweichung — keine Wertung, sondern ein Hinweis darauf, wie stark der Unterricht differenzieren muss. — Daten aus: /groups/{id}/aggregations",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "gruppen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id?, label, streuung, n? }] — streuung: Standardabweichung der Lösungsquoten in Prozentpunkten; die erste ist die Hauptgruppe."
+            },
+            {
+              "kind": "field",
+              "name": "maximum",
+              "type": {
+                "text": "number"
+              },
+              "default": "25",
+              "description": "Streuung in Prozentpunkten, die am rechten Ende („eher heterogen“) steht."
+            }
+          ],
+          "events": [
+            {
+              "name": "gruppe-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-raster",
+              "description": "Vorgabe hell: #ededed, dunkel: #2c3038"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-hervorhebung",
+              "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "HomogenitaetElement",
+          "declaration": {
+            "name": "HomogenitaetElement",
+            "module": "webcomponents/homogenitaet.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-homogenitaet",
+          "declaration": {
+            "name": "HomogenitaetElement",
+            "module": "webcomponents/homogenitaet.js"
           }
         }
       ]

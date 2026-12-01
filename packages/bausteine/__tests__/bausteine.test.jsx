@@ -225,6 +225,15 @@ const DATEN = {
       { id: 'klasse', label: '8a', werte: { zo: 58, gm: 52, rf: 61, ms: 49, dh: 57 } },
     ],
   },
+  homogenitaet: {
+    titel: 'Wie unterschiedlich sind die Ergebnisse?',
+    gruppen: [
+      { id: '8a', label: '8a', streuung: 17.4, n: 27 },
+      { id: '8b', label: '8b', streuung: 11.2, n: 26 },
+      { id: 'schule', label: 'Schule', streuung: 14.9 },
+      { id: 'land', label: 'Land', streuung: 28.3 },
+    ],
+  },
 };
 
 const pascal = (name) => name.replace(/(^|-)([a-zäöü])/g, (_, __, c) => c.toUpperCase());

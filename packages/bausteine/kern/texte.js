@@ -113,6 +113,9 @@ export const TEXTE = {
   'heatmap.hoch': { de: 'hoch', en: 'high' },
   'heatmap.unter': { de: 'unter Erwartung', en: 'below expectation' },
   'heatmap.ueber': { de: 'über Erwartung', en: 'above expectation' },
+  'heatmap.richtig': { de: 'richtig', en: 'correct' },
+  'heatmap.falsch': { de: 'falsch', en: 'wrong' },
+  'heatmap.unbearbeitet': { de: 'nicht bearbeitet', en: 'not attempted' },
 
   // ── Kennzahl-Kachel ─────────────────────────────────────────────────────
   'kachel.ohne-wert': { de: 'kein Wert', en: 'no value' },
@@ -170,6 +173,9 @@ export const TEXTE = {
     de: '{label}: {wert}, {delta} Prozentpunkte',
     en: '{label}: {wert}, {delta} percentage points',
   },
+  'abweichung.guenstig': { de: 'günstig', en: 'favourable' },
+  'abweichung.unguenstig': { de: 'ungünstig', en: 'unfavourable' },
+  'abweichung.im-rahmen': { de: 'im Rahmen', en: 'within range' },
 
   // ── Zwei Gruppen gespiegelt ─────────────────────────────────────────────
   'pyramide.aria': { de: '{titel}: {links} gegen {rechts}', en: '{titel}: {links} versus {rechts}' },
@@ -185,6 +191,16 @@ export const TEXTE = {
     en: 'A radar chart needs at least three sub-competences.',
   },
   'netz.aria': { de: 'Netzdiagramm', en: 'Radar chart' },
+
+  // ── Homogenität der Lerngruppe ──────────────────────────────────────────
+  'homogenitaet.aria': { de: 'Homogenität der Lerngruppe', en: 'Homogeneity of the learning group' },
+  'homogenitaet.leer': { de: 'Keine Streuung vorhanden', en: 'No spread available' },
+  'homogenitaet.homogen': { de: 'eher homogen', en: 'rather homogeneous' },
+  'homogenitaet.heterogen': { de: 'eher heterogen', en: 'rather heterogeneous' },
+  'homogenitaet.zeile': {
+    de: '{label}: Streuung {streuung} Prozentpunkte',
+    en: '{label}: spread {streuung} percentage points',
+  },
 };
 
 /**
@@ -291,6 +307,7 @@ export const TITEL_EN = {
   'abweichung-je-gruppe': 'Deviation per learning group',
   'gruppen-pyramide': 'Two groups mirrored',
   netzdiagramm: 'Radar chart of sub-competences',
+  homogenitaet: 'Homogeneity of the learning group',
 };
 
 /** Endpunkte, die kein Pfad sind, sondern ein Satz — nur die brauchen eine Übersetzung. */

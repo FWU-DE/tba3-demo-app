@@ -326,6 +326,15 @@ export const DEMODATEN = [
         { id: 'land', label: text('Land', 'State'), werte: { sz: 60, sc: 57, le: 62, sp: 55 } },
       ],
     },
+    homogenitaet: {
+      titel: text('Wie unterschiedlich sind die Ergebnisse?', 'How varied are the results?'),
+      gruppen: [
+        { id: '3a', label: '3a Deutsch', streuung: 13.8, n: 25 },
+        { id: '3b', label: '3b Deutsch', streuung: 21.5, n: 24 },
+        { id: '3c', label: '3c Deutsch', streuung: 9.6, n: 26 },
+        { id: 'schule', label: text('Schule', 'School'), streuung: 16.2 },
+      ],
+    },
     glossar: {
       title: text('Begriffe dieser Rückmeldung', 'Terms in this report'),
       eintraege: [
@@ -620,6 +629,14 @@ export const DEMODATEN = [
         { id: 'person', label: 'Ben', werte: { zo: 68, gm: 41, rf: 77, fz: 52, dz: 60 } },
         { id: 'klasse', label: '8b', werte: { zo: 59, gm: 50, rf: 62, fz: 48, dz: 56 } },
         { id: 'land', label: text('Land', 'State'), werte: { zo: 57, gm: 53, rf: 58, fz: 51, dz: 55 } },
+      ],
+    },
+    homogenitaet: {
+      titel: text('Wie unterschiedlich sind die Ergebnisse?', 'How varied are the results?'),
+      gruppen: [
+        { id: '8b', label: '8b Mathematik', streuung: 18.7, n: 26 },
+        { id: 'schule', label: 'Gymnasium Beispielstadt', streuung: 15.1 },
+        { id: 'land', label: text('Land', 'State'), streuung: 27.4 },
       ],
     },
     glossar: {

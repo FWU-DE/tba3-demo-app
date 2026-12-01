@@ -39,6 +39,7 @@ import { BAUPLAN as GRADIENT, MerkmalGradientElement } from './merkmal-gradient.
 import { BAUPLAN as ABWEICHUNG, AbweichungJeGruppeElement } from './abweichung-je-gruppe.js';
 import { BAUPLAN as PYRAMIDE, GruppenPyramideElement } from './gruppen-pyramide.js';
 import { BAUPLAN as NETZ, NetzdiagrammElement } from './netzdiagramm.js';
+import { BAUPLAN as HOMOGEN, HomogenitaetElement } from './homogenitaet.js';
 import { elementKlasse, spracheVon } from './baustein-element.js';
 
 export const PRAEFIX = 'tba3-';
@@ -57,6 +58,7 @@ export const BAUPLAENE = [
   RING, ERREICHUNG, SAETZE,
   FIGUREN, SELBST, GLOSSAR,
   GRADIENT, ABWEICHUNG, PYRAMIDE, NETZ,
+  HOMOGEN,
 ];
 
 /** Elementklassen, nach Elementnamen. */
@@ -83,6 +85,7 @@ export const ELEMENTE = {
   [`${PRAEFIX}${ABWEICHUNG.name}`]: AbweichungJeGruppeElement,
   [`${PRAEFIX}${PYRAMIDE.name}`]: GruppenPyramideElement,
   [`${PRAEFIX}${NETZ.name}`]: NetzdiagrammElement,
+  [`${PRAEFIX}${HOMOGEN.name}`]: HomogenitaetElement,
 };
 
 /**

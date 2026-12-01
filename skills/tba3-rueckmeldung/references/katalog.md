@@ -15,7 +15,7 @@ Welche Rückmeldungen sich an wen richten und welche Bausteine sie zeigen — de
 - **Lernstand-Barometer Deutsch, Klasse 8** (kompetenztest.de (FSU Jena)) — https://lernstand-barometer.ktest.de/login
   Bausteine: Rollensichten, Einzelbericht, Bericht ausgeben, Selbsteinschätzung gegen Ergebnis, Aufgabenbrowser, Übersichtskarten, Tabelle je Person, Namen gegen Codes, Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Auszeichnungen, Erklärtexte, Aufgabenvorschau
 - **Kompetenzstand Mathematik: Klassenbericht, Klasse 8** (kompetenztest.de (FSU Jena)) — https://kompetenztestde.github.io/kompetenzstand-mathematik-klassenbericht/
-  Bausteine: Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Profil-Heatmap, Kennzahl mit Vergleich, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Geführter Ablauf, Erklärtexte
+  Bausteine: Lösungshäufigkeit je Aufgabe, Homogenität der Lerngruppe, Profil-Heatmap, Kennzahl mit Vergleich, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Geführter Ablauf, Erklärtexte
 - **Klassenrückmeldung** (indibit) — https://apps.indibit.eu/tba3/class-teacher
   Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Profil-Heatmap, Fördergruppen, Materialanbindung, Einzelbericht, Tabelle je Person, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Übersichtskarten, Kontextmerkmal als Ring
 - **Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8** (ISQ Berlin) — https://tba3.isqberlin.de/
@@ -99,7 +99,15 @@ Wo liegt der mittlere Bereich je Teilbereich — und wo darin steht eine einzeln
 
 - Daten: Aggregationen je Teilbereich
 - Web Component: `<tba3-perzentilbaender>`
-- In: Kompetenzstand Mathematik: Klassenbericht, Klasse 8; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
+- In: Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
+
+#### Homogenität der Lerngruppe
+
+Wie unterschiedlich sind die Ergebnisse in der Klasse? Eine Marke auf einer Strecke von „eher homogen“ bis „eher heterogen“, aus der Standardabweichung — keine Wertung, sondern ein Hinweis darauf, wie stark der Unterricht differenzieren muss.
+
+- Daten: Standardabweichung je Gruppe (Aggregationen)
+- Web Component: `<tba3-homogenitaet>`
+- In: Kompetenzstand Mathematik: Klassenbericht, Klasse 8
 
 #### Verlauf über Messzeitpunkte
 
@@ -111,7 +119,7 @@ Mehrere Erhebungen als Linie, mit Band und Vergleichslinie. Der einzige Baustein
 
 #### Profil-Heatmap
 
-Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung. Das Muster ist die Aussage: eine Zeile, die durchgehend kühl ist, betrifft alle; eine kühle Spalte betrifft eine Person.
+Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung — oder als Antwortmatrix mit den Zuständen richtig, falsch und nicht bearbeitet. Das Muster ist die Aussage: eine Zeile, die durchgehend kühl ist, betrifft alle; eine kühle Spalte betrifft eine Person.
 
 - Daten: Aufgaben je Schüler:in
 - Web Component: `<tba3-aufgaben-heatmap>`
@@ -175,7 +183,7 @@ Wie hängt das Ergebnis mit einem Hintergrundmerkmal zusammen? Die Lösungsquote
 
 #### Abweichung je Lerngruppe
 
-Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je Klasse um eine Nulllinie. Für die Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt.
+Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je Klasse um eine Nulllinie. Für die Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt. Gefärbt wird nach günstig und ungünstig, nicht nach Richtung: beim Anteil unter dem Mindeststandard ist ein Balken nach oben ungünstig.
 
 - Daten: Kompetenzstufen oder Lösungsquoten je Lerngruppe und Schule
 - Web Component: `<tba3-abweichung-je-gruppe>`
@@ -315,7 +323,7 @@ Aus den Ergebnissen formulierte Sätze zum Übernehmen und Abwandeln. Der Schrit
 
 #### Selbsteinschätzung gegen Ergebnis
 
-Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwischen beidem ist pädagogisch oft der interessantere Befund als das Ergebnis allein — und sie taucht in keiner Ergebnisrückmeldung auf, die nur Ergebnisse kennt.
+Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwischen beidem ist pädagogisch oft der interessantere Befund als das Ergebnis allein — und sie taucht in keiner Ergebnisrückmeldung auf, die nur Ergebnisse kennt. Im Original auf fünf Stufen gegen die Kompetenzstufe, eine Stufe Abstand gilt als stimmig.
 
 - Daten: Erhobene Selbsteinschätzung, nicht Teil der Schnittstelle
 - Web Component: `<tba3-selbsteinschaetzung>`

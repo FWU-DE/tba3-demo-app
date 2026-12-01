@@ -564,7 +564,9 @@ Eigenschaften mit Vorgabe:
   "selbstLabel": "Selbsteinschätzung",
   "gemessenLabel": "Gemessen",
   "schwelle": 15,
-  "xTitel": "Anteil (%)"
+  "xTitel": "Anteil (%)",
+  "stufen": null,
+  "toleranz": 1
 }
 ```
 
@@ -661,7 +663,8 @@ Eigenschaften mit Vorgabe:
   "bezug": {"label":"Schule","wert":null},
   "gruppen": [],
   "einheit": "%",
-  "schwelle": 5
+  "schwelle": 5,
+  "richtung": "hoeher-besser"
 }
 ```
 
@@ -748,6 +751,34 @@ Beispiel (Listen gekürzt — `achsen`: 3 von 4):
     {"id":"person","label":"Anna","werte":{"sz":72,"sc":58,"le":81,"sp":49}},
     {"id":"klasse","label":"3a","werte":{"sz":63,"sc":55,"le":66,"sp":52}},
     {"id":"land","label":"Land","werte":{"sz":60,"sc":57,"le":62,"sp":55}}
+  ]
+}
+```
+
+## `<tba3-homogenitaet>` — Homogenität der Lerngruppe
+
+- Daten aus: `/groups/{id}/aggregations`
+- Ereignisse: `gruppe-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "gruppen": [],
+  "maximum": 25
+}
+```
+
+Beispiel (Listen gekürzt — `gruppen`: 3 von 4):
+
+```json
+{
+  "titel": "Wie unterschiedlich sind die Ergebnisse?",
+  "gruppen": [
+    {"id":"3a","label":"3a Deutsch","streuung":13.8,"n":25},
+    {"id":"3b","label":"3b Deutsch","streuung":21.5,"n":24},
+    {"id":"3c","label":"3c Deutsch","streuung":9.6,"n":26}
   ]
 }
 ```

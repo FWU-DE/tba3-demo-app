@@ -44,8 +44,6 @@ const STIL = `
 .leer { color: var(--tba3-_farbe-text-gedaempft); font-size: 0.9em; }
 `;
 
-const TEILSTRICHE = [0, 25, 50, 75, 100];
-
 function aufbauen(wurzel, zustand, el, t) {
   const e = einschaetzung(zustand);
   const m = e.masse;
@@ -55,12 +53,11 @@ function aufbauen(wurzel, zustand, el, t) {
     return;
   }
 
-  const x = (wert) => m.labelBreite + (wert / 100) * m.chartBreite;
-
   const inhalt = [
-    TEILSTRICHE.map((t) => [
-      s('line', { class: 'raster', x1: x(t), y1: m.oben - 8, x2: x(t), y2: e.hoehe - m.unten + 4 }),
-      s('text', { class: 'raster-text', x: x(t), y: m.oben - 14, 'text-anchor': 'middle', text: `${t}%` }),
+    // Prozent oder Stufen — welche Striche, sagt der Kern.
+    e.ticks.map((strich) => [
+      s('line', { class: 'raster', x1: strich.x, y1: m.oben - 8, x2: strich.x, y2: e.hoehe - m.unten + 4 }),
+      s('text', { class: 'raster-text', x: strich.x, y: m.oben - 14, 'text-anchor': 'middle', text: strich.text }),
     ]),
 
     e.zeilen.map((z) =>
@@ -68,7 +65,7 @@ function aufbauen(wurzel, zustand, el, t) {
         class: 'zeile',
         tabindex: '0',
         role: 'button',
-        'aria-label': t('selbst.zeile', { label: z.label, selbst: z.selbst, gemessen: z.gemessen }),
+        'aria-label': t('selbst.zeile', { label: z.label, selbst: z.selbstText, gemessen: z.gemessenText }),
         onclick: () => el.melden('zeile-gewaehlt', { ...z }),
         onkeydown: (ev) => {
           if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); el.melden('zeile-gewaehlt', { ...z }); }

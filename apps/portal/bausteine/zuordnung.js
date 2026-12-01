@@ -224,6 +224,14 @@ export const NUR_BAUSTEIN = [
       en: 'The profile of one person across the domains — the catalogue is organised by items and levels, not by people. From the zepf English report (survey of 14 Oct 2026).',
     },
   },
+  {
+    baustein: 'homogenitaet',
+    anzeige: { de: 'Homogenität der Lerngruppe', en: 'Homogeneity of the learning group' },
+    grund: {
+      de: 'Eine Marke je Gruppe zwischen „eher homogen“ und „eher heterogen“, aus der Standardabweichung — die Schau hat dafür keine Ansicht. Aus dem Klassenbericht Mathematik des kompetenztest.de (Erhebung 1.12.2026).',
+      en: 'One marker per group between “rather homogeneous” and “rather heterogeneous”, from the standard deviation — the catalogue has no view for it. From the kompetenztest.de mathematics class report (survey of 1 Dec 2026).',
+    },
+  },
 ];
 
 export const ZAHLEN = {

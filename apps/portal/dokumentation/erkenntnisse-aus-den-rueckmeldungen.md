@@ -168,13 +168,22 @@ gewünscht.
 ## Was daraus für die Bausteine folgt
 
 Der Abgleich hat auch gezeigt, wo unsere Bausteine hinter den Originalen
-zurückbleiben. Das ist der Arbeitsvorrat:
+zurückblieben. Mit dieser Erhebung nachgezogen:
+
+| Baustein | Neu |
+|---|---|
+| Selbsteinschätzung | Stufenskala (`stufen`) statt Prozent, Toleranz in Stufen (`toleranz`, Vorgabe 1) |
+| Aufgaben-Heatmap | Antwortmatrix mit drei Zuständen je Zelle: richtig, falsch, nicht bearbeitet (`skala: 'zustand'`) |
+| Abweichung je Lerngruppe | Färbung nach günstig und ungünstig (`richtung: 'niedriger-besser'`), in Worten vorgelesen |
+| Homogenität der Lerngruppe | neu: eine Marke je Gruppe aus der Standardabweichung, wie im Klassenbericht Mathematik |
+
+Noch offen:
 
 | Baustein | Was das Original zusätzlich kann |
 |---|---|
-| Selbsteinschätzung | Fünfstufige Skala statt Prozent, Toleranz in Stufen, Lernziele |
-| Aufgaben-Heatmap | Drei Zustände je Zelle (richtig, falsch, unbearbeitet), Färbung nach Aufgabenmerkmal, Sortierung, Auswahl von Kindern für Fördergruppen |
-| Abweichung je Lerngruppe | Kennzahl-Menü, Färbung nach günstig und ungünstig |
+| Selbsteinschätzung | Vereinbarte Lernziele im Ausdruck |
+| Aufgaben-Heatmap | Färbung nach Aufgabenmerkmal, Sortierung, Auswahl von Kindern für Fördergruppen |
+| Abweichung je Lerngruppe | Kennzahl-Menü |
 | Lernverlauf als Figuren | Zonen je Klassenstufe, Klick zur Einzelansicht |
 | Punktwolke | Lesen gegen Hören mit GER-Schwellen, Auswahl als Tabellenfilter |
 | Kompetenzstufen-Leiste | Umschalter auf Differenz in Prozentpunkten, Vergleich abschaltbar |
@@ -183,7 +192,6 @@ Neue Bausteine, die sich aus der Schnittstelle bauen ließen:
 
 - **Hinweise** nach offengelegten Regeln (alle vier Einrichtungen haben welche,
   keine ist als Baustein nachnutzbar).
-- **Homogenität der Lerngruppe** aus der Standardabweichung.
 - **Aufgabenring je Leitidee** (zepf, Mathematik).
 - **Tabelle der Teilgruppen** einer Schule oder eines Bezirks (indibit).
 - **„Als Tabelle anzeigen“** zu jedem Diagramm, wie bei zepf durchgängig.

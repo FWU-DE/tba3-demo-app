@@ -1,5 +1,5 @@
 {
-  "stand": "2026-10-14T10:59:54.874Z",
+  "stand": "2026-12-01T13:53:13.513Z",
   "befunde": [
     {
       "id": "kt-d3-messwiederholung",
@@ -17,7 +17,7 @@
         "Zeugnissätze"
       ],
       "zaehler": {
-        "svg": 110,
+        "svg": 132,
         "canvas": 0,
         "tabelle": 0,
         "auswahl": 0,
@@ -71,6 +71,31 @@
         "canvas": 0,
         "tabelle": 0,
         "auswahl": 0,
+        "eingabe": 2,
+        "bild": 2,
+        "echartsWurzel": 0
+      },
+      "eigeneElemente": [],
+      "bibliotheken": {
+        "Vue": true
+      }
+    },
+    {
+      "id": "kt-m8-klassenbericht",
+      "einrichtung": "kt",
+      "url": "https://kompetenztestde.github.io/kompetenzstand-mathematik-klassenbericht/",
+      "status": 200,
+      "titel": "Kompetenzstand-Mathematik Klassenbericht",
+      "h1": [
+        "Kompetenzstand-Mathematik: Klassenbericht"
+      ],
+      "h2": [],
+      "reiter": [],
+      "zaehler": {
+        "svg": 2,
+        "canvas": 0,
+        "tabelle": 0,
+        "auswahl": 1,
         "eingabe": 2,
         "bild": 2,
         "echartsWurzel": 0
@@ -254,7 +279,7 @@
       "einrichtung": "zepf",
       "url": "https://zepf-rptu.github.io/TBA3/ma",
       "status": 200,
-      "titel": "TBA3 – Mathe 3",
+      "titel": "Willkommen – TBA3 – Mathe 3",
       "h1": [
         "Mathematik VERA-3"
       ],
@@ -263,15 +288,22 @@
       ],
       "reiter": [],
       "zaehler": {
-        "svg": 20,
+        "svg": 21,
         "canvas": 0,
         "tabelle": 0,
-        "auswahl": 1,
+        "auswahl": 0,
         "eingabe": 0,
-        "bild": 0,
+        "bild": 1,
         "echartsWurzel": 0
       },
-      "eigeneElemente": [],
+      "eigeneElemente": [
+        "tba-ma-app",
+        "tba-header",
+        "tba-menu-control",
+        "tba-welcome-splash-view",
+        "tba-greeting",
+        "tba-nav-card"
+      ],
       "bibliotheken": {}
     },
     {
@@ -279,24 +311,31 @@
       "einrichtung": "zepf",
       "url": "https://zepf-rptu.github.io/TBA3/en",
       "status": 200,
-      "titel": "TBA3 – Englisch 8",
+      "titel": "Willkommen – TBA3 – Englisch 8",
       "h1": [
-        "Englisch VERA 8"
+        "Englisch VERA-8"
       ],
       "h2": [
-        "Willkommen zur Ergebnisrückmeldung von VERA 8: Englisch"
+        "Willkommen zur Ergebnisrückmeldung von VERA-8"
       ],
       "reiter": [],
       "zaehler": {
-        "svg": 19,
+        "svg": 21,
         "canvas": 0,
         "tabelle": 0,
-        "auswahl": 1,
+        "auswahl": 0,
         "eingabe": 0,
-        "bild": 0,
+        "bild": 1,
         "echartsWurzel": 0
       },
-      "eigeneElemente": [],
+      "eigeneElemente": [
+        "tba-en-app",
+        "tba-header",
+        "tba-menu-control",
+        "tba-welcome-splash-view",
+        "tba-greeting",
+        "tba-nav-card"
+      ],
       "bibliotheken": {}
     },
     {
@@ -304,36 +343,44 @@
       "einrichtung": "zepf",
       "url": "https://zepf-rptu.github.io/TBA3/sl",
       "status": 200,
-      "titel": "TBA3 – Schulleitung",
+      "titel": "Überblick – TBA3 – Schulleitung",
       "h1": [
-        "Schul- und Klassenleistung auf einen Blick"
+        "Schul- und Lerngruppenleistung auf einen Blick"
       ],
       "h2": [
-        "Deutsch: Rechtschreibung",
-        "Französisch: Hörverstehen",
-        "Deutsch: Leseverstehen",
-        "Französisch: Leseverstehen",
-        "Englisch: Hörverstehen",
-        "Englisch: Leseverstehen",
+        "Deutsch: Orthografie",
+        "Deutsch: Lesen",
+        "Englisch: Hören",
+        "Englisch: Lesen",
+        "Französisch: Hören",
+        "Französisch: Lesen",
         "Mathematik",
-        "ÜberblickSie sind hier",
-        "Willkommen (alternativ)",
-        "Übersicht",
-        "Vergleich",
+        "Überblick",
+        "Gesamtbild (alt)",
+        "Details",
+        "Gruppenvergleich",
         "Entwicklung",
-        "Material"
+        "Materialien"
       ],
       "reiter": [],
       "zaehler": {
-        "svg": 50,
+        "svg": 73,
         "canvas": 0,
         "tabelle": 0,
-        "auswahl": 2,
+        "auswahl": 1,
         "eingabe": 0,
-        "bild": 0,
+        "bild": 1,
         "echartsWurzel": 0
       },
-      "eigeneElemente": [],
+      "eigeneElemente": [
+        "tba-sl-app",
+        "tba-header",
+        "tba-menu-control",
+        "tba-select-control",
+        "tba-sl-summary-view",
+        "tba-chart-host",
+        "tba-nav-card"
+      ],
       "bibliotheken": {}
     }
   ]
