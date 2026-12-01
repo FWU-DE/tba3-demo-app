@@ -589,7 +589,7 @@ export const SCHICHTEN = {
  * @property {string|null} element   Name in @tba3/bausteine, ohne Präfix, oder null
  * @property {string|null} quelle    Welche Ressource die Demoanwendung dafür abruft:
  *                                   'competence-levels' | 'items' | 'items-schueler' |
- *                                   'aggregationen' | 'gruppen-der-schule' | null.
+ *                                   'aggregationen' | 'gruppen-der-schule' | 'materials' | null.
  *                                   Nur gesetzt, wo es auch einen Baustein gibt — sonst
  *                                   bliebe die Kachel leer.
  * @property {'sachbericht'|'artefakt'} beleg  Woher die Zuordnung stammt: aus dem
@@ -686,7 +686,7 @@ export const BAUSTEINE = [
     },
     daten: { de: 'Standardabweichung je Gruppe (Aggregationen)', en: 'Standard deviation per group (aggregations)' },
     element: 'homogenitaet',
-    quelle: null,
+    quelle: 'items-schueler',
     reiter: null,
     beleg: 'artefakt',
   },
@@ -728,7 +728,7 @@ export const BAUSTEINE = [
     },
     daten: { de: 'Aufgaben je Ebene, mit Leitidee und Pilotierungswert', en: 'Items per level, with key idea and pilot value' },
     element: 'aufgabenring',
-    quelle: null,
+    quelle: 'items',
     reiter: null,
     beleg: 'artefakt',
   },
@@ -855,7 +855,7 @@ export const BAUSTEINE = [
     },
     daten: { de: 'Kompetenzstufen oder Aggregationen je Schule bzw. Lerngruppe', en: 'Competence levels or aggregations per school or learning group' },
     element: 'teilgruppen-tabelle',
-    quelle: null,
+    quelle: 'gruppen-der-schule',
     reiter: null,
     beleg: 'artefakt',
   },
@@ -941,7 +941,7 @@ export const BAUSTEINE = [
     },
     daten: { de: 'Merkmal oder Fördergruppe als Suchanfrage', en: 'A characteristic or support group as a query' },
     element: 'materialanbindung',
-    quelle: null,
+    quelle: 'materials',
     reiter: 'materials',
     beleg: 'sachbericht',
   },
@@ -983,7 +983,7 @@ export const BAUSTEINE = [
     },
     daten: { de: 'Ergebnisse einer Schüler:in', en: 'One student’s results' },
     element: 'einzelbericht',
-    quelle: null,
+    quelle: 'items-schueler',
     reiter: 'students',
     beleg: 'sachbericht',
   },
@@ -997,7 +997,7 @@ export const BAUSTEINE = [
     },
     daten: { de: 'Dieselben Daten, nur in fester Reihenfolge', en: 'The same data, only in a fixed order' },
     element: 'gefuehrter-ablauf',
-    quelle: null,
+    quelle: 'competence-levels',
     reiter: null,
     beleg: 'sachbericht',
   },
@@ -1011,7 +1011,7 @@ export const BAUSTEINE = [
     },
     daten: { de: 'Die gesetzten Filter und ihre Ergebnisse', en: 'The filters set and their results' },
     element: 'hinweise',
-    quelle: null,
+    quelle: 'competence-levels',
     reiter: null,
     beleg: 'sachbericht',
   },
@@ -1025,7 +1025,7 @@ export const BAUSTEINE = [
     },
     daten: { de: 'Vergleichswerte plus eine offengelegte Regel', en: 'Comparison values plus a disclosed rule' },
     element: 'auszeichnungen',
-    quelle: null,
+    quelle: 'competence-levels',
     reiter: null,
     beleg: 'sachbericht',
   },

@@ -31,7 +31,10 @@ import {
   kontextmerkmal, leisteZeilen, mittelwertZeilen, perzentilBaender, schuelerTabelle,
   standardErreichung, streuPunkte, uebersichtsKarten, zeugnissatzWerte,
   abweichungGruppen, gruppenPyramide, merkmalGradient, netzProfil,
+  homogenitaetGruppen, aufgabenRinge, teilgruppenDaten, stufenKennzahlen, einzelDaten, materialDaten, foerderStufe,
 } from '../../utils/reportElements';
+import { stufeAusAnhang } from '../../utils/materialien';
+import { useMaterialien } from '../../hooks/useMaterialien';
 import { useAggregations } from '../../hooks/useAggregations';
 import { useGruppenDerSchule } from '../../hooks/useGruppenDerSchule';
 
@@ -44,11 +47,20 @@ const NACH_GESCHLECHT = { aggregation: 'gender' };
 /** kompetenzstufen-leiste → KompetenzstufenLeiste */
 const pascal = (name) => name.replace(/(^|-)([a-zäöü])/g, (_, __, c) => c.toUpperCase());
 
-const Element = ({ name, ...props }) => {
-  const Komponente = KOMPONENTEN[pascal(name)];
+// `baustein` statt `name`, wo der Baustein selbst eine Eigenschaft `name`
+// hat (der Einzelbericht: der Code der Person).
+const Element = ({ name, baustein, ...props }) => {
+  const Komponente = KOMPONENTEN[pascal(baustein ?? name)];
   if (!Komponente) return null;
-  return <Komponente {...props} />;
+  return baustein ? <Komponente name={name} {...props} /> : <Komponente {...props} />;
 };
+
+/** Ein Baustein mit seinen Kindern, etwa die Schritte des geführten Ablaufs. */
+const Gezeichnet = ({ kinder, ...props }) => (
+  <Element {...props}>
+    {(kinder ?? []).map(({ slot, ...kind }) => <Element key={slot} slot={slot} {...kind} />)}
+  </Element>
+);
 
 /**
  * Die Eigenschaften je Katalogeintrag. Ein Eintrag, der hier fehlt, wird nicht
@@ -117,6 +129,52 @@ const zeichnung = (id, q, hilfe) => {
       const n = netzProfil(q.schueler.data, hilfe);
       return n ? { name: 'netzdiagramm', ...n } : null;
     }
+    case 'homogenitaet': {
+      const gruppen = homogenitaetGruppen(q.schueler.data, { label: hilfe.lerngruppe });
+      return { name: 'homogenitaet', titel: hilfe.homogenitaetTitel, gruppen };
+    }
+    case 'aufgabenring':
+      return { name: 'aufgabenring', ringe: aufgabenRinge(q.aufgaben.data, hilfe) };
+    case 'teilgruppen-tabelle':
+      return {
+        name: 'teilgruppen-tabelle',
+        ...teilgruppenDaten(q.geschwister.data, { schule: q.geschwister.schule?.name ?? '', abRegel: hilfe.abRegelstandard, unterMindest: hilfe.unterMindest }),
+      };
+    case 'automatische-hinweise': {
+      const kennzahlen = stufenKennzahlen(q.stufen.data, q.geschwister.data);
+      return { name: 'hinweise', kennzahlen, regeln: hilfe.hinweisRegeln };
+    }
+    case 'auszeichnungen': {
+      const kennzahlen = stufenKennzahlen(q.stufen.data, q.geschwister.data);
+      return { name: 'auszeichnungen', kennzahlen, regeln: hilfe.auszeichnungRegeln };
+    }
+    case 'einzelbericht': {
+      const e = einzelDaten(q.stufenSchueler.data, { domaene: hilfe.domaene, code: hilfe.personCode });
+      return e ? { baustein: 'einzelbericht', ...e } : null;
+    }
+    case 'materialanbindung': {
+      const foerdern = foerderStufe(q.stufen.data);
+      const materialien = materialDaten(q.materialien.data, stufeAusAnhang, hilfe.materialArt);
+      if (!foerdern || !materialien.length) return null;
+      return {
+        name: 'materialanbindung',
+        befund: hilfe.befund(foerdern),
+        anfrage: { stufe: foerdern.stufe },
+        materialien,
+      };
+    }
+    case 'gefuehrter-ablauf':
+      // Der Ablauf hat keine eigenen Daten: er ordnet drei Bausteine dieser
+      // Ansicht in Schritte, wie der Kompetenzstand Mathematik von kompetenztest.de.
+      return {
+        name: 'gefuehrter-ablauf',
+        schritte: hilfe.ablaufSchritte,
+        kinder: [
+          { slot: 'ueberblick', name: 'uebersichtskarten', karten: uebersichtsKarten(q.stufen.data, hilfe), spalten: 3 },
+          { slot: 'vergleich', name: 'kompetenzstufen-leiste', rows: q.ebenen },
+          { slot: 'aufgaben', name: 'aufgaben-tabelle', items: aufgabenZeilen(q.aufgaben.data).filter((z) => z.expected != null), sortierung: 'delta', richtung: 'ab' },
+        ],
+      };
     case 'punktwolke':
       return {
         name: 'streudiagramm',
@@ -132,10 +190,11 @@ const zeichnung = (id, q, hilfe) => {
 const hatInhalt = (gezeichnet) => {
   if (!gezeichnet) return false;
   if (gezeichnet.kacheln) return gezeichnet.kacheln.length > 0;
-  if (gezeichnet.ringe) return gezeichnet.ringe.length > 0;
+  if (gezeichnet.ringe && !gezeichnet.name) return gezeichnet.ringe.length > 0;
   if (gezeichnet.links) return true;
-  const { rows, items, karten, punkte, werte, zeilen, saetze, reihen, gruppen, achsen } = gezeichnet;
-  return [rows, items, karten, punkte, werte, zeilen, saetze, reihen, gruppen, achsen]
+  if (gezeichnet.kennzahlen && !Array.isArray(gezeichnet.kennzahlen)) return Object.keys(gezeichnet.kennzahlen).length > 0;
+  const { rows, items, karten, punkte, werte, zeilen, saetze, reihen, gruppen, achsen, ringe, materialien, bereiche, schritte } = gezeichnet;
+  return [rows, items, karten, punkte, werte, zeilen, saetze, reihen, gruppen, achsen, ringe, materialien, bereiche, schritte]
     .some((liste) => Array.isArray(liste) && liste.length > 0);
 };
 
@@ -232,6 +291,7 @@ const ReportElementsView = () => {
   const merkmalGruppe = useAggregations('group', selectedGroup, NACH_GESCHLECHT);
   const merkmalSchule = useAggregations('school', geschwister.schule?.id, NACH_GESCHLECHT);
   const merkmalLand = useAggregations('state', selectedState, NACH_GESCHLECHT);
+  const materialien = useMaterialien();
 
   const hilfe = useMemo(() => ({
     // Die Domänenkürzel der Schnittstelle haben Namen; fehlt einer, steht das
@@ -246,6 +306,27 @@ const ReportElementsView = () => {
     geschlechtName: (code) => GENDERS[code] ?? code,
     sprachName: (code) => LANGUAGES[code] ?? code,
     abRegelstandard: t('elemente.abRegelstandard'),
+    unterMindest: t('elemente.unterMindest'),
+    lerngruppe: t('seitenleiste.lerngruppe'),
+    homogenitaetTitel: t('elemente.homogenitaetTitel'),
+    personCode: t('elemente.personCode'),
+    materialArt: (art) => t(`materialien.art.${art}`),
+    befund: ({ stufe, anteil }) => t('elemente.befund', { stufe, anteil }),
+    hinweisRegeln: [
+      { id: 'mindest', kennzahl: 'unterMindest', bezug: 'schuleUnterMindest', vergleich: '>=', wert: 5, prioritaet: 'hoch',
+        text: t('elemente.hinweisMindest'), impuls: t('elemente.hinweisMindestImpuls') },
+      { id: 'regel', kennzahl: 'abRegel', vergleich: '<', wert: 50, prioritaet: 'mittel',
+        text: t('elemente.hinweisRegel'), impuls: t('elemente.hinweisRegelImpuls') },
+    ],
+    auszeichnungRegeln: [
+      { id: 'ueber-schule', kennzahl: 'abRegel', bezug: 'schuleAbRegel', vergleich: '>=', wert: 5, text: t('elemente.auszeichnungSchule') },
+      { id: 'wenige-unten', kennzahl: 'unterMindest', vergleich: '<=', wert: 5, text: t('elemente.auszeichnungMindest') },
+    ],
+    ablaufSchritte: [
+      { id: 'ueberblick', titel: t('elemente.ablaufUeberblick'), text: t('elemente.ablaufUeberblickText') },
+      { id: 'vergleich', titel: t('elemente.ablaufVergleich'), text: t('elemente.ablaufVergleichText') },
+      { id: 'aufgaben', titel: t('elemente.ablaufAufgaben'), text: t('elemente.ablaufAufgabenText') },
+    ],
     klasse: t('elemente.mittelDerLerngruppe'),
     leitidee: (code) => t(`elemente.leitideen.${code}`) || code,
     merkmal: {
@@ -277,7 +358,7 @@ const ReportElementsView = () => {
     { id: 'land', label: t('seitenleiste.bundesland'), daten: merkmalLand.data },
   ], [merkmalGruppe.data, merkmalSchule.data, merkmalLand.data, t]);
 
-  const q = { stufen, aufgaben, schueler, stufenSchueler, ebenen, geschwister, merkmal, gruppe: selectedGroup };
+  const q = { stufen, aufgaben, schueler, stufenSchueler, ebenen, geschwister, merkmal, materialien, gruppe: selectedGroup };
 
   const laedt = [stufen, aufgaben, schueler, stufenSchueler, geschwister, merkmalGruppe]
     .some((a) => a.loading);
@@ -378,14 +459,14 @@ const ReportElementsView = () => {
                           ))}
                         </div>
                       )}
-                      {gezeichnet.ringe && (
+                      {gezeichnet.ringe && !gezeichnet.name && (
                         <div className="flex flex-wrap gap-8">
                           {gezeichnet.ringe.map((ring) => (
                             <Element key={ring.label} name="kontextmerkmal-ring" {...ring} />
                           ))}
                         </div>
                       )}
-                      {!gezeichnet.kacheln && !gezeichnet.ringe && <Element {...gezeichnet} />}
+                      {!gezeichnet.kacheln && !(gezeichnet.ringe && !gezeichnet.name) && <Gezeichnet {...gezeichnet} />}
                     </div>
                   )}
 
