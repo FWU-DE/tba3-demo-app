@@ -27,6 +27,7 @@
     "docs:bilder": "node tools/dokumentbilder.mjs",
     "konsortium:doc": "node tools/konsortium-dokument.mjs",
     "skill:update": "node tools/skill.mjs",
+    "bausteine:manifest": "node tools/custom-elements.mjs",
     "rueckmeldungen:erheben": "node tools/rueckmeldungen-erheben.mjs",
     "originale:aufnehmen": "node tools/originale-aufnehmen.mjs",
     "spec:update": "node tools/update-spec.mjs",

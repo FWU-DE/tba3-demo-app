@@ -8,7 +8,8 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { BAUSTEINE } from '../apps/shared/konsortium.js';
-import { NAME, ORDNER, REFERENZEN, erzeugt, llmsTxt } from './skill.mjs';
+import { DOKUMENTE, seitenPfad } from './dokumente.mjs';
+import { NAME, ORDNER, REFERENZEN, eingerueckt, erzeugt, llmsFullTxt, llmsTxt } from './skill.mjs';
 
 // Zeilenenden wie im Repository: ein Windows-Checkout mit autocrlf liest CRLF.
 const lesen = (pfad) => readFileSync(join(ORDNER, pfad), 'utf8').replace(/\r\n/g, '\n');
@@ -68,5 +69,30 @@ describe('Skill tba3-rueckmeldung', () => {
     for (const pfad of Object.keys(REFERENZEN)) {
       expect(text).toContain(`/skill/${NAME}/${pfad}`);
     }
+  });
+});
+
+describe('llms-full.txt', () => {
+  const text = llmsFullTxt('https://beispiel.test');
+
+  it('enthält den Skill und jedes Dokument, mit Adresse', () => {
+    expect(text).toContain(`Quelle: https://beispiel.test/skill/${NAME}/SKILL.md`);
+    for (const dok of DOKUMENTE) expect(text, dok.slug).toContain(`Quelle: https://beispiel.test${seitenPfad(dok)}`);
+  });
+
+  it('hat genau eine Überschrift erster Ebene und keinen Frontmatter-Kopf', () => {
+    expect(text.split('\n').filter((z) => /^# /.test(z))).toHaveLength(1);
+    expect(text).not.toMatch(/^name: /m);
+  });
+
+  it('wird in llms.txt angeboten', () => {
+    expect(llmsTxt('https://beispiel.test')).toContain('https://beispiel.test/llms-full.txt');
+  });
+});
+
+describe('eingerueckt', () => {
+  it('stuft Überschriften tiefer, aber nicht Kommentare in Codeblöcken', () => {
+    const ein = '# Titel\n\n## Teil\n\n```bash\n# installieren\nnpm i\n```\n';
+    expect(eingerueckt(ein)).toBe('## Titel\n\n### Teil\n\n```bash\n# installieren\nnpm i\n```');
   });
 });

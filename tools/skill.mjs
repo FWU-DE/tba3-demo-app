@@ -13,13 +13,14 @@
 // Eingecheckt statt nur gebaut, damit sich der Skill auch direkt aus dem
 // Repository einbinden lässt.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BAUSTEINE, EINRICHTUNGEN, RUECKMELDUNGEN, SCHICHTEN, ZIELGRUPPEN, rueckmeldungenZu,
 } from '../apps/shared/konsortium.js';
 import { DEMODATEN, lokal } from '../apps/portal/bausteine/demodaten.js';
+import { DOKUMENTE, ORDNER as DOKUMENT_ORDNER, seitenPfad } from './dokumente.mjs';
 import { BASIS } from './maschinenlesbar.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -33,7 +34,7 @@ export const REFERENZEN = {
 
 // Die Web Components erben von HTMLElement; zum Lesen ihrer Baupläne genügt in
 // Node eine leere Klasse. Gezeichnet wird hier nichts.
-async function bauplaene() {
+export async function bauplaene() {
   globalThis.HTMLElement ??= class {};
   const { BAUPLAENE } = await import('../packages/bausteine/webcomponents/index.js');
   return BAUPLAENE;
@@ -166,6 +167,10 @@ export const llmsTxt = (basis = BASIS) => `# TBA3
 
 > Rückmeldung der Ergebnisse von Vergleichsarbeiten (VERA 3 und 8) an Lehrkräfte, Fachkonferenzen, Schulleitungen und Schulaufsicht: eine gemeinsame Schnittstelle, wiederverwendbare Bausteine und die Rückmeldungen des Konsortiums. Prototypen mit Beispieldaten, keine echten Testergebnisse.
 
+## Alles auf einmal
+
+- [llms-full.txt](${basis}/llms-full.txt): der Skill und alle Dokumente als ein Markdown, für Werkzeuge, die genau eine Adresse lesen
+
 ## Skill
 
 - [tba3-rueckmeldung](${basis}/skill/${NAME}/SKILL.md): Ablauf, Regeln und Datenschutz, um aus TBA3-Daten eine Rückmeldung zu bauen
@@ -182,6 +187,7 @@ export const llmsTxt = (basis = BASIS) => `# TBA3
 ## Daten
 
 - [Rückmeldungen und Bausteine als JSON](${basis}/gemeinsam/konsortium.json)
+- [Web Components: Custom Elements Manifest](${basis}/bausteine/custom-elements.json)
 - [Bausteine der Rückmeldungen](${basis}/dokumentation/bausteine-der-rueckmeldungen)
 
 ## Optional
@@ -189,6 +195,55 @@ export const llmsTxt = (basis = BASIS) => `# TBA3
 - [Ein Assistent, der die Auswertung lesen kann (MCP)](${basis}/dokumentation/machbarkeitsstudie-assistent)
 - [Quelltext](https://github.com/FWU-DE/tba3-demo-app)
 `;
+
+/** Ein Markdown-Abschnitt beginnt neu: Überschriften eine Ebene tiefer, damit sie unter dem Abschnittstitel stehen. */
+export function eingerueckt(markdown) {
+  let imCode = false;
+  return markdown
+    .replace(/\r\n/g, '\n')
+    .replace(/^---\n[\s\S]*?\n---\n/, '')
+    .split('\n')
+    .map((zeile) => {
+      // Zeilen in Codeblöcken bleiben, wie sie sind: `# Kommentar` ist dort keine Überschrift.
+      if (/^\s*(```|~~~)/.test(zeile)) imCode = !imCode;
+      return !imCode && /^#{1,5} /.test(zeile) ? `#${zeile}` : zeile;
+    })
+    .join('\n')
+    .trim();
+}
+
+/**
+ * /llms-full.txt — der Skill und alle Dokumente der Seite als ein Markdown.
+ * Für Werkzeuge, die genau eine Adresse lesen (eine URL im Chat, ein
+ * einzelner Abruf). Dieselben Texte wie unter /dokumentation, nur am Stück;
+ * jeder Abschnitt nennt die Adresse seiner Seite.
+ */
+export function llmsFullTxt(basis = BASIS) {
+  // Ein Abschnitt trägt die Überschrift seines Dokuments; darunter steht, woher er kommt.
+  const abschnitt = (markdown, titel, quelle) => {
+    const text = eingerueckt(markdown);
+    const [erste, ...rest] = text.split('\n');
+    return erste.startsWith('## ')
+      ? [erste, '', `Quelle: ${quelle}`, ...rest].join('\n')
+      : [`## ${titel}`, '', `Quelle: ${quelle}`, '', text].join('\n');
+  };
+  const teile = [
+    '# TBA3 — alles auf einer Seite',
+    '',
+    `> Der Skill „${NAME}“ und alle Dokumente von ${basis}, am Stück. Erzeugt aus FWU-DE/tba3-demo-app; die einzelnen Seiten und ihre Markdown-Fassungen stehen unter ${basis}/dokumentation. Prototypen mit Beispieldaten, keine echten Testergebnisse.`,
+    '',
+    abschnitt(readFileSync(join(ORDNER, 'SKILL.md'), 'utf8'), `Skill: ${NAME}`, `${basis}/skill/${NAME}/SKILL.md`),
+    '',
+  ];
+  for (const dok of DOKUMENTE) {
+    teile.push(abschnitt(
+      readFileSync(join(DOKUMENT_ORDNER, dok.datei), 'utf8'),
+      dok.kurz.de,
+      `${basis}${seitenPfad(dok)} — ${dok.beschreibung.de}`,
+    ), '');
+  }
+  return `${teile.join('\n').trimEnd()}\n`;
+}
 
 /** Die erzeugten Dateien: Pfad im Skill-Ordner → Inhalt. */
 export async function erzeugt() {

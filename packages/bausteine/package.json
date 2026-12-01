@@ -10,7 +10,8 @@
     "vue",
     "react",
     "webcomponents",
-    "README.md"
+    "README.md",
+    "custom-elements.json"
   ],
   "exports": {
     ".": "./kern/index.js",
@@ -19,6 +20,7 @@
     "./react": "./react/index.js",
     "./webcomponents": "./webcomponents/index.js"
   },
+  "customElements": "custom-elements.json",
   "peerDependencies": {
     "react": ">=18",
     "vue": ">=3.4"
