@@ -138,6 +138,8 @@ One ring per key idea (or general competence, requirement area), each segment on
 
 *Data:* Items per level, with key idea and pilot value · *Library:* `<tba3-aufgabenring>` · *Found at:* zepf (RPTU)
 
+![One ring per key idea, each segment a sub-item, the fill the learning group’s solution rate; the ring’s solution rate in the centre](/beispiele/bilder/originale/aufgabenring.jpg "Original: zepf (RPTU), Mathematics, grade 3")
+
 ### Table per person
 
 Solution shares per student and sub-domain, sortable and selectable. The table is the most honest display: it compresses nothing and hides nothing.

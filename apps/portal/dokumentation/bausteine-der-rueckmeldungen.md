@@ -138,6 +138,8 @@ Ein Ring je Leitidee (oder allgemeiner Kompetenz, Anforderungsbereich), jedes Se
 
 *Daten:* Aufgaben je Ebene, mit Leitidee und Pilotierungswert · *Bibliothek:* `<tba3-aufgabenring>` · *Gefunden bei:* zepf (RPTU)
 
+![Ein Ring je Leitidee, jedes Segment eine Teilaufgabe, die Füllung die Lösungsquote der Lerngruppe; in der Mitte die Lösungsquote des Rings](/beispiele/bilder/originale/aufgabenring.jpg "Original: zepf (RPTU), Mathematik, Klasse 3")
+
 ### Tabelle je Person
 
 Lösungsanteile je Schüler:in und Teilbereich, sortierbar und auswählbar. Die Tabelle ist die ehrlichste Darstellung: sie verdichtet nichts und verschweigt nichts.
