@@ -1,19 +1,20 @@
 # @tba3/bausteine
 
 Die TBA3-Visualisierungen als **native Web Component, Vue- und React-Komponente**.
-Eine Implementierung, drei Fassungen. Ohne Abhängigkeiten, ohne Design.
+Alle drei Fassungen beruhen auf einer Implementierung. Das Paket hat keine
+Abhängigkeiten und bringt kein eigenes Design mit.
 
-**Demonstrator:** [`/bausteine`](https://tba3.vercel.app/bausteine) — alle
+**Demonstrator:** [`/bausteine`](https://tba3.vercel.app/bausteine) zeigt alle
 Bausteine in allen drei Fassungen nebeneinander, mit Theme-Umschalter.
 
-**Woher sie kommen:** zwölf aus der eigenen Schau, zehn aus den Rückmeldungen
-des Konsortiums — herausgezogen aus fremden Anwendungen, nicht erfunden.
+**Herkunft:** Zwölf Bausteine stammen aus der eigenen Schau, zehn aus den
+Rückmeldungen des Konsortiums, wo sie in fremden Anwendungen gefunden wurden.
 
 ---
 
-## Katalog und Bausteine — der Unterschied
+## Unterschied zwischen Katalog und Bausteinen
 
-Zwei Bereiche zeigen Visualisierungen. Das verwirrt zu Recht:
+Zwei Bereiche zeigen Visualisierungen:
 
 | | `/katalog` | `/bausteine` |
 |---|---|---|
@@ -23,19 +24,19 @@ Zwei Bereiche zeigen Visualisierungen. Das verwirrt zu Recht:
 | Form | Vue-Ansichten mit Filtern und Doku | Paket in drei Fassungen |
 
 Der Katalog ist älter. Seine Ansichten ziehen nach und nach auf die Bausteine
-um — eine umgezogene Ansicht zeigt dann denselben Quelltext, den auch ein
-fremdes Projekt bekommt. Die Übersicht steht in
+um. Eine umgezogene Ansicht nutzt denselben Quelltext, den auch ein fremdes
+Projekt bekommt. Die Übersicht steht in
 [`apps/portal/bausteine/zuordnung.js`](../../apps/portal/bausteine/zuordnung.js),
 wird auf `/bausteine` als Tabelle gezeigt und von
-`zuordnung.test.mjs` gegen die Wirklichkeit geprüft — eine Zuordnungstabelle,
-die niemand nachzieht, ist schlimmer als keine.
+`zuordnung.test.mjs` gegen den tatsächlichen Stand geprüft, damit die Tabelle
+nicht veraltet.
 
 ---
 
-## Warum nicht dreimal geschrieben
+## Aufbau: eine Implementierung für drei Fassungen
 
-Drei Fassungen von Hand hieße dreimal pflegen und dreimal auseinanderdriften.
-Stattdessen:
+Drei von Hand geschriebene Fassungen müssten getrennt gepflegt werden und würden
+auseinanderlaufen. Deshalb ist das Paket so aufgebaut:
 
 ```
 kern/            reine Berechnung: Daten rein, Geometrie raus.
@@ -47,23 +48,22 @@ vue/             Hülle um das Custom Element
 react/           Hülle um das Custom Element
 ```
 
-**Der erste Entwurf gab fertiges SVG als Zeichenkette aus.** Das ließ sich zwar
-in drei Frameworks einsetzen, aber nicht bedienen: an eine per `innerHTML`
+**Der erste Entwurf gab fertiges SVG als Zeichenkette aus.** Das ließ sich in
+drei Frameworks einsetzen, aber nicht bedienen: An eine per `innerHTML`
 eingesetzte Zeichenkette lassen sich keine Ereignisse hängen, und Tabellen und
-Karten sind damit gar nicht zu bauen. Deshalb der Umbau — jetzt baut jeder
-Baustein echte Knoten, und Tooltips, Sortierung, Klick und Tastaturbedienung
-funktionieren.
+Karten lassen sich so nicht bauen. Nach dem Umbau erzeugt jeder Baustein echte
+Knoten, sodass Tooltips, Sortierung, Klick und Tastaturbedienung funktionieren.
 
-Die Hüllen tun genau zwei Dinge, die Vue und React sonst falsch machen:
+Die Hüllen übernehmen zwei Aufgaben, die Vue und React sonst falsch lösen:
 
 1. **Objekte und Arrays als Eigenschaft setzen, nicht als Attribut.** Sonst
    käme ein Array als `"[object Object]"` an.
-2. **`CustomEvent` in die Framework-Welt übersetzen** — `@stufe-gewaehlt` in
+2. **`CustomEvent` für das Framework übersetzen:** `@stufe-gewaehlt` in
    Vue, `onStufeGewaehlt` in React.
 
 `__tests__/bausteine.test.jsx` rendert jeden Baustein in allen drei Fassungen
-und vergleicht das erzeugte DOM Knoten für Knoten. Driftet eine, schlägt der
-Test fehl.
+und vergleicht das erzeugte DOM Knoten für Knoten. Weicht eine Fassung ab,
+schlägt der Test fehl.
 
 ---
 
@@ -85,10 +85,10 @@ Test fehl.
 | `<tba3-kennzahl-kachel>` | Eine Zahl mit Vergleich und kleinem Verlauf | `/groups/{id}/aggregations` | `kachel-gewaehlt` |
 | `<tba3-kontextmerkmal-ring>` | Ein kategoriales Merkmal der Gruppe als Ring, mit Legende und Mitte | `/groups/{id}/items?type=students` | `segment-gewaehlt` |
 | `<tba3-standard-erreichung>` | Eine große Zahl mit ihrer Aufschlüsselung je Fach oder Domäne | `/groups/{id}/competence-levels` | `zeile-gewaehlt` |
-| `<tba3-zeugnissaetze>` | Aus Vorlagen gefüllte Sätze zum Übernehmen — Ausgabe ist Text | `/groups/{id}/competence-levels` | `satz-kopiert` |
+| `<tba3-zeugnissaetze>` | Aus Vorlagen gefüllte Sätze zum Übernehmen; Ausgabe ist Text | `/groups/{id}/competence-levels` | `satz-kopiert` |
 | `<tba3-lernverlauf-figuren>` | Personen als Marken über mehrere Messzeitpunkte, Stufen als benannte Zonen | mehrere Erhebungen je Schüler:in | `person-gewaehlt` |
 | `<tba3-selbsteinschaetzung>` | Selbsteinschätzung neben dem gemessenen Ergebnis, die Lücke als Strecke | erhobene Selbsteinschätzung | `zeile-gewaehlt` |
-| `<tba3-glossar>` | Begriffe mit Suche — der einzige Baustein mit Eingabefeld | keine, datenunabhängig | `suche-geaendert`, `begriff-gewaehlt` |
+| `<tba3-glossar>` | Begriffe mit Suche (der einzige Baustein mit Eingabefeld) | keine, datenunabhängig | `suche-geaendert`, `begriff-gewaehlt` |
 | `<tba3-merkmal-gradient>` | Lösungsquote je Ausprägung eines Merkmals, mehrere Ebenen nebeneinander | `/…/aggregations?aggregation=gender` | `auspraegung-gewaehlt` |
 | `<tba3-abweichung-je-gruppe>` | Ein Balken je Lerngruppe um den Wert der Schule | `/groups/{id}/competence-levels` | `gruppe-gewaehlt` |
 | `<tba3-gruppen-pyramide>` | Zwei Lerngruppen gespiegelt, je Kompetenzstufe | `/groups/{id}/competence-levels` | `stufe-gewaehlt` |
@@ -107,20 +107,20 @@ Test fehl.
 | `<tba3-aufgabenring>` | Ein Ring je Leitidee, ein Segment je Teilaufgabe, gefärbt nach Abstand zur Erwartung; auffällige Teilaufgaben darunter | `/groups/{id}/items` | `aufgabe-gewaehlt`, `ring-gewaehlt` |
 | `<tba3-homogenitaet>` | Eine Marke je Gruppe zwischen „eher homogen“ und „eher heterogen“, aus der Standardabweichung | `/groups/{id}/aggregations` | `gruppe-gewaehlt` |
 
-Die letzten drei stammen **nicht aus der Schau**, sondern aus den Rückmeldungen
-des Konsortiums: die Erhebung am Artefakt am 15.09.2026 hat sie in fremden
-Anwendungen gefunden, wo kein Sachbericht sie genannt hatte. Der Ring und die
+Die letzten drei stammen aus den Rückmeldungen des Konsortiums, nicht aus der
+Schau: Die Erhebung am Artefakt am 15.09.2026 hat sie in fremden Anwendungen
+gefunden, wo kein Sachbericht sie genannt hatte. Der Ring und die
 Standard-Erreichung stehen in der Schulrückmeldung von indibit, die Zeugnissätze
 als eigener Reiter in der Messwiederholung des kompetenztest.de. Alle drei haben
-inzwischen eine Katalog-Ansicht — siehe
+inzwischen eine Katalog-Ansicht, siehe
 [`/dokumentation/bausteine-der-rueckmeldungen`](https://tba3.vercel.app/dokumentation/bausteine-der-rueckmeldungen).
 
-Ohne Katalog-Ansicht sind der Verlauf, die Heatmap und die Kachel: der Verlauf
+Ohne Katalog-Ansicht sind der Verlauf, die Heatmap und die Kachel: Der Verlauf
 braucht mehrere Erhebungen, die Heatmap die Sicht über Lerngruppen hinweg, und
-die Kachel ist zu klein für eine eigene Seite. Die Bibliothek ist eben nicht die Teilmenge der
-Schau — `NUR_BAUSTEIN` in
-[`zuordnung.js`](../../apps/portal/bausteine/zuordnung.js) hält das mit Grund
-fest, und ein Test prüft, dass dort kein Baustein fehlt.
+die Kachel ist zu klein für eine eigene Seite. Die Bibliothek ist also keine
+Teilmenge der Schau. `NUR_BAUSTEIN` in
+[`zuordnung.js`](../../apps/portal/bausteine/zuordnung.js) hält diese Bausteine
+mit Grund fest, und ein Test prüft, dass dort keiner fehlt.
 
 ---
 
@@ -128,8 +128,8 @@ fest, und ein Test prüft, dass dort kein Baustein fehlt.
 
 Jedes Diagramm hat oben rechts einen Umschalter „Als Tabelle anzeigen“: dieselben
 Zahlen als Tabelle, aus denselben Eigenschaften (`webcomponents/tabellen.js`).
-Bausteine, die selbst Tabelle oder Text sind, haben keinen. Wie bei zepf: Wer ein
-Diagramm nicht sehen oder nicht lesen kann, braucht die Werte.
+Bausteine, die selbst Tabelle oder Text sind, haben keinen. Das Vorbild ist zepf:
+Wer ein Diagramm nicht sehen oder nicht lesen kann, braucht die Werte.
 
 ## Native Web Component
 
@@ -166,8 +166,8 @@ Seiten, die kein eigenes Skript ausführen sollen:
 </tba3-perzentilbaender>
 ```
 
-Mehrere Zuweisungen hintereinander zeichnen **einmal** neu, nicht dreimal —
-das Element sammelt sie in einem Microtask.
+Mehrere Zuweisungen hintereinander lösen nur **ein** Neuzeichnen aus, weil das
+Element sie in einem Microtask sammelt.
 
 ## Vue
 
@@ -179,8 +179,8 @@ import { KompetenzstufenLeiste } from '@tba3/bausteine/vue';
 <KompetenzstufenLeiste :rows="zeilen" title="3a Deutsch" @stufe-gewaehlt="zeigen" />
 ```
 
-Oder alle auf einmal — das Plugin meldet nebenbei die Custom Elements bei Vue an,
-sonst warnt es bei jedem Rendern:
+Alle auf einmal registriert das Plugin. Es meldet außerdem die Custom Elements bei
+Vue an, sonst warnt Vue bei jedem Rendern:
 
 ```js
 import { bausteine } from '@tba3/bausteine/vue';
@@ -207,15 +207,15 @@ const { breite, hoehe, zeilen } = leisteGeometrie({ rows });
 
 ---
 
-## Theming — die Bausteine bringen kein Design mit
+## Theming
 
-Sie lesen CSS-Variablen und haben für jede einen **neutralen** Rückfallwert.
-Steht ein Baustein in einer Seite mit eigenen Tokens, übernimmt er deren
-Aussehen; steht er allein, sieht er unauffällig aus statt kaputt.
+Die Bausteine bringen kein eigenes Design mit. Sie lesen CSS-Variablen und haben
+für jede einen **neutralen** Rückfallwert. In einer Seite mit eigenen Tokens
+übernimmt ein Baustein deren Aussehen; ohne sie sieht er neutral aus.
 
 So lässt sich derselbe Baustein im FWU-Portal, bei einem Land mit eigenem Design
-und in einer fremden Anwendung einsetzen, **ohne ihn zu forken**. Genau das ist
-der Punkt der Nachnutzung.
+und in einer fremden Anwendung einsetzen, **ohne ihn zu forken**. Darauf beruht
+die Nachnutzung.
 
 ```css
 tba3-kompetenzstufen-leiste,
@@ -227,32 +227,31 @@ tba3-aufgaben-tabelle {
 }
 ```
 
-Die Namen sind bewusst eigenständig (`--tba3-*`) statt an die Tokens einer
-bestimmten Seite gebunden: ein Baustein darf nicht davon abhängen, dass gerade
-diese Seite ihn umgibt.
+Die Namen sind eigenständig (`--tba3-*`) und nicht an die Tokens einer
+bestimmten Seite gebunden, damit ein Baustein in jeder Seite funktioniert.
 
-### Dark Mode kann jeder Baustein von selbst
+### Dark Mode
 
-Jede Variable hat **zwei** Vorgaben, hell und dunkel. Welche gilt, sagt die
-Seite mit `color-scheme` — der Eigenschaft, die CSS genau dafür hat. Sie
-vererbt, kommt also am Baustein an, ohne dass er etwas davon wissen muss:
+Jede Variable hat **zwei** Vorgaben, hell und dunkel. Welche gilt, legt die
+Seite mit der CSS-Eigenschaft `color-scheme` fest. Sie wird vererbt und
+erreicht so den Baustein, ohne dass er sie selbst abfragen muss:
 
 ```css
 :root { color-scheme: light }       /* Bausteine hell */
-:root { color-scheme: dark }        /* Bausteine dunkel — angehobene Töne,
+:root { color-scheme: dark }        /* Bausteine dunkel, angehobene Töne,
                                        damit die Stufen nicht absaufen */
 :root { color-scheme: light dark }  /* Bausteine folgen dem System */
 ```
 
-Sagt eine Seite nichts, ist sie eine helle Seite, und die Bausteine sind hell.
-Das ist bewusst so: ein Baustein kann nicht wissen, dass das Betriebssystem
-dunkel steht, solange die Seite es nicht mitmacht. Genau daran ist die frühere
-Vorgabe „folge `prefers-color-scheme`" gescheitert — im Katalog standen
-schwarze Balken in weißen Karten, im Demonstrator weiße Schrift auf weißem
-Grund, sobald jemand sein System dunkel gestellt hatte.
+Setzt eine Seite nichts, gilt sie als hell, und die Bausteine sind hell. Ein
+Baustein kann ein dunkel gestelltes Betriebssystem nicht berücksichtigen,
+solange die Seite selbst hell bleibt. Daran ist die frühere Vorgabe „folge
+`prefers-color-scheme`" gescheitert: Bei dunkel gestelltem System standen im
+Katalog schwarze Balken in weißen Karten und im Demonstrator weiße Schrift auf
+weißem Grund.
 
-Erzwingen lässt sich der Modus am einzelnen Baustein über `data-thema` — **am
-Element selbst**, nicht weiter oben im Baum: die Regel dahinter ist
+Erzwingen lässt sich der Modus am einzelnen Baustein über `data-thema`, und zwar
+**am Element selbst**, nicht weiter oben im Baum. Die Regel dahinter ist
 `:host([data-thema="dunkel"])`, und `:host()` prüft nur das Wirtselement. Für
 eine ganze Seite ist `color-scheme` der kürzere Weg.
 
@@ -269,21 +268,21 @@ bleibt.
 ### Warum die Vorgaben nicht am `:host` stehen
 
 Ein `:host { --tba3-farbe-text: #1a1a1a }` setzt die Eigenschaft **auf dem
-Element selbst** und schlägt damit jeden Wert, den die Seite vererbt — das
-Theme der Seite käme nie an. Daran ist der erste Anlauf gescheitert: im dunklen
+Element selbst** und überschreibt damit jeden Wert, den die Seite vererbt. Das
+Theme der Seite käme nie an. Daran ist der erste Anlauf gescheitert: Im dunklen
 Thema blieb der Text schwarz auf schwarz.
 
-Deshalb die Umleitung über einen privaten Namen:
+Deshalb führt der Weg über einen privaten Namen:
 
 ```css
 :host { --tba3-_farbe-text: var(--tba3-farbe-text, light-dark(#1a1a1a, #f1f3f5)); }
 ```
 
-`color-scheme` steht aus demselben Grund **nicht** auf `:host`: es würde sonst
-schlagen, was die Seite vererbt.
+`color-scheme` steht aus demselben Grund **nicht** auf `:host`: Es würde sonst
+überschreiben, was die Seite vererbt.
 
-Gezeichnet wird mit `--tba3-_farbe-text`; gesetzt wird von außen
-`--tba3-farbe-text`. Zwei Tests bewachen das: kein öffentlicher Name darf im
+Gezeichnet wird mit `--tba3-_farbe-text`, von außen gesetzt wird
+`--tba3-farbe-text`. Zwei Tests prüfen das: Kein öffentlicher Name darf im
 Shadow DOM zugewiesen werden, und kein Baustein darf mit einem öffentlichen
 Namen zeichnen.
 
@@ -303,13 +302,13 @@ Die vollständige Liste mit Vorgaben steht in
 [`kern/thema.js`](kern/thema.js). Ein Test prüft, dass dort **keine Markenfarbe
 einer bestimmten Seite** steht.
 
-Die Kompetenzstufen haben absichtlich einen Rot-Grün-Verlauf als Vorgabe und
-keine beliebige Palette: die Stufen tragen eine Ordnung (unter / im / über
+Die Kompetenzstufen haben einen Rot-Grün-Verlauf als Vorgabe statt einer
+beliebigen Palette, weil die Stufen eine Ordnung haben (unter / im / über
 Standard), die ohne Verlauf verloren ginge.
 
-### Wer die Stufenfarben ändert, ändert die Beschriftung mit
+### Stufenfarben und Beschriftung gemeinsam ändern
 
-Auf jeder Stufenfarbe steht Text — das Kürzel im Balken, das Abzeichen in der
+Auf jeder Stufenfarbe steht Text: das Kürzel im Balken, das Abzeichen in der
 Tabelle, die Initialen im Avatar. Eine einzige Inversfarbe reicht dafür nicht:
 Weiß auf dem Gelb der Stufe 3 hat ein Kontrastverhältnis von **2,0**, lesbar
 ist ab **4,5**. Deshalb trägt jede Stufe ihre Beschriftungsfarbe selbst:
@@ -321,7 +320,7 @@ tba3-kompetenzstufen-leiste {
 }
 ```
 
-**Ausrechnen statt raten** — die Rechnung steckt im Paket:
+Das Paket enthält eine Funktion, die den Kontrast nachrechnet:
 
 ```js
 import { pruefeThema } from '@tba3/bausteine';
@@ -330,27 +329,27 @@ const befunde = pruefeThema({ 'stufe-3': '#854d0e' }, { modus: 'hell' });
 // [{ was: 'Beschriftung auf Kompetenzstufe 3', verhaeltnis: 2.54, … }]
 ```
 
-`pruefeThema()` geht jedes Paar durch, an dem ein Baustein wirklich Text auf
-Fläche legt, und gibt zurück, was unter 4,5 bleibt. Zwei Tests lassen sie
-laufen: `__tests__/thema.test.mjs` über die Vorgaben der Bibliothek und
-`apps/portal/bausteine/themen.test.mjs` über die vier Beispiel-Themen des
-Demonstrators — ohne die Beschriftungsfarben fällt „hoher Kontrast" durch.
+`pruefeThema()` geht jedes Paar durch, an dem ein Baustein Text auf eine
+Fläche legt, und gibt zurück, was unter 4,5 bleibt. Zwei Tests nutzen die
+Funktion: `__tests__/thema.test.mjs` für die Vorgaben der Bibliothek und
+`apps/portal/bausteine/themen.test.mjs` für die vier Beispiel-Themen des
+Demonstrators. Ohne die Beschriftungsfarben fällt „hoher Kontrast" durch.
 
 Kommt die Farbe als **Daten** herein (`levels: [{ nameShort, pct, color }]`),
 rechnet der Baustein selbst: `lesbareSchrift()` wählt hell oder dunkel nach dem
-Kontrast, weil dort ein echter Farbwert steht und keine Variable.
+Kontrast, weil dort ein konkreter Farbwert steht und keine Variable.
 
-Zum Ausprobieren: der [Demonstrator](https://tba3.vercel.app/bausteine) hat
-einen Theme-Umschalter mit FWU, neutral, hohem Kontrast und dunkel — derselbe
-Quelltext, vier Anmutungen.
+Der [Demonstrator](https://tba3.vercel.app/bausteine) hat einen
+Theme-Umschalter mit den Themen FWU, neutral, hoher Kontrast und dunkel, alle
+mit demselben Quelltext.
 
 ---
 
-## Sprache — Deutsch und Englisch
+## Sprache: Deutsch und Englisch
 
-Was ein Baustein selbst mitbringt — Spaltenköpfe, Legenden, Leerhinweise,
-Beschriftungen für Vorleseprogramme —, gibt es auf Deutsch und Englisch. Welche
-Sprache gilt, sagt die Seite über `lang`: das Attribut des nächsten Vorfahren,
+Die Texte, die ein Baustein selbst mitbringt (Spaltenköpfe, Legenden,
+Leerhinweise, Beschriftungen für Vorleseprogramme), gibt es auf Deutsch und
+Englisch. Welche Sprache gilt, legt die Seite über `lang` fest: das Attribut des nächsten Vorfahren,
 auch über eine Shadow-Grenze hinweg, sonst `<html lang>`. `en`, `en-GB` …
 ergeben Englisch, alles andere Deutsch.
 
@@ -359,15 +358,15 @@ ergeben Englisch, alles andere Deutsch.
 <section lang="de">         <!-- dieser Abschnitt deutsch -->
 ```
 
-Ändert sich `lang`, zeichnen sich die betroffenen Bausteine neu — die Seite
-muss dafür nichts tun. Die Bibliothek fragt keine Sprachwahl der Seite ab; ein
-Beobachter auf `lang` genügt.
+Ändert sich `lang`, zeichnen sich die betroffenen Bausteine neu, ohne dass die
+Seite etwas tun muss. Die Bibliothek fragt keine Sprachwahl der Seite ab,
+sondern beobachtet `lang`.
 
 Vorgaben von Eigenschaften, die als Text sichtbar werden (`markerLabel`,
 `leerHinweis`, die Zonen der BISTA-Verteilung …), folgen derselben Regel.
-**Was ein Aufrufer setzt, gewinnt immer** — nur ein Wert, der einer Vorgabe in
-einer der beiden Sprachen gleicht, gilt als Vorgabe. So übersteht die
-Übersetzung auch die Vue- und React-Hülle, die beim Durchreichen jede
+**Was ein Aufrufer setzt, hat immer Vorrang.** Nur ein Wert, der einer Vorgabe
+in einer der beiden Sprachen gleicht, gilt als Vorgabe. Deshalb funktioniert die
+Übersetzung auch mit der Vue- und React-Hülle, die beim Durchreichen jede
 Eigenschaft setzen.
 
 Alle Texte stehen in `kern/texte.js`: `TEXTE` (eingebaute Texte, mit
@@ -380,8 +379,8 @@ kommen, zeigt sie, wie sie kommen.
 ## Einen Baustein hinzufügen
 
 1. `kern/<name>.js`: `STANDARD` exportieren und eine Funktion, die aus den
-   Eigenschaften Geometrie bzw. aufbereitete Zeilen macht — Zahlen und Objekte,
-   kein Markup.
+   Eigenschaften Geometrie bzw. aufbereitete Zeilen macht (Zahlen und Objekte,
+   kein Markup).
 2. `webcomponents/<name>.js`: `BAUPLAN` mit `name`, `titel`, `endpunkt`,
    `standard`, `ereignisse`, `stil` und `aufbauen(wurzel, zustand, el, t)`.
    `elementKlasse(BAUPLAN)` macht daraus das Custom Element. Sichtbarer Text
@@ -395,30 +394,30 @@ kommen, zeigt sie, wie sie kommen.
 5. In `apps/portal/bausteine/zuordnung.js` eintragen: entweder bei der
    Katalog-Ansicht, die ihn zeigt, oder unter `NUR_BAUSTEIN` mit Grund.
 
-Die Schritte 3 bis 5 sind nicht Fleiß, sondern Prüfungen: `bausteine.test.jsx`,
+Die Schritte 3 bis 5 werden geprüft: `bausteine.test.jsx`,
 `demodaten.test.mjs` und `zuordnung.test.mjs` schlagen fehl, solange einer
 fehlt.
 
-Vue- und React-Fassung entstehen daraus von selbst — die Adapter lesen nur
-`BAUPLAENE`. Die Tests prüfen, dass alle drei übereinstimmen.
+Vue- und React-Fassung entstehen daraus automatisch, weil die Adapter nur
+`BAUPLAENE` lesen. Die Tests prüfen, dass alle drei übereinstimmen.
 
 ---
 
 ## Stand
 
-Achtzehn Bausteine, alle in drei Fassungen. **Alle zwölf Katalog-Ansichten
-laufen über das Paket** — was die Schau zeigt, ist damit derselbe Quelltext, den
-auch ein fremdes Projekt bekommt. Drei Bausteine stehen ohne Ansicht daneben
-(Verlauf, Heatmap, Kachel).
+Es gibt achtzehn Bausteine, alle in drei Fassungen. **Alle zwölf
+Katalog-Ansichten laufen über das Paket**, die Schau nutzt also denselben
+Quelltext, den auch ein fremdes Projekt bekommt. Drei Bausteine haben keine
+Ansicht (Verlauf, Heatmap, Kachel).
 
-Die drei jüngsten kamen nicht aus eigener Anschauung, sondern aus der Erhebung
-am Artefakt: zehn fremde Rückmeldungen im Browser geöffnet und vier offene
-Repositorien gelesen. Das ist die günstigste Quelle für neue Bausteine, die es
-gibt — vier Einrichtungen haben drei Jahre lang ausprobiert, was eine
-Rückmeldung braucht, und das Ergebnis steht öffentlich da.
+Die drei jüngsten stammen aus der Erhebung am Artefakt: Dafür wurden zehn fremde
+Rückmeldungen im Browser geöffnet und vier offene Repositorien gelesen. Diese
+Quelle ist für neue Bausteine besonders ergiebig, denn vier Einrichtungen haben
+drei Jahre lang ausprobiert, was eine Rückmeldung braucht, und die Ergebnisse
+sind öffentlich.
 
-Zwei Dinge sind beim Umzug bewusst liegen geblieben und stehen als Hinweis in
-der Zuordnungstabelle: das K-Means-Clustering des alten Streudiagramms — Gruppen
-zu bilden ist Auswertung und gehört nicht in einen Baustein — und die zufällige
-vertikale Streuung der BISTA-Verteilung; gleiche Werte stapeln sich jetzt, was
-die ehrlichere Anordnung ist.
+Zwei Funktionen wurden beim Umzug absichtlich nicht übernommen und stehen als
+Hinweis in der Zuordnungstabelle: das K-Means-Clustering des alten
+Streudiagramms (Gruppenbildung ist Auswertung und gehört nicht in einen
+Baustein) und die zufällige vertikale Streuung der BISTA-Verteilung. Gleiche
+Werte stapeln sich jetzt, was die Verteilung genauer wiedergibt.

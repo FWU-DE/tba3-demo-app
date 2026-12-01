@@ -95,7 +95,7 @@ runs into limits of the interface, and where data protection has to come in.
 
 ### Individual children: where the line is
 
-![Re-enacted conversation: the teacher asks which children in 3a are below the minimum standard in reading. One query with type=students, then a table of three student codes with gender and language at home. A note marked red says that this individual data went to the language model.](/dokumentation/bilder/assistent-grenze-en.png "Re-enacted conversation. The question is obvious; the answer is the problem.")
+![Re-enacted conversation: the teacher asks which children in 3a are below the minimum standard in reading. One query with type=students, then a table of three student codes with gender and language at home. A note marked red says that this individual data went to the language model.](/dokumentation/bilder/assistent-grenze-en.png "Re-enacted conversation. The answer contains individual children's data.")
 
 - **Question:** Which children in 3a are below the minimum standard in
   reading?
@@ -114,7 +114,7 @@ runs into limits of the interface, and where data protection has to come in.
   school management, where several classes and levels come together.
 - **The queries must be visible.** A figure whose source you cannot see is no
   use in a conversation about learning levels. The grey box in the images is
-  therefore not decoration but a precondition.
+  therefore a precondition.
 - **The assistant does not replace the report.** It answers questions the report
   leaves open. What a figure means for teaching is still up to the teacher.
 
@@ -127,7 +127,7 @@ runs into limits of the interface, and where data protection has to come in.
   from one with results of individual children. The MCP server should not offer
   individual data at all while this question is open.
 - **Who is asking?** The prototype has no sign-in and no roles. It cannot
-  restrict answers to “your class” even if it wanted to.
+  restrict answers to “your class”.
 - **Unambiguous responses.** Every result should name test, grade and test
   booklet, and the list of learning groups should come from the interface
   instead of a built-in list.

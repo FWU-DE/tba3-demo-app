@@ -1,9 +1,9 @@
 # Findings from the reports
 
-The consortium's eleven reports contain more than building blocks. Their
-rationales, rules and texts hold what the institutions learned over three years
-with teachers, school leaders and school supervision. This page collects what
-can be reused, each with its source.
+Besides the building blocks, the consortium's eleven reports contain
+rationales, rules and texts. They record what the institutions learned over
+three years with teachers, school leaders and school supervision. This page
+collects what can be reused, each with its source.
 
 Survey date: **1 December 2026**. The building blocks themselves are under
 [Building blocks of the reports](/dokumentation/bausteine-der-rueckmeldungen).
@@ -111,8 +111,8 @@ visible, and the hint states its figures.
   I and II or IV and V; hints on individual characteristics compare against a
   reference band.
 
-A warning from one of the originals: there the labels of two levels of a rule
-are swapped, in the code as in the documentation. A disclosed rule needs a test.
+In one of the originals the labels of two levels of a rule are swapped, in the
+code as in the documentation. A disclosed rule should therefore be tested too.
 
 ## Self-assessment
 
@@ -163,20 +163,20 @@ did right after the test. Teachers had asked for this.
 
 ## What applies to the whole application
 
-Nine ideas from the reports are not a display but properties of the whole
-application. They therefore have no element; whoever assembles a report from
+Nine ideas from the reports concern the whole application rather than a single
+display. They therefore have no element; whoever assembles a report from
 the building blocks has to build them in.
 
 - **Role views** (kompetenztest.de, ISQ): supervision, leadership, teacher and
-  student see the same data at their own depth. One library, four
-  compositions.
+  student see the same data at their own depth. All four views are built from
+  the same library.
 - **Filter bar** (indibit, ISQ): level, subject, year and data type belong in
   the address bar. Otherwise a view cannot be shared, and the back button does
-  the wrong thing.
+  not return to the previous view.
 - **Working state** (ISQ, zepf): saving filters, notes and comments. A report
   is rarely read in one sitting.
 - **Export the report** and **Export with a selection** (kompetenztest.de,
-  ISQ, zepf): in a meeting there is paper on the table. Choose what goes in
+  ISQ, zepf): meetings work with printouts. Choose what goes in
   before exporting; a report containing everything does not get read.
 - **Names versus codes** (kompetenztest.de): one action that replaces names
   with codes, for projectors and screen sharing.
@@ -184,8 +184,7 @@ the building blocks has to build them in.
   the data, so text can change without touching the analysis.
 - **Bilingualism** (ISQ): the language choice belongs to the reader and holds
   in every view; data stay untranslated.
-- **Accessibility** (all, see above): make it checkable rather than aspire to
-  it.
+- **Accessibility** (all, see above): set it down as checkable requirements.
 
 ## Cross-check per report
 

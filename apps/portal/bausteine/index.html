@@ -316,21 +316,21 @@
     <h1 lang="de">Bausteine zum Einbauen</h1>
     <h1 lang="en">Building blocks for your own software</h1>
     <p lang="de">
-      Wer eine eigene Rückmeldung baut, muss die Diagramme nicht neu zeichnen.
+      Wer eine eigene Rückmeldung baut, kann die Diagramme übernehmen.
       Jede Visualisierung aus dem <a href="/katalog">Komponentenkatalog</a> gibt
-      es hier als fertiges Softwarepaket (<code>@tba3/bausteine</code>), das sich
-      in eine eigene Anwendung einbauen lässt: als
+      es hier als Softwarepaket (<code>@tba3/bausteine</code>) zum Einbau in eine
+      eigene Anwendung: als
       <strong>Web Component</strong>, die in jeder Webseite läuft, und als
       Komponente für <strong>Vue</strong> und <strong>React</strong>. Alle drei
-      Fassungen zeichnen mit demselben Code; unten stehen sie nebeneinander.
+      Fassungen zeichnen mit demselben Code. Unten stehen sie nebeneinander.
     </p>
     <p lang="en">
-      If you build your own report, you do not have to draw the charts again.
+      If you build your own report, you can reuse the charts.
       Every visualisation from the <a href="/katalog">component catalogue</a> is
-      available here as a ready-made software package (<code>@tba3/bausteine</code>)
+      available here as a software package (<code>@tba3/bausteine</code>)
       for your own application: as a <strong>web component</strong> that runs in
       any web page, and as a component for <strong>Vue</strong> and
-      <strong>React</strong>. All three draw with the same code; they are shown
+      <strong>React</strong>. All three draw with the same code. They are shown
       side by side below.
     </p>
     <p lang="de">
@@ -386,17 +386,17 @@
     <h2 lang="en">Catalogue and building blocks</h2>
     <p lang="de">
       <a href="/katalog"><strong>Der Katalog</strong></a> zeigt jede
-      Visualisierung mit Beispieldaten und erklärt, wofür sie gedacht ist. Er ist
-      zum Anschauen da. <strong>Die Bausteine</strong> sind dieselben
-      Visualisierungen zum Einbauen. Jede Katalog-Ansicht zeichnet mit dem
+      Visualisierung mit Beispieldaten und erklärt, wofür sie gedacht ist.
+      <strong>Die Bausteine</strong> sind dieselben Visualisierungen zum Einbauen
+      in eigene Anwendungen. Jede Katalog-Ansicht zeichnet mit dem
       Baustein, der in der Tabelle neben ihr steht.
       <span id="stand"></span>
     </p>
     <p lang="en">
       <a href="/katalog"><strong>The catalogue</strong></a> shows every
-      visualisation with sample data and explains what it is for. It is there to
-      look at. <strong>The building blocks</strong> are the same visualisations
-      to build in. Every catalogue view draws with the building block listed next
+      visualisation with sample data and explains what it is for.
+      <strong>The building blocks</strong> are the same visualisations for use in
+      your own applications. Every catalogue view draws with the building block listed next
       to it in the table.
       <span id="stand-en"></span>
     </p>
@@ -422,8 +422,8 @@
 </main>
 
 <footer class="wrap">
-  <span lang="de">FWU — TBA3-Projekt</span>
-  <span lang="en">FWU — TBA3 project</span>
+  <span lang="de">FWU, TBA3-Projekt</span>
+  <span lang="en">FWU, TBA3 project</span>
   <span><a href="https://github.com/FWU-DE/tba3-demo-app/tree/main/packages/bausteine">packages/bausteine</a></span>
   <span class="rechtliches">
     <a href="https://softwarehub.schule/impressum" lang="de">Impressum</a>
@@ -567,7 +567,7 @@
       const grund = document.createElement('span');
       grund.className = 'grund';
       grund.append(beide(n.grund));
-      text.append(a, ' — ', beide(n.anzeige), grund);
+      text.append(a, ': ', beide(n.anzeige), grund);
       li.append(vorschau(n.baustein), text);
       liste.append(li);
     }
@@ -599,8 +599,8 @@
     zeile.className = 'herkunft';
     zeile.dataset.herkunft = eintrag.id;
     zeile.append(zweisprachig(
-      `Aus den Rückmeldungen des Konsortiums — gefunden bei ${namen('de')}. `,
-      `From the consortium's feedback reports — found at ${namen('en')}. `,
+      `Aus den Rückmeldungen des Konsortiums, gefunden bei ${namen('de')}. `,
+      `From the consortium's feedback reports, found at ${namen('en')}. `,
     ));
 
     const verweis = document.createElement('a');
@@ -775,7 +775,7 @@
     block.dataset.nachnutzung = bauplan.name;
 
     const auf = document.createElement('summary');
-    auf.append(zweisprachig('Nachnutzen — Eigenschaften, Einbau, Quelltext', 'Reuse — properties, installation, source code'));
+    auf.append(zweisprachig('Nachnutzen: Eigenschaften, Einbau, Quelltext', 'Reuse: properties, installation, source code'));
     block.append(auf);
 
     // Eigenschaften

@@ -6,7 +6,7 @@ den Reiter „Lernmaterialien“ öffnen.
 
 ## Ergebnis
 
-- **Machbar, und zwar ohne Server.** Eine Lehrkraft sammelt zu einer
+- **Machbar ohne Server.** Eine Lehrkraft sammelt zu einer
   Rückmeldung Material, je Kompetenzstufe oder je Gruppe. Diese Sammlung gibt
   die Demoanwendung auf zwei Wegen aus: als **Common Cartridge** (`.imscc`)
   für die Lernplattform und als **PDF** für Papier und Ablage. Beide Dateien
@@ -32,8 +32,7 @@ den Reiter „Lernmaterialien“ öffnen.
 Eine Rückmeldung zeigt, wo eine Lerngruppe steht. Daraus folgt eine Auswahl an
 Material: Übungen für die Gruppe auf Stufe II, Fördermaterial für Stufe I,
 etwas zur Vertiefung für Stufe IV. Gearbeitet wird mit diesem Material aber
-nicht in der Rückmeldung, sondern in der Lernplattform der Schule oder auf
-Papier.
+in der Lernplattform der Schule oder auf Papier.
 
 Untersucht wurde, ob sich eine solche Sammlung so übergeben lässt, dass sie
 dort ohne Abtippen ankommt und ihre Ordnung behält, also welches Material zu
@@ -155,10 +154,10 @@ Der erste Versuch mit der Datei des Prototyps scheiterte zweimal:
 
 Beides ist jetzt im Export behoben: die Kennung von 1.1 statt 1.3 und ein
 Wurzel-`item` ohne Titel. Mit 1.1 geht nichts verloren, denn die Cartridge
-enthält nur Webseiten und eine Gliederung, und dafür reicht diese Fassung
-vollständig. Ein Unit-Test
+enthält nur Webseiten und eine Gliederung, und dafür reicht diese
+Fassung. Ein Unit-Test
 (`apps/demo/src/utils/__tests__/commonCartridgeExport.test.js`) hält beides
-fest. Danach importierte Moodle die **unveränderte** Datei aus der
+fest. Danach importierte Moodle die unveränderte Datei aus der
 Demoanwendung, auf Deutsch wie auf Englisch:
 
 ![Moodle-Kursseite „Klasse 3a Deutsch – Material nach VERA“. Im Abschnitt „Allgemeines“ stehen die Zwischenüberschriften „Kompetenzstufe II – Mindeststandard“ und „Kompetenzstufe III – Regelstandard“, darunter jeweils die Materialien als Textseiten.](/dokumentation/bilder/lms-moodle-kurs-de.png "Der importierte Kurs in Moodle 4.5. Den Kursnamen haben wir beim Import vergeben; die Gliederung stammt aus der Cartridge.")
@@ -260,4 +259,4 @@ erreichte Stufe, die Ergebnisse nach Teilbereich und die passenden Materialien.
 - **Erst mit Material, das die Anwendung selbst besitzt, trägt die Cartridge
   Inhalt.** Das ist dieselbe Grenze wie bei den
   [Mediatheken](machbarkeitsstudie-mediatheken.md): Solange Material nur als
-  Verweis bekannt ist, kann auch die beste Übergabe nur Verweise übergeben.
+  Verweis bekannt ist, kann jeder Export nur Verweise übergeben.

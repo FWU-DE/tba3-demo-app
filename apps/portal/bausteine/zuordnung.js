@@ -52,8 +52,8 @@ export const ZUORDNUNG = [
     baustein: 'standard-erreichung',
     stand: 'umgezogen',
     hinweis: {
-      de: 'Ebenfalls von indibit. Die große Zahl bringt ihre Aufschlüsselung mit, sonst führt sie in die Irre.',
-      en: 'Also from indibit. The big number comes with its breakdown; without it, it would mislead.',
+      de: 'Ebenfalls von indibit. Die Gesamtzahl wird mit ihrer Aufschlüsselung gezeigt, weil sie allein irreführend wäre.',
+      en: 'Also from indibit. The overall figure is shown with its breakdown, because on its own it would be misleading.',
     },
   },
   {
@@ -62,8 +62,8 @@ export const ZUORDNUNG = [
     baustein: 'zeugnissaetze',
     stand: 'umgezogen',
     hinweis: {
-      de: 'Aus der Messwiederholung des kompetenztest.de. Der einzige Baustein, dessen Ausgabe Text ist.',
-      en: 'From the repeated measurement by kompetenztest.de. The only building block whose output is text.',
+      de: 'Aus der Messwiederholung des kompetenztest.de. Der einzige Baustein, der Text ausgibt.',
+      en: 'From the repeated measurement by kompetenztest.de. The only building block that outputs text.',
     },
   },
   {
@@ -96,8 +96,8 @@ export const ZUORDNUNG = [
     baustein: 'aufgaben-tabelle',
     stand: 'umgezogen',
     hinweis: {
-      de: 'Eine Tabelle je Domäne; welche Ebene die Erwartung stellt — Schule oder Bundesland —, wählt die Ansicht.',
-      en: 'One table per domain; the view chooses which level sets the expectation — school or state.',
+      de: 'Eine Tabelle je Domäne; welche Ebene (Schule oder Bundesland) die Erwartung stellt, wählt die Ansicht.',
+      en: 'One table per domain; the view chooses which level (school or state) sets the expectation.',
     },
   },
   {
@@ -126,8 +126,8 @@ export const ZUORDNUNG = [
     baustein: 'streudiagramm',
     stand: 'umgezogen',
     hinweis: {
-      de: 'Ohne das K-Means-Clustering der alten Ansicht — Gruppen zu bilden ist Auswertung und gehört nicht in den Baustein.',
-      en: 'Without the k-means clustering of the old view — forming groups is analysis and does not belong in the building block.',
+      de: 'Ohne das K-Means-Clustering der alten Ansicht. Gruppen zu bilden ist Auswertung und gehört nicht in den Baustein.',
+      en: 'Without the k-means clustering of the old view. Forming groups is analysis and does not belong in the building block.',
     },
   },
   {
@@ -148,24 +148,24 @@ export const NUR_BAUSTEIN = [
     baustein: 'lernstands-verlauf',
     anzeige: { de: 'Lernstands-Verlauf', en: 'Attainment trend' },
     grund: {
-      de: 'Mehrere Erhebungen nebeneinander — der Katalog zeigt immer eine. Wer den Baustein einbaut, hat die Zeitreihe meist schon.',
-      en: 'Several assessments side by side — the catalogue always shows one. Whoever builds this block in usually has the time series already.',
+      de: 'Zeigt mehrere Erhebungen nebeneinander, der Katalog immer nur eine. Wer den Baustein einbaut, hat die Zeitreihe meist schon.',
+      en: 'Shows several assessments side by side; the catalogue always shows one. Anyone who builds this block in usually has the time series already.',
     },
   },
   {
     baustein: 'aufgaben-heatmap',
     anzeige: { de: 'Aufgaben-Heatmap', en: 'Item heatmap' },
     grund: {
-      de: 'Aufgaben gegen Lerngruppen: die Sicht der Schulleitung, nicht die der Lehrkraft — und deshalb keine Ansicht der Schau.',
-      en: 'Items against learning groups: the view of school leadership, not of the teacher — and therefore not a view of the catalogue.',
+      de: 'Aufgaben gegen Lerngruppen: die Sicht der Schulleitung, nicht der Lehrkraft. Deshalb hat die Schau dafür keine Ansicht.',
+      en: 'Items against learning groups: the view of school leadership, not of the teacher. The catalogue therefore has no view for it.',
     },
   },
   {
     baustein: 'kennzahl-kachel',
     anzeige: { de: 'Kennzahl-Kachel', en: 'Key figure tile' },
     grund: {
-      de: 'Eine einzelne Zahl mit Vergleich und kleinem Verlauf. Zu klein für eine eigene Ansicht, zu oft gebraucht, um sie wegzulassen.',
-      en: 'A single number with a comparison and a small trend. Too small for a view of its own, needed too often to leave out.',
+      de: 'Eine einzelne Zahl mit Vergleich und kleinem Verlauf. Für eine eigene Ansicht zu klein, wird aber oft gebraucht.',
+      en: 'A single number with a comparison and a small trend. Too small for a view of its own, but often needed.',
     },
   },
   {
@@ -180,8 +180,8 @@ export const NUR_BAUSTEIN = [
     baustein: 'selbsteinschaetzung',
     anzeige: { de: 'Selbsteinschätzung gegen Ergebnis', en: 'Self-assessment versus result' },
     grund: {
-      de: 'Die Selbsteinschätzung wird erhoben, nicht gemessen — sie steht in keiner Antwort der Schnittstelle. Aus dem Lernstand-Barometer.',
-      en: 'Self-assessment is collected, not measured — it is in no API response. From the Lernstand-Barometer.',
+      de: 'Die Selbsteinschätzung wird erhoben, nicht gemessen, und steht in keiner Antwort der Schnittstelle. Aus dem Lernstand-Barometer.',
+      en: 'Self-assessment is collected, not measured, and is not in any API response. From the Lernstand-Barometer.',
     },
   },
   {
@@ -196,8 +196,8 @@ export const NUR_BAUSTEIN = [
     baustein: 'merkmal-gradient',
     anzeige: { de: 'Lösungsquote nach Merkmal', en: 'Solution rate by characteristic' },
     grund: {
-      de: 'Vergleicht Ausprägungen eines Hintergrundmerkmals über mehrere Ebenen — die Schau zeigt je Ansicht eine Ebene. Aus den Rückmeldungen von indibit (Erhebung 14.10.2026).',
-      en: 'Compares the values of a background characteristic across several levels — the catalogue shows one level per view. From the indibit reports (survey of 14 Oct 2026).',
+      de: 'Vergleicht Ausprägungen eines Hintergrundmerkmals über mehrere Ebenen; die Schau zeigt je Ansicht eine Ebene. Aus den Rückmeldungen von indibit (Erhebung 14.10.2026).',
+      en: 'Compares the values of a background characteristic across several levels; the catalogue shows one level per view. From the indibit reports (survey of 14 Oct 2026).',
     },
   },
   {
@@ -212,7 +212,7 @@ export const NUR_BAUSTEIN = [
     baustein: 'gruppen-pyramide',
     anzeige: { de: 'Zwei Gruppen gespiegelt', en: 'Two groups mirrored' },
     grund: {
-      de: 'Stellt zwei Lerngruppen gegeneinander, die Schau zeigt eine. Aus der Schulleitungsrückmeldung des zepf (Erhebung 14.10.2026).',
+      de: 'Stellt zwei Lerngruppen gegenüber, die Schau zeigt eine. Aus der Schulleitungsrückmeldung des zepf (Erhebung 14.10.2026).',
       en: 'Sets two learning groups against each other; the catalogue shows one. From the zepf school leadership report (survey of 14 Oct 2026).',
     },
   },
@@ -220,8 +220,8 @@ export const NUR_BAUSTEIN = [
     baustein: 'netzdiagramm',
     anzeige: { de: 'Netzdiagramm der Teilkompetenzen', en: 'Radar chart of sub-competences' },
     grund: {
-      de: 'Das Profil einer Person über die Teilbereiche — die Schau ordnet nach Aufgaben und Stufen, nicht nach Personen. Aus der Englisch-Rückmeldung des zepf (Erhebung 14.10.2026).',
-      en: 'The profile of one person across the domains — the catalogue is organised by items and levels, not by people. From the zepf English report (survey of 14 Oct 2026).',
+      de: 'Das Profil einer Person über die Teilbereiche. Die Schau ordnet nach Aufgaben und Stufen, nicht nach Personen. Aus der Englisch-Rückmeldung des zepf (Erhebung 14.10.2026).',
+      en: 'The profile of one person across the domains. The catalogue is organised by items and levels, not by people. From the zepf English report (survey of 14 Oct 2026).',
     },
   },
   {
@@ -236,7 +236,7 @@ export const NUR_BAUSTEIN = [
     baustein: 'auszeichnungen',
     anzeige: { de: 'Auszeichnungen nach offengelegter Regel', en: 'Awards following disclosed rules' },
     grund: {
-      de: 'Regeln kommen von außen wie bei den Hinweisen; die Schau hat dafür keine Ansicht. Aus den Sachberichten.',
+      de: 'Die Regeln kommen wie bei den Hinweisen von außen; die Schau hat dafür keine Ansicht. Aus den Sachberichten.',
       en: 'Rules are supplied from outside as with the hints; the catalogue has no view for them. From the reports.',
     },
   },
@@ -260,72 +260,72 @@ export const NUR_BAUSTEIN = [
     baustein: 'gebietskarte',
     anzeige: { de: 'Gebietskarte', en: 'Area map' },
     grund: {
-      de: 'Ortsangaben sind nicht Teil der Schnittstelle; das Element sagt es sichtbar. Aus den Sachberichten.',
-      en: 'Locations are not part of the API; the element says so visibly. From the reports.',
+      de: 'Ortsangaben sind nicht Teil der Schnittstelle; das Element weist sichtbar darauf hin. Aus den Sachberichten.',
+      en: 'Locations are not part of the API; the element states this visibly. From the reports.',
     },
   },
   {
     baustein: 'fragebogenskalen',
     anzeige: { de: 'Fragebogenskalen', en: 'Questionnaire scales' },
     grund: {
-      de: 'Fragebogendaten sind nicht Teil der Schnittstelle; das Element sagt es sichtbar. Aus den zepf-Rückmeldungen (dort fiktive Werte).',
-      en: 'Questionnaire data are not part of the API; the element says so visibly. From the zepf reports (sample values there).',
+      de: 'Fragebogendaten sind nicht Teil der Schnittstelle; das Element weist sichtbar darauf hin. Aus den zepf-Rückmeldungen (dort fiktive Werte).',
+      en: 'Questionnaire data are not part of the API; the element states this visibly. From the zepf reports (sample values there).',
     },
   },
   {
     baustein: 'aufgabenbrowser',
     anzeige: { de: 'Aufgabenbrowser', en: 'Item browser' },
     grund: {
-      de: 'Aufgabeninhalte sind nicht Teil der Schnittstelle; das Element sagt es sichtbar. Aus den Sachberichten.',
-      en: 'Item content is not part of the API; the element says so visibly. From the reports.',
+      de: 'Aufgabeninhalte sind nicht Teil der Schnittstelle; das Element weist sichtbar darauf hin. Aus den Sachberichten.',
+      en: 'Item content is not part of the API; the element states this visibly. From the reports.',
     },
   },
   {
     baustein: 'aufgabenvorschau',
     anzeige: { de: 'Aufgabenvorschau', en: 'Item preview' },
     grund: {
-      de: 'Aufgabeninhalte sind nicht Teil der Schnittstelle; das Element sagt es sichtbar. Aus den kompetenztest.de-Rückmeldungen.',
-      en: 'Item content is not part of the API; the element says so visibly. From the kompetenztest.de reports.',
+      de: 'Aufgabeninhalte sind nicht Teil der Schnittstelle; das Element weist sichtbar darauf hin. Aus den kompetenztest.de-Rückmeldungen.',
+      en: 'Item content is not part of the API; the element states this visibly. From the kompetenztest.de reports.',
     },
   },
   {
     baustein: 'lernpfade',
     anzeige: { de: 'Lernpfade aus Aufgabenempfehlungen', en: 'Learning paths from item recommendations' },
     grund: {
-      de: 'Daten von außen (Aufgabenkatalog, Empfehlungen), nicht aus der Schnittstelle — die Schau zeigt nur, was die Schnittstelle liefert. Aus dem Rückmeldeportal des ISQ (Beta), Erhebung 1.12.2026.',
-      en: 'Data supplied from outside (item catalogue, recommendations), not from the API — the catalogue only shows what the API delivers. From the ISQ feedback portal (beta), survey of 1 Dec 2026.',
+      de: 'Daten von außen (Aufgabenkatalog, Empfehlungen), nicht aus der Schnittstelle. Die Schau zeigt nur, was die Schnittstelle liefert. Aus dem Rückmeldeportal des ISQ (Beta), Erhebung 1.12.2026.',
+      en: 'Data supplied from outside (item catalogue, recommendations), not from the API. The catalogue only shows what the API delivers. From the ISQ feedback portal (beta), survey of 1 Dec 2026.',
     },
   },
   {
     baustein: 'hinweise',
     anzeige: { de: 'Hinweise nach offengelegten Regeln', en: 'Hints following disclosed rules' },
     grund: {
-      de: 'Text aus Regeln über Kennzahlen — keine Darstellung der Schau. Alle vier Einrichtungen haben so etwas; der Baustein macht die Regel sichtbar (Erhebung 1.12.2026).',
-      en: 'Text from rules over key figures — not a view of the catalogue. All four institutions have something like it; the block makes the rule visible (survey of 1 Dec 2026).',
+      de: 'Text aus Regeln über Kennzahlen, keine Darstellung der Schau. Alle vier Einrichtungen haben so etwas; der Baustein macht die Regel sichtbar (Erhebung 1.12.2026).',
+      en: 'Text from rules over key figures, not a view of the catalogue. All four institutions have something like it; the block makes the rule visible (survey of 1 Dec 2026).',
     },
   },
   {
     baustein: 'teilgruppen-tabelle',
     anzeige: { de: 'Tabelle der Teilgruppen', en: 'Table of subgroups' },
     grund: {
-      de: 'Schulen eines Bezirks oder Klassen einer Schule — die Sicht der Schulaufsicht, die Schau zeigt eine Lerngruppe. Vorbild: subgroups-table in tba3-elements (indibit, MIT).',
-      en: 'Schools of a district or classes of a school — the supervision view; the catalogue shows one learning group. Model: subgroups-table in tba3-elements (indibit, MIT).',
+      de: 'Schulen eines Bezirks oder Klassen einer Schule: die Sicht der Schulaufsicht. Die Schau zeigt eine Lerngruppe. Vorbild: subgroups-table in tba3-elements (indibit, MIT).',
+      en: 'Schools of a district or classes of a school: the supervision view. The catalogue shows one learning group. Model: subgroups-table in tba3-elements (indibit, MIT).',
     },
   },
   {
     baustein: 'aufgabenring',
     anzeige: { de: 'Aufgabenring je Leitidee', en: 'Item ring per key idea' },
     grund: {
-      de: 'Aufgaben gruppiert nach Leitidee als Ringe — die Schau ordnet Aufgaben als Tabelle. Aus der Mathematik-Rückmeldung des zepf, TBA3 1.0 (Erhebung 1.12.2026).',
-      en: 'Items grouped by key idea as rings — the catalogue lists items as a table. From the zepf mathematics report, TBA3 1.0 (survey of 1 Dec 2026).',
+      de: 'Aufgaben nach Leitidee gruppiert als Ringe; die Schau ordnet Aufgaben als Tabelle. Aus der Mathematik-Rückmeldung des zepf, TBA3 1.0 (Erhebung 1.12.2026).',
+      en: 'Items grouped by key idea as rings; the catalogue lists items as a table. From the zepf mathematics report, TBA3 1.0 (survey of 1 Dec 2026).',
     },
   },
   {
     baustein: 'homogenitaet',
     anzeige: { de: 'Homogenität der Lerngruppe', en: 'Homogeneity of the learning group' },
     grund: {
-      de: 'Eine Marke je Gruppe zwischen „eher homogen“ und „eher heterogen“, aus der Standardabweichung — die Schau hat dafür keine Ansicht. Aus dem Klassenbericht Mathematik des kompetenztest.de (Erhebung 1.12.2026).',
-      en: 'One marker per group between “rather homogeneous” and “rather heterogeneous”, from the standard deviation — the catalogue has no view for it. From the kompetenztest.de mathematics class report (survey of 1 Dec 2026).',
+      de: 'Eine Marke je Gruppe zwischen „eher homogen“ und „eher heterogen“, aus der Standardabweichung berechnet. Die Schau hat dafür keine Ansicht. Aus dem Klassenbericht Mathematik des kompetenztest.de (Erhebung 1.12.2026).',
+      en: 'One marker per group between “rather homogeneous” and “rather heterogeneous”, calculated from the standard deviation. The catalogue has no view for it. From the kompetenztest.de mathematics class report (survey of 1 Dec 2026).',
     },
   },
 ];

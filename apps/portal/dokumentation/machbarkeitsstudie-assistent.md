@@ -99,7 +99,7 @@ er an der Schnittstelle an Grenzen stößt und wo der Datenschutz ansetzen muss.
 
 ### Einzelne Kinder: wo die Grenze liegt
 
-![Nachgestelltes Gespräch: Die Lehrkraft fragt, welche Kinder der 3a im Leseverstehen unter dem Mindeststandard liegen. Eine Abfrage mit type=students, dann eine Tabelle mit drei Schülercodes samt Geschlecht und Familiensprache. Ein rot markierter Hinweis sagt, dass diese Einzeldaten an das Sprachmodell gegangen sind.](/dokumentation/bilder/assistent-grenze-de.png "Nachgestelltes Gespräch. Die Frage ist naheliegend, die Antwort ist das Problem.")
+![Nachgestelltes Gespräch: Die Lehrkraft fragt, welche Kinder der 3a im Leseverstehen unter dem Mindeststandard liegen. Eine Abfrage mit type=students, dann eine Tabelle mit drei Schülercodes samt Geschlecht und Familiensprache. Ein rot markierter Hinweis sagt, dass diese Einzeldaten an das Sprachmodell gegangen sind.](/dokumentation/bilder/assistent-grenze-de.png "Nachgestelltes Gespräch. Die Antwort enthält Einzeldaten der Kinder.")
 
 - **Frage:** Welche Kinder in der 3a liegen im Leseverstehen unter dem
   Mindeststandard?
@@ -120,7 +120,7 @@ er an der Schnittstelle an Grenzen stößt und wo der Datenschutz ansetzen muss.
   mit der Schulleitung, wenn mehrere Klassen und Ebenen zusammenkommen.
 - **Die Abfragen müssen sichtbar sein.** Eine Zahl, deren Herkunft man nicht
   sieht, taugt nicht für ein Gespräch über Lernstände. Der graue Kasten in den
-  Bildern ist deshalb kein Beiwerk, sondern eine Voraussetzung.
+  Bildern ist deshalb eine Voraussetzung.
 - **Der Assistent ersetzt die Rückmeldung nicht.** Er beantwortet Fragen, die
   die Rückmeldung offenlässt. Was ein Wert für den Unterricht bedeutet,
   entscheidet weiterhin die Lehrkraft.
@@ -134,7 +134,7 @@ er an der Schnittstelle an Grenzen stößt und wo der Datenschutz ansetzen muss.
   Entscheidung als einer mit Ergebnissen einzelner Kinder. Der MCP-Server
   sollte Einzeldaten gar nicht anbieten, solange diese Frage offen ist.
 - **Wer fragt?** Der Prototyp hat keine Anmeldung und keine Rollen. Er kann
-  nicht auf „Ihre Klasse“ beschränken, selbst wenn er wollte.
+  die Antworten nicht auf „Ihre Klasse“ beschränken.
 - **Eindeutige Antworten.** Jedes Ergebnis sollte Test, Jahrgang und Testheft
   nennen, und die Liste der Lerngruppen sollte aus der Schnittstelle kommen
   statt aus einer fest eingebauten Liste.

@@ -1,6 +1,6 @@
 ---
 name: tba3-rueckmeldung
-description: Baut aus TBA3-Ergebnissen (VERA, Kompetenzstufen, Aufgaben, Aggregationen) eine Rückmeldung für Lehrkraft, Fachkonferenz, Schulleitung, Schulaufsicht oder Schüler:innen — als HTML-Seite mit den TBA3-Bausteinen (Web Components) oder als Text. Nutzen, wenn jemand Ergebnisse einer Lerngruppe, Schule oder eines Landes einordnen, vergleichen, erklären oder als Rückmeldung aufbereiten will, oder nach der TBA3-Schnittstelle, den Bausteinen oder den Rückmeldungen des Konsortiums fragt.
+description: Baut aus TBA3-Ergebnissen (VERA, Kompetenzstufen, Aufgaben, Aggregationen) eine Rückmeldung für Lehrkraft, Fachkonferenz, Schulleitung, Schulaufsicht oder Schüler:innen, als HTML-Seite mit den TBA3-Bausteinen (Web Components) oder als Text. Nutzen, wenn jemand Ergebnisse einer Lerngruppe, Schule oder eines Landes einordnen, vergleichen, erklären oder als Rückmeldung aufbereiten will, oder nach der TBA3-Schnittstelle, den Bausteinen oder den Rückmeldungen des Konsortiums fragt.
 ---
 
 # TBA3: eine Rückmeldung bauen
@@ -8,23 +8,24 @@ description: Baut aus TBA3-Ergebnissen (VERA, Kompetenzstufen, Aufgaben, Aggrega
 TBA3 ist die gemeinsame Schnittstelle, über die Ergebnisse der
 Vergleichsarbeiten (VERA 3 und VERA 8) zurück an Schulen gehen. Die Seite
 <https://tba3.softwarehub.schule> zeigt, was sich daraus bauen lässt. **Alle
-Daten dort sind Beispieldaten, keine echten Testergebnisse** — sag das, wenn du
+Daten dort sind Beispieldaten, keine echten Testergebnisse.** Sag das, wenn du
 Zahlen von dort zeigst.
 
-Eine Rückmeldung beantwortet eine Frage, die jemand im Kollegium wirklich
-stellt. Sie ist nicht die vollständige Auswertung. Der Ablauf:
+Eine Rückmeldung beantwortet eine konkrete Frage aus dem Kollegium und ist
+keine vollständige Auswertung. Der Ablauf:
 
 1. **Zielgruppe und Frage klären.** Wer liest das, und was will die Person
    danach tun? Lehrkraft (Unterricht planen), Fachkonferenz (Schwerpunkte
    setzen), Schulleitung (Lage der Schule), Schulaufsicht (Schulen begleiten),
    Schüler:in (eigener Stand), Eltern (Elternabend, Elternbrief; siehe
-   „Für Eltern“ unten). Fehlt die Zielgruppe, frag nach — sie bestimmt
-   alles Weitere.
-2. **Bausteine wählen.** Nimm die Bausteine, die genau diese Frage
-   beantworten, in [references/katalog.md](references/katalog.md). Dort steht
-   auch, welche der elf Rückmeldungen des Konsortiums sich an diese Zielgruppe
-   richten und welche Bausteine sie benutzen — das ist der erprobte
-   Ausgangspunkt. Drei bis sechs Bausteine reichen meist.
+   „Für Eltern“ unten). Fehlt die Zielgruppe, frag nach; von ihr hängen
+   die weiteren Schritte ab.
+2. **Bausteine wählen.** Nimm die Bausteine aus
+   [references/katalog.md](references/katalog.md), die diese Frage
+   beantworten. Dort steht auch, welche der elf Rückmeldungen des Konsortiums
+   sich an diese Zielgruppe richten und welche Bausteine sie benutzen. Diese
+   Zusammenstellungen sind ein erprobter Ausgangspunkt. Drei bis sechs
+   Bausteine reichen meist.
 3. **Daten holen** (unten), immer mit einer Vergleichsebene.
 4. **Bauen**: als HTML-Seite mit den Web Components
    ([references/bausteine.md](references/bausteine.md)) oder als Text, wenn
@@ -42,15 +43,15 @@ Sonst direkt über HTTP (JSON, ohne Anmeldung, nur `GET`):
 
 | Basis | Was |
 |---|---|
-| `https://tba3.softwarehub.schule` | Beispieldaten der Seite, stabil — für Demos |
+| `https://tba3.softwarehub.schule` | Beispieldaten der Seite, stabil, für Demos |
 | `https://apps.indibit.eu/tba3-api` | Referenzserver; Werte können sich je Abruf ändern |
 
 Neun Endpunkte, je Ebene (`groups`, `schools`, `states`) dieselben drei:
 
-- `/{ebene}/{id}/competence-levels` — Verteilung auf die Kompetenzstufen I–V
-- `/{ebene}/{id}/items` — je Aufgabe: Lösungshäufigkeit, erwartete Quote,
+- `/{ebene}/{id}/competence-levels`: Verteilung auf die Kompetenzstufen I–V
+- `/{ebene}/{id}/items`: je Aufgabe Lösungshäufigkeit, erwartete Quote,
   Stufe, Kompetenzen (`competences`)
-- `/{ebene}/{id}/aggregations` — Mittelwerte, Häufigkeiten, nach Merkmal
+- `/{ebene}/{id}/aggregations`: Mittelwerte, Häufigkeiten, nach Merkmal
   (`aggregation=competence|gender`)
 
 Parameter: `comparison` (z. B. `3b-deutsch`, `state-average`,
@@ -128,8 +129,8 @@ Aus den Rückmeldungen des Konsortiums
   nie stillschweigend eines wählen.
 - **Keine Rangliste von Personen.** Stärken und Entwicklungsbedarfe gelten
   Kompetenzen, nicht Kindern.
-- **Weniger ist mehr.** Eine Rückmeldung, die alles enthält, wird nicht
-  gelesen. Nimm, was die Frage beantwortet.
+- **Nur aufnehmen, was die Frage beantwortet.** Eine Rückmeldung, die alles
+  enthält, wird nicht gelesen.
 - **Testhefte nicht vermischen.** Lösungsquoten aus verschiedenen Testheften
   (`properties.booklet`) weder vergleichen noch zusammenfassen; Kompetenzstufen
   darf man vergleichen.
@@ -144,11 +145,11 @@ Aus den Rückmeldungen des Konsortiums
 - **Für Schüler:innen**: einen Teilbereich nur ab mindestens fünf Aufgaben
   zurückmelden, keine Zahlen und keinen Landesvergleich, jede Schüler:in bekommt
   mindestens eine Stärke.
+- **Die Rückmeldung ersetzt nicht das Gespräch.** Formuliere Befunde als
+  Anlass zum Nachsehen, nicht als Urteil über Unterricht.
 
 Begründungen und Quellen zu diesen Regeln:
 `https://tba3.softwarehub.schule/dokumentation/erkenntnisse-aus-den-rueckmeldungen`.
-- **Die Rückmeldung ersetzt nicht das Gespräch.** Formuliere Befunde als
-  Anlass zum Nachsehen, nicht als Urteil über Unterricht.
 
 ## Für Eltern
 
@@ -218,7 +219,7 @@ geladen:
 - Aussehen über CSS-Variablen (`--tba3-farbe-marke`, `--tba3-stufe-1` …
   `--tba3-stufe-5`), Sprache über `lang`, hell/dunkel über `color-scheme`.
 - Stell über jeden Baustein eine Überschrift, die die Frage nennt, und
-  darunter ein, zwei Sätze, was man sieht — mit Bezugswert.
+  darunter ein, zwei Sätze, was man sieht, mit Bezugswert.
 - Alle Bausteine nebeneinander ansehen:
   `https://tba3.softwarehub.schule/bausteine/`.
 
@@ -227,4 +228,4 @@ geladen:
 Materialempfehlungen (`/materials`) sind ein Entwurf; der Katalog darin ist
 klein. Rückmeldeelemente ohne Web Component (Fördergruppen, Geführter Ablauf,
 Automatische Hinweise …) baust du als Text oder einfaches HTML nach ihrer
-Beschreibung im Katalog — sag dazu, dass es dafür noch keinen Baustein gibt.
+Beschreibung im Katalog und sagst dazu, dass es dafür noch keinen Baustein gibt.

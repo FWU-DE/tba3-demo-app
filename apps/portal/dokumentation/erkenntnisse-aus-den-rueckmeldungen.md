@@ -1,9 +1,9 @@
 # Erkenntnisse aus den Rückmeldungen
 
-Die elf Rückmeldungen des Konsortiums enthalten mehr als Bausteine. In ihren
-Begründungen, Regeln und Texten steckt, was die Einrichtungen in drei Jahren mit
-Lehrkräften, Schulleitungen und Schulaufsicht gelernt haben. Diese Seite sammelt
-das, was sich nachnutzen lässt, jeweils mit Quelle.
+Die elf Rückmeldungen des Konsortiums enthalten neben den Bausteinen auch
+Begründungen, Regeln und Texte. Darin steht, was die Einrichtungen in drei
+Jahren mit Lehrkräften, Schulleitungen und Schulaufsicht gelernt haben. Diese
+Seite sammelt, was sich nachnutzen lässt, jeweils mit Quelle.
 
 Stand der Erhebung: **1. Dezember 2026**. Die Bausteine selbst stehen unter
 [Bausteine der Rückmeldungen](/dokumentation/bausteine-der-rueckmeldungen).
@@ -115,9 +115,9 @@ Regel ist sichtbar, und der Hinweis nennt seine Zahlen.
   und II oder IV und V; Hinweise für einzelne Merkmale vergleichen mit einem
   Referenzband.
 
-Eine Warnung aus einem der Originale: Dort sind die Beschriftungen zweier
-Stufen einer Regel vertauscht, im Quelltext wie in der Dokumentation. Eine
-offengelegte Regel braucht einen Test.
+In einem der Originale sind die Beschriftungen zweier Stufen einer Regel
+vertauscht, im Quelltext wie in der Dokumentation. Auch eine offengelegte Regel
+sollte deshalb getestet werden.
 
 ## Selbsteinschätzung
 
@@ -170,20 +170,20 @@ gewünscht.
 
 ## Was für die ganze Anwendung gilt
 
-Neun Ideen aus den Rückmeldungen sind keine Anzeige, sondern Eigenschaften der
-ganzen Anwendung. Sie haben deshalb kein Element; wer eine Rückmeldung aus den
+Neun Ideen aus den Rückmeldungen betreffen die ganze Anwendung und keine
+einzelne Anzeige. Sie haben deshalb kein Element; wer eine Rückmeldung aus den
 Bausteinen zusammensetzt, muss sie selbst einbauen.
 
 - **Rollensichten** (kompetenztest.de, ISQ): Schulaufsicht, Schulleitung,
-  Lehrkraft und Schüler:in sehen dieselbe Datenlage in eigener Tiefe. Eine
-  Bibliothek, vier Zusammenstellungen.
+  Lehrkraft und Schüler:in sehen dieselbe Datenlage in eigener Tiefe. Alle vier
+  Sichten entstehen aus derselben Bibliothek.
 - **Filterleiste** (indibit, ISQ): Ebene, Fach, Jahrgang und Datentyp gehören
   in die Adresszeile. Sonst lässt sich eine Ansicht nicht verschicken, und der
-  Zurück-Knopf tut das Falsche.
+  Zurück-Knopf führt nicht zur vorigen Ansicht.
 - **Arbeitsstand** (ISQ, zepf): Filter, Notizen und Kommentare speichern. Eine
   Rückmeldung wird selten in einer Sitzung gelesen.
 - **Bericht ausgeben** und **Export mit Auswahl** (kompetenztest.de, ISQ,
-  zepf): In der Konferenz liegt Papier auf dem Tisch. Vor dem Export
+  zepf): In Konferenzen wird mit Ausdrucken gearbeitet. Vor dem Export
   auswählen, was hineinkommt; ein Bericht, der alles enthält, wird nicht
   gelesen.
 - **Namen gegen Codes** (kompetenztest.de): ein Griff, der Namen durch Codes
@@ -192,7 +192,7 @@ Bausteinen zusammensetzt, muss sie selbst einbauen.
   halten, damit sich Text ändern lässt, ohne die Auswertung anzufassen.
 - **Zweisprachigkeit** (ISQ): Die Sprachwahl gehört der Leserin und gilt in
   allen Ansichten; Daten bleiben unübersetzt.
-- **Barrierefreiheit** (alle, siehe oben): prüfbar machen statt anstreben.
+- **Barrierefreiheit** (alle, siehe oben): als prüfbare Anforderungen festlegen.
 
 ## Gegenprüfung je Rückmeldung
 

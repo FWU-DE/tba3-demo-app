@@ -6,7 +6,7 @@ on 14 October 2026. How to get there: in the demo application, open the
 
 ## Result
 
-- **Feasible, and with no server involved.** A teacher collects material for a
+- **Feasible without a server.** A teacher collects material for a
   report, per competence level or per group. The demo application outputs this
   collection in two ways: as a **Common Cartridge** (`.imscc`) for the
   learning platform and as a **PDF** for paper and filing. Both files are
@@ -30,9 +30,8 @@ on 14 October 2026. How to get there: in the demo application, open the
 
 A report shows where a learning group stands. A selection of material follows
 from it: exercises for the group at level II, support material for level I,
-something to go deeper for level IV. But the work with this material does not
-happen in the report. It happens in the school's learning platform or on
-paper.
+something to go deeper for level IV. But the work with this material
+happens in the school's learning platform or on paper.
 
 The question was whether such a collection can be handed over so that it
 arrives there without retyping and keeps its order, that is, which material
@@ -155,10 +154,10 @@ The first attempt with the prototype's file failed twice:
 
 Both are now fixed in the export: the identifier of 1.1 instead of 1.3, and a
 root `item` without a title. Nothing is lost with 1.1, because the cartridge
-contains only web pages and a structure, and this version covers that
-completely. A unit test
+contains only web pages and a structure, and this version covers
+that. A unit test
 (`apps/demo/src/utils/__tests__/commonCartridgeExport.test.js`) pins both.
-After that, Moodle imported the **unmodified** file from the demo application,
+After that, Moodle imported the unmodified file from the demo application,
 in German and in English:
 
 ![Moodle course page "Class 3a German – material after VERA". In the "General" section, the headings "Competence level II – Minimum standard" and "Competence level III – Standard", each followed by the materials as pages.](/dokumentation/bilder/lms-moodle-kurs-en.png "The imported course in Moodle 4.5. We gave the course its name during the import; the structure comes from the cartridge.")
@@ -258,5 +257,5 @@ reached, the results by sub-area and the matching materials.
 - **Only with material the application owns does the cartridge carry
   content.** This is the same limit as with the
   [media libraries](machbarkeitsstudie-mediatheken.md): as long as material is
-  known only as a reference, even the best handover can only hand over
+  known only as a reference, any export can only hand over
   references.
