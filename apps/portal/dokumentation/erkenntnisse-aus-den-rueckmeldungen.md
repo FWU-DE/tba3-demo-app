@@ -168,6 +168,51 @@ gewünscht.
 - **Fokusführung und Vorlesen** in beiden Mathematik-Berichten
   (kompetenztest.de).
 
+## Was für die ganze Anwendung gilt
+
+Neun Ideen aus den Rückmeldungen sind keine Anzeige, sondern Eigenschaften der
+ganzen Anwendung. Sie haben deshalb kein Element; wer eine Rückmeldung aus den
+Bausteinen zusammensetzt, muss sie selbst einbauen.
+
+- **Rollensichten** (kompetenztest.de, ISQ): Schulaufsicht, Schulleitung,
+  Lehrkraft und Schüler:in sehen dieselbe Datenlage in eigener Tiefe. Eine
+  Bibliothek, vier Zusammenstellungen.
+- **Filterleiste** (indibit, ISQ): Ebene, Fach, Jahrgang und Datentyp gehören
+  in die Adresszeile. Sonst lässt sich eine Ansicht nicht verschicken, und der
+  Zurück-Knopf tut das Falsche.
+- **Arbeitsstand** (ISQ, zepf): Filter, Notizen und Kommentare speichern. Eine
+  Rückmeldung wird selten in einer Sitzung gelesen.
+- **Bericht ausgeben** und **Export mit Auswahl** (kompetenztest.de, ISQ,
+  zepf): In der Konferenz liegt Papier auf dem Tisch. Vor dem Export
+  auswählen, was hineinkommt; ein Bericht, der alles enthält, wird nicht
+  gelesen.
+- **Namen gegen Codes** (kompetenztest.de): ein Griff, der Namen durch Codes
+  ersetzt, für Beamer und Bildschirmfreigabe.
+- **Erklärtexte** (alle): Tooltips, Glossar und Touren getrennt von den Daten
+  halten, damit sich Text ändern lässt, ohne die Auswertung anzufassen.
+- **Zweisprachigkeit** (ISQ): Die Sprachwahl gehört der Leserin und gilt in
+  allen Ansichten; Daten bleiben unübersetzt.
+- **Barrierefreiheit** (alle, siehe oben): prüfbar machen statt anstreben.
+
+## Gegenprüfung je Rückmeldung
+
+Stand 1. Dezember 2026: Jeder Baustein, den der Katalog einer Rückmeldung
+zuordnet, hat ein Element, außer den Ideen für die ganze Anwendung oben.
+
+| Rückmeldung | Bausteine | davon ohne Element |
+|---|---|---|
+| kompetenztest.de, Messwiederholung Deutsch 3 | 11 | Rollensichten, Namen gegen Codes |
+| kompetenztest.de, Lernstand-Barometer Deutsch 8 | 14 | Rollensichten, Bericht ausgeben, Namen gegen Codes, Erklärtexte |
+| kompetenztest.de, Kompetenzstand Mathematik: Schülerbericht | 6 | Barrierefreiheit |
+| kompetenztest.de, Kompetenzstand Mathematik: Klassenbericht | 8 | Erklärtexte |
+| indibit, Klassenrückmeldung | 11 | – |
+| indibit, Schulrückmeldung | 12 | Filterleiste |
+| indibit, Schulaufsichtsrückmeldung | 9 | Filterleiste |
+| ISQ, Rückmeldeportal | 21 | Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit |
+| zepf, Mathematik 3 | 10 | Erklärtexte, Export mit Auswahl, Arbeitsstand |
+| zepf, Englisch 8 | 11 | Erklärtexte, Export mit Auswahl, Arbeitsstand |
+| zepf, Schulleitung | 12 | Erklärtexte, Export mit Auswahl, Arbeitsstand |
+
 ## Was daraus für die Bausteine folgt
 
 Der Abgleich hat auch gezeigt, wo unsere Bausteine hinter den Originalen

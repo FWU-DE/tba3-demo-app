@@ -34,6 +34,20 @@ describe('Bausteine der Rückmeldungen', () => {
     expect(eintrag.eigen).toBe(true);
   });
 
+  it('gibt jedem Baustein außerhalb des Rahmens ein Element', () => {
+    const ohne = BAUSTEINE.filter((b) => !b.element && b.schicht !== 'rahmen').map((b) => b.id);
+    expect(ohne, 'Element bauen oder als Rahmen begründen').toEqual([]);
+  });
+
+  it('nennt jeden Rahmenbaustein in den Erkenntnissen, in beiden Sprachen', () => {
+    const de = readFileSync(new URL('../apps/portal/dokumentation/erkenntnisse-aus-den-rueckmeldungen.md', import.meta.url), 'utf8');
+    const en = readFileSync(new URL('../apps/portal/dokumentation/erkenntnisse-aus-den-rueckmeldungen.en.md', import.meta.url), 'utf8');
+    for (const b of BAUSTEINE.filter((x) => x.schicht === 'rahmen' && !x.element)) {
+      expect(de, b.id).toContain(`**${b.name.de}**`);
+      expect(en, b.id).toContain(`**${b.name.en}**`);
+    }
+  });
+
   it('führt jeden Baustein des Katalogs mit einem eigenen Abschnitt', () => {
     const text = eingecheckt();
     for (const b of BAUSTEINE) expect(text, b.id).toContain(`### ${b.name.de}`);

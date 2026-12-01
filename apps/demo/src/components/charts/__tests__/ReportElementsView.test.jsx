@@ -59,6 +59,7 @@ const api = {
   getStateCompetenceLevels: vi.fn(),
   getStateItems: vi.fn(),
   getStateAggregations: vi.fn(),
+  getMaterials: vi.fn(),
 };
 
 vi.mock('../../../services/tba3Api', () => ({ tba3Api: api }));
@@ -105,6 +106,12 @@ describe('Rückmeldeelemente', () => {
     api.getSchoolAggregations.mockImplementation(merkmalAntwort);
     api.getStateAggregations.mockImplementation(merkmalAntwort);
 
+    // Material aus dem Entwurf /materials, an Stufe I gehängt — die Stufe, auf
+    // der in diesen Daten die Hälfte der Lerngruppe steht.
+    api.getMaterials.mockResolvedValue({
+      data: [{ id: 'm1', title: 'Lesespur', kind: 'support', attachments: [{ scope: 'competence-level', refName: 'Ia' }] }],
+    });
+
     window.history.replaceState({}, '', '/');
     localStorage.clear();
   });
@@ -138,10 +145,36 @@ describe('Rückmeldeelemente', () => {
     const verlauf = await screen.findByTestId('ohne-daten-verlauf-ueber-messzeitpunkte');
     expect(verlauf.textContent).toMatch(/Erhebungen|measurements/);
 
-    // Die Materialanbindung hat keinen Baustein, aber einen Reiter, der
-    // dieselbe Frage beantwortet.
-    const material = screen.getByTestId('ohne-daten-materialanbindung');
-    expect(material.textContent).toMatch(/Lernmaterialien|Learning materials/);
+    // Die Gebietskarte hat einen Baustein, aber die Schnittstelle keine
+    // Ortsangaben — die Karte sagt, was fehlt.
+    const karte = screen.getByTestId('ohne-daten-gebietskarte');
+    expect(karte.textContent).toMatch(/Ortsangabe|location/);
+  });
+
+  it('verbindet den Befund mit Material aus /materials', async () => {
+    zeichnen();
+    const zeichnung = await screen.findByTestId('zeichnung-materialanbindung', {}, { timeout: 3000 });
+    const el = zeichnung.querySelector('tba3-materialanbindung');
+    await waitFor(() => expect(el.shadowRoot.textContent).toContain('Lesespur'));
+    expect(el.shadowRoot.querySelector('.befund').textContent).toBe('50 % der Lerngruppe auf Stufe I');
+    expect(el.shadowRoot.querySelector('.aussen').textContent).toMatch(/Entwurf/);
+  });
+
+  it('zeigt im Einzelbericht einen Code statt des Namens', async () => {
+    zeichnen();
+    const zeichnung = await screen.findByTestId('zeichnung-einzelbericht', {}, { timeout: 3000 });
+    const el = zeichnung.querySelector('tba3-einzelbericht');
+    await waitFor(() => expect(el.shadowRoot.textContent).toContain('Schüler:in A'));
+    expect(el.shadowRoot.textContent).not.toContain('Anna');
+  });
+
+  it('ordnet im geführten Ablauf andere Bausteine als Schritte', async () => {
+    zeichnen();
+    const zeichnung = await screen.findByTestId('zeichnung-gefuehrter-ablauf', {}, { timeout: 3000 });
+    const ablauf = zeichnung.querySelector('tba3-gefuehrter-ablauf');
+    expect(ablauf.querySelector('[slot="ueberblick"]').tagName.toLowerCase()).toBe('tba3-uebersichtskarten');
+    expect(ablauf.querySelector('[slot="vergleich"]')).not.toBeNull();
+    await waitFor(() => expect(ablauf.shadowRoot.querySelector('slot').name).toBe('ueberblick'));
   });
 
   it('zeigt zu jedem Baustein, welche Einrichtungen ihn genannt haben', async () => {

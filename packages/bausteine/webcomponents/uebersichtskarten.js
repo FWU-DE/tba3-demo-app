@@ -153,10 +153,9 @@ function aufbauen(wurzel, zustand, el, t) {
     raster.append(kachel);
   }
 
-  wurzel.append(
-    zustand.title ? h('figcaption', { text: zustand.title }) : null,
-    raster,
-  );
+  // append(null) schriebe „null“ in die Seite.
+  if (zustand.title) wurzel.append(h('figcaption', { text: zustand.title }));
+  wurzel.append(raster);
 }
 
 export const BAUPLAN = {
