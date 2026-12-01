@@ -2377,7 +2377,7 @@
           "tagName": "tba3-lernverlauf-figuren",
           "customElement": true,
           "summary": "Lernverlauf als Figuren",
-          "description": "Lernverlauf als Figuren — Jede Schüler:in als eigene Figur auf einer Fläche aus Messzeitpunkt und Fähigkeit, die Kompetenzstufen als benannte Zonen statt als Zahlen. In der Messwiederholung sind es Vögel, deren Art die Stufe trägt — eine Darstellung, die eine Drittklässlerin über sich selbst lesen kann. — Daten aus: mehrere Erhebungen je Schüler:in",
+          "description": "Lernverlauf als Figuren — Jede Schüler:in als eigene Figur auf einer Fläche aus Messzeitpunkt und Fähigkeit, die Kompetenzstufen als benannte Zonen statt als Zahlen. In der Messwiederholung sind es Vögel: die Flughöhe ist der Punktwert, die Art die Trainingsgruppe (Silbenmöwe, Wortfink, Textadler, nach Punktschwellen der letzten Messung), ein Schwarm je Messzeitpunkt — eine Darstellung, die eine Drittklässlerin über sich selbst lesen kann. — Daten aus: mehrere Erhebungen je Schüler:in",
           "members": [
             {
               "kind": "field",

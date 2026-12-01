@@ -1,6 +1,8 @@
 // Abweichung je Lerngruppe — Berechnung.
 //
-// Aus der Schulleitungsrückmeldung des zepf (`classDeviationConfig`): ein
+// Aus der Schulleitungsrückmeldung des zepf (`classDeviationConfig`, seit
+// TBA3 1.0 `groupDeviationConfig` mit Kennzahl-Menü und Färbung nach
+// „günstig/ungünstig“ statt nach Richtung): ein
 // Balken je Klasse um eine Nulllinie, die der Wert der Schule ist. Für die
 // Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt.
 //

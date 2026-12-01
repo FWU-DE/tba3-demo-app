@@ -2,11 +2,13 @@
 //
 // Gefunden in der Messwiederholung des kompetenztest.de: `BirdsResultsView.vue`
 // neben `Feather.vue` und `BirdColorPicker.vue`. Jede Schüler:in ist dort ein
-// Vogel, dessen **Art** die Kompetenzstufe trägt — Adler, Fink, Silbe, Möwe —,
-// und der über die Messzeitpunkte hinweg steigt oder sinkt.
+// Vogel, der über die Messzeitpunkte hinweg steigt oder sinkt: die Flughöhe ist
+// der Punktwert, die **Art** die Trainingsgruppe — Silbenmöwe, Wortfink,
+// Textadler, nach Punktschwellen der letzten Messung (`variables.ts`,
+// `trainingGroupThresholdDict`). Die Zonen hängen dort von der Klassenstufe ab.
 //
 // Warum das mehr ist als ein hübsches Bild: Eine Drittklässlerin kann über sich
-// selbst lesen, dass sie vom Finken zum Adler geworden ist. „Kompetenzstufe III
+// selbst lesen, dass sie vom Wortfinken zum Textadler geworden ist. „Kompetenzstufe III
 // im Leseverstehen" kann sie nicht lesen. Die Metapher ist die Übersetzung, und
 // sie gehört zur Rückmeldung, nicht zur Verzierung.
 //

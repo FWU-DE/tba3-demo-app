@@ -50,7 +50,7 @@ Was an diesen Verweisen vorläufig ist:
 
 - **Messwiederholung Deutsch, Klasse 3** (kompetenztest.de (FSU Jena)): Entstanden in Zusammenarbeit mit TBA II.
 - **Kompetenzstand Mathematik: Klassenbericht, Klasse 8** (kompetenztest.de (FSU Jena)): Nach dem Sachbericht veröffentlicht (08.10.2026) und mit der Erhebung vom 14.10.2026 aufgenommen. In der Demo „Demo-Zugang: Ja“ wählen und anmelden.
-- **Klassenrückmeldung** (indibit): Die Komponentenbibliothek ist als tba3-elements veröffentlicht. Lizenz: MIT.
+- **Klassenrückmeldung** (indibit): Die Komponentenbibliothek ist als tba3-elements veröffentlicht (Lizenz: MIT, eigene Demo unter indibit-eu.github.io/tba3-elements/demo/). Die Demo hier ist nicht aus ihr gebaut; ihr Quelltext ist nicht veröffentlicht.
 - **Schulaufsichtsrückmeldung** (indibit): Das Land Hessen setzt für seine Rückmeldungen an die Schulaufsicht auf diesem Entwicklungsstand auf.
 - **Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8** (ISQ Berlin): Demo erreichbar bis 31.10.2027; Umzug des Repositoriums geplant, die bisherige Adresse verlangt eine Anmeldung (Stand 14.10.2026). Gestaltungsentscheidungen, Architektur- und API-Dokumentation liegen im Repositorium. Fördersystem, Aufgabenempfehlungen und KI-Aufgaben sind als Beta gekennzeichnet.
 
@@ -226,7 +226,7 @@ Mehrere Teilkompetenzen auf je einer Achse, eine Person gegen Klasse und Verglei
 
 Ein kategoriales Merkmal der Gruppe — sozioökonomischer Status, Teilnahmequote, Geschlecht, Sprache zuhause — als Ring mit Legende, die Mitte trägt die Gesamtzahl oder die mittlere Kategorie. Ergebnisse ohne Zusammensetzung der Gruppe sind nicht einzuordnen; deshalb steht dieser Ring in der Schulrückmeldung viermal nebeneinander.
 
-*Daten:* Kovariaten je Schüler:in · *Bibliothek:* `<tba3-kontextmerkmal-ring>` · *Gefunden bei:* indibit, zepf (RPTU)
+*Daten:* Kovariaten je Schüler:in · *Bibliothek:* `<tba3-kontextmerkmal-ring>` · *Gefunden bei:* indibit
 
 ![Drei Ringdiagramme nebeneinander: Teilnahmequote 80 %, Geschlecht und Sprache zuhause mit Gesamtzahl 214 in der Mitte und Legende darunter.](/beispiele/bilder/originale/kontextmerkmal-ring.jpg "Original: indibit, Schulrückmeldung")
 
@@ -234,7 +234,7 @@ Ein kategoriales Merkmal der Gruppe — sozioökonomischer Status, Teilnahmequot
 
 ### Lernverlauf als Figuren
 
-Jede Schüler:in als eigene Figur auf einer Fläche aus Messzeitpunkt und Fähigkeit, die Kompetenzstufen als benannte Zonen statt als Zahlen. In der Messwiederholung sind es Vögel, deren Art die Stufe trägt — eine Darstellung, die eine Drittklässlerin über sich selbst lesen kann.
+Jede Schüler:in als eigene Figur auf einer Fläche aus Messzeitpunkt und Fähigkeit, die Kompetenzstufen als benannte Zonen statt als Zahlen. In der Messwiederholung sind es Vögel: die Flughöhe ist der Punktwert, die Art die Trainingsgruppe (Silbenmöwe, Wortfink, Textadler, nach Punktschwellen der letzten Messung), ein Schwarm je Messzeitpunkt — eine Darstellung, die eine Drittklässlerin über sich selbst lesen kann.
 
 *Daten:* Mehrere Erhebungen je Schüler:in · *Bibliothek:* `<tba3-lernverlauf-figuren>` · *Gefunden bei:* kompetenztest.de (FSU Jena)
 
@@ -270,7 +270,7 @@ Merkmale nach dem Abstand zur Erwartung geordnet — oben abgelesen sind es Stä
 
 Lernende nach Förderniveau gebündelt, von Hand nachjustierbar. Der Übergabepunkt nach außen: weitergegeben wird nicht ein Ergebniswert, sondern eine Gruppe mit klarem Bedarf.
 
-*Daten:* Ergebnisse je Schüler:in plus eine Regel · *Bibliothek:* `<tba3-schueler-tabelle>` · *Genannt von:* indibit, ISQ Berlin
+*Daten:* Ergebnisse je Schüler:in plus eine Regel · *Bibliothek:* `<tba3-schueler-tabelle>` · *Genannt von:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin
 
 ![Vier Förderbuckets zu einer Teilkompetenz: Intensivförderung, Förderung, Sicherung und Forderung, je mit Spanne der Lösungsquote und den zugeordneten Schüler:innen.](/beispiele/bilder/originale/foerdergruppen.jpg "Original: indibit, Klassenrückmeldung")
 
@@ -312,7 +312,7 @@ Der Bericht als nummerierte Schrittfolge statt als Dashboard. Wer nicht täglich
 
 Aus Verteilung, Vergleich und Entwicklung erzeugte Sätze, abhängig von den gesetzten Filtern. Nimmt der Leserin das Ablesen ab — und die Möglichkeit, es anders abzulesen. Deshalb gehört dazu, dass der Satz seine Rechnung nennt.
 
-*Daten:* Die gesetzten Filter und ihre Ergebnisse · *Bibliothek:* noch keiner · *Genannt von:* indibit, ISQ Berlin, zepf (RPTU)
+*Daten:* Die gesetzten Filter und ihre Ergebnisse · *Bibliothek:* noch keiner · *Genannt von:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
 
 ![Empfohlene Handlungsfelder: automatisch priorisierte Hinweiskarten mit Dringlichkeit, Begründung aus den Daten und Handlungsimpulsen.](/beispiele/bilder/originale/automatische-hinweise.jpg "Original: indibit, Schulrückmeldung")
 
@@ -424,7 +424,7 @@ Deutsch und Englisch in derselben Anwendung. Die Wahl gehört der Leserin und gi
 
 Kontrast, Tastaturbedienung, Bedeutung nicht allein über Farbe. Prüfbar gemacht statt angestrebt: indibit fährt WCAG 2.1 AA als festen Prozessschritt (95/100), das ISQ nennt sie ausdrücklich als angestrebt und nicht verbindlich geprüft.
 
-*Daten:* Keine — eine Eigenschaft jeder Darstellung · *Bibliothek:* noch keiner · *Genannt von:* ISQ Berlin
+*Daten:* Keine — eine Eigenschaft jeder Darstellung · *Bibliothek:* noch keiner · *Genannt von:* kompetenztest.de (FSU Jena), ISQ Berlin
 
 ### Namen gegen Codes
 
@@ -465,7 +465,7 @@ vollständig eine Projektzusammenfassung sein kann. Wer nur die Berichte liest,
 übersieht ein Viertel dessen, was gebaut wurde.
 
 **Was mindestens drei der vier Einrichtungen unabhängig voneinander gebaut haben:**
-Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Verlauf über Messzeitpunkte, Tabelle je Person, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Materialanbindung, Einzelbericht, Automatische Hinweise, Erklärtexte. Das ist der belastbare Kern einer
+Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Verlauf über Messzeitpunkte, Tabelle je Person, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Einzelbericht, Automatische Hinweise, Erklärtexte. Das ist der belastbare Kern einer
 Rückmeldung — wer eine neue baut, fängt hier an.
 
 **Was noch kein Baustein in `@tba3/bausteine` ist** (18 Einträge):

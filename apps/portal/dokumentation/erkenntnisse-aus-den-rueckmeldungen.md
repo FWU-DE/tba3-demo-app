@@ -1,0 +1,199 @@
+# Erkenntnisse aus den Rückmeldungen
+
+Die elf Rückmeldungen des Konsortiums enthalten mehr als Bausteine. In ihren
+Begründungen, Regeln und Texten steckt, was die Einrichtungen in drei Jahren mit
+Lehrkräften, Schulleitungen und Schulaufsicht gelernt haben. Diese Seite sammelt
+das, was sich nachnutzen lässt, jeweils mit Quelle.
+
+Stand der Erhebung: **1. Dezember 2026**. Die Bausteine selbst stehen unter
+[Bausteine der Rückmeldungen](/dokumentation/bausteine-der-rueckmeldungen).
+
+**Zur Nachnutzung:** Die Quelltexte von kompetenztest.de, zepf und indibit
+(tba3-elements, Spezifikation) stehen unter MIT; Texte daraus lassen sich mit
+Urheberhinweis übernehmen. Die Dokumentation der indibit-Demo und das
+ISQ-Portal tragen keine Lizenz und sind nicht öffentlich im Quelltext; von dort
+stehen hier nur beschriebene Befunde. Einzelheiten am Ende der Seite.
+
+## Was sich seit Oktober geändert hat
+
+- **zepf** hat am 30. Oktober **TBA3 1.0** veröffentlicht. Die drei Rückmeldungen
+  lesen ihre Daten jetzt über die gemeinsame Schnittstelle, sagen durchgehend
+  „Lerngruppe“ statt „Klasse“ und haben eine gemeinsame Startseite. Neu sind
+  unter anderem gruppierbare Aufgabenringe in Mathematik, ein Kennzahl-Menü für
+  die Abweichung je Lerngruppe und die Regel, Lösungsquoten verschiedener
+  Testhefte nicht zu vermischen. Zu jedem Modul steht jetzt im Abschnitt
+  „Design/Idee“, was die beteiligten Lehrkräfte und Schulleitungen wollten.
+- **kompetenztest.de** hat den Quelltext nicht geändert, aber die vier READMEs
+  um ausführliche inhaltliche Begründungen ergänzt.
+- **indibit**: Bibliothek und Demos unverändert. In der Spezifikation sind zwei
+  Vorschläge offen: ein allgemeiner Filter-Parameter (PR #55, bricht `domain`)
+  und Angaben zu falsch beantworteten und übersprungenen Aufgaben
+  (`descriptiveStatistics.other`, PR #57).
+- **ISQ**: Das Portal wurde am 19. November neu ausgeliefert; Zugang gibt es auf
+  Anfrage. Der Quelltext ist weiterhin nicht öffentlich erreichbar.
+
+## Was Lehrkräfte von einer Rückmeldung brauchen
+
+- **Rechtzeitig, zugeschnitten, handlungsleitend.** So fassen beide
+  Mathematik-Berichte von kompetenztest.de ihre Ausgangslage zusammen.
+- **Erst veröffentlichen, wenn faire Vergleichswerte vorliegen.** Der
+  Klassenbericht Mathematik begründet das so: Wer eine Rückmeldung ohne sie
+  öffnet, kommt nicht wieder.
+- **Darstellen statt erklären.** In den Entwicklungsgruppen des zepf wünschten
+  sich Lehrkräfte Visualisierungen mit wenig Text. Der Vergleich mit Schule und
+  Land war umstritten und ist deshalb an jedem Diagramm abschaltbar.
+- **Deutungshilfen zum Zuschalten**, nicht als Pflichttext (Lernstand-Barometer).
+- **Der VERA-Kreislauf als Gliederung.** Das Lernstand-Barometer ordnet sein Menü
+  nach dem Kreislauf der Vergleichsarbeiten: Vorbereitung, Durchführung,
+  Korrektur, Analyse, Maßnahmen und deren Planung (`InfoPage.vue`).
+
+## Regeln für Berichte an Schüler:innen
+
+Aus dem Schülerbericht Kompetenzstand Mathematik (kompetenztest.de):
+
+- VERA ist keine Individualdiagnose. Die Sprache bleibt vorsichtig.
+- Ein Teilbereich wird nur zurückgemeldet, wenn er **mindestens fünf Aufgaben**
+  hat.
+- Keine Zahlen und **kein Landes- oder fairer Vergleich**. Der Bericht soll
+  schnell bei den Schüler:innen sein und nicht auf Vergleichswerte warten.
+- Jede Schüler:in bekommt **mindestens eine Stärke**. Drei oder mehr schwache
+  Bereiche stehen zusammen auf einer Seite, damit das Negative nicht überwiegt.
+- Für Schüler:innen sind die Leitideen nach Ergebnis sortiert, für Lehrkräfte
+  in fester Reihenfolge.
+
+## Vergleiche ehrlich machen
+
+- **Testhefte nicht vermischen.** Lösungsquoten aus verschiedenen Testheften
+  lassen sich weder vergleichen noch zusammenfassen; Kompetenzstufen schon, weil
+  sie auf derselben Skala verankert sind (zepf, `slBooklets.js`; indibit,
+  tba3-elements).
+- **Nach günstig und ungünstig färben, nicht nach Richtung.** Steigt der Anteil
+  unter dem Mindeststandard, ist das schlecht, obwohl der Balken nach oben geht
+  (zepf 1.0, Abweichung je Lerngruppe).
+- **±5 Prozentpunkte** als Schwelle für „auffällig“ verwenden indibit und zepf
+  übereinstimmend, ebenso unser Baustein.
+- **Stärken und Schwächen gegen den korrigierten Landesmittelwert**, weil die
+  Schwierigkeit der Aufgaben rohe Lösungsquoten verzerrt; bewusst auf drei
+  begrenzt (Klassenbericht Mathematik).
+- **Homogenität als ein Wert.** Der Klassenbericht zeigt die Streuung der Klasse
+  als eine Marke zwischen „eher homogen“ und „eher heterogen“, berechnet aus der
+  Standardabweichung, die die Schnittstelle in `aggregations` liefert.
+- **Spannweiten statt Klassenvergleich für die Schulaufsicht.** Die
+  indibit-Demo zeigt der Schulaufsicht die Spanne zwischen den Klassen und lässt
+  die einzelnen Klassen eingeklappt.
+
+## Verläufe lesen
+
+- **Eine Veränderung ist kein Beweis.** Die Messwiederholung (kompetenztest.de)
+  erklärt, wie man Verläufe liest: steigend, stabil oder fallend, kurzfristige
+  Schwankung oder stabiles Muster. Dass sich nach einer Fördermaßnahme etwas
+  ändert, zeigt noch nicht, dass die Maßnahme es bewirkt hat.
+- **Jahrgänge sind kein Längsschnitt.** Die Schulleitungsrückmeldung des zepf
+  vergleicht aufeinanderfolgende Jahrgänge. Das ist etwas anderes als die
+  wiederholte Messung derselben Gruppe.
+
+## Hinweise, die ihre Regel zeigen
+
+Vier Einrichtungen erzeugen Hinweise automatisch. Gemeinsam ist ihnen: Die
+Regel ist sichtbar, und der Hinweis nennt seine Zahlen.
+
+- **Messwiederholung** (kompetenztest.de): „Besonderheiten hervorheben“ markiert
+  Stillstand gegenüber dem letzten Messzeitpunkt, mehr als 10 % und mehr als
+  zwei Fehler in einem Teil und Teiltests, die mehr als acht Punkte
+  auseinanderliegen. Die Regeln stehen in der Oberfläche.
+- **Schülerbericht Mathematik** (kompetenztest.de): sechs Sonderfälle, etwa
+  wenige bearbeitete, aber meist richtige Aufgaben, mit Rat für die Lehrkraft.
+  Sie beziehen Bearbeitungsdauer und unbearbeitete Aufgaben ein.
+- **Schulleitung** (zepf): Textbausteine mit Platzhaltern für allgemeine
+  Aussagen, Lob und Alarm (`info-boxes.json`).
+- **Schulleitung und Schulaufsicht** (indibit): ein Regelkatalog wird auf
+  Kennzahlen angewandt und ergibt Karten mit Priorität, den Zahlen im Satz und
+  Impulsen für das Gespräch. Die Deutung liegt bewusst außerhalb der
+  Schnittstelle, als Einstellung, die jedes Land selbst festlegt.
+- **Rückmeldeportal** (ISQ): Der Bericht für die Schulaufsicht arbeitet mit
+  festen Schwellen statt mit Vergleichsgruppen, etwa für den Anteil der Stufen I
+  und II oder IV und V; Hinweise für einzelne Merkmale vergleichen mit einem
+  Referenzband.
+
+Eine Warnung aus einem der Originale: Dort sind die Beschriftungen zweier
+Stufen einer Regel vertauscht, im Quelltext wie in der Dokumentation. Eine
+offengelegte Regel braucht einen Test.
+
+## Selbsteinschätzung
+
+Das Lernstand-Barometer (kompetenztest.de) lässt Schüler:innen direkt nach dem
+Test einschätzen, wie es ihnen gelungen ist. Lehrkräfte hatten sich das
+gewünscht.
+
+- Freiwillig, je Domäne, auf einer fünfstufigen Skala. Die Wörter der Skala sind
+  ausdrücklich ein Platzhalter, der zu Fach und Bildungsgang passen muss.
+- „Gut“ wird mit Kompetenzstufe III gleichgesetzt. Das ist eine Annahme, die
+  erprobt werden soll.
+- Eine Stufe Abstand gilt als „entspricht etwa“.
+- Das Ergebnis ist eine Gesprächsgrundlage. Der Ausdruck hat Zeilen für
+  vereinbarte Lernziele.
+
+## Fördergruppen und Material
+
+- **indibit** teilt die Klasse nach Lösungsquote in vier Gruppen (bis 25 %,
+  bis 50 %, bis 75 %, darüber), benannt als Intensivförderung, Förderung,
+  Sicherung und Forderung. Lehrkräfte verschieben Kinder per Klickmenü. Die
+  Zuordnung gilt nur für die Sitzung, aus Datenschutzgründen. Fehlt Material,
+  sagt die Gruppe das.
+- **kompetenztest.de** bildet in der Messwiederholung drei Trainingsgruppen
+  nach Punktschwellen und hängt an jede ihr Material.
+- **ISQ** baut aus empfohlenen Aufgaben Lernpfade, die Schüler:innen
+  abarbeiten, und erprobt individuell erzeugte Aufgaben (beide als Beta
+  gekennzeichnet).
+
+## Erklären und Barrierefreiheit
+
+- **Glossar im Text.** Bei zepf sind Fachbegriffe im Fließtext anklickbar und
+  öffnen ihre Erklärung. Jeder Begriff hat Synonyme.
+- **Die Tour aus dem Glossar.** Die Schritte der geführten Tour entstehen aus
+  den Glossareinträgen; ein neuer Schritt braucht keine Programmänderung (zepf,
+  `docs/tutorial-tour-system.md`).
+- **Umsetzungsstandards** (zepf, `docs/standards-reference.md`):
+  - Farbpaare, die auch bei Farbfehlsichtigkeit unterscheidbar sind
+    (Okabe-Ito).
+  - Stufenfarben kommen aus den Daten.
+  - Jedes Diagramm ist ein Tab-Stopp mit Pfeiltasten, jede Marke hat eine
+    Beschriftung für Vorleseprogramme, zu jedem Diagramm gibt es eine Tabelle.
+  - Differenzen in Prozentpunkten, fehlende Werte als „–“.
+- **Codes als Vorgabe.** Im Lernstand-Barometer stehen Codes statt Namen; Namen
+  lassen sich nur im eigenen Browser zuordnen.
+- **Fokusführung und Vorlesen** in beiden Mathematik-Berichten
+  (kompetenztest.de).
+
+## Was daraus für die Bausteine folgt
+
+Der Abgleich hat auch gezeigt, wo unsere Bausteine hinter den Originalen
+zurückbleiben. Das ist der Arbeitsvorrat:
+
+| Baustein | Was das Original zusätzlich kann |
+|---|---|
+| Selbsteinschätzung | Fünfstufige Skala statt Prozent, Toleranz in Stufen, Lernziele |
+| Aufgaben-Heatmap | Drei Zustände je Zelle (richtig, falsch, unbearbeitet), Färbung nach Aufgabenmerkmal, Sortierung, Auswahl von Kindern für Fördergruppen |
+| Abweichung je Lerngruppe | Kennzahl-Menü, Färbung nach günstig und ungünstig |
+| Lernverlauf als Figuren | Zonen je Klassenstufe, Klick zur Einzelansicht |
+| Punktwolke | Lesen gegen Hören mit GER-Schwellen, Auswahl als Tabellenfilter |
+| Kompetenzstufen-Leiste | Umschalter auf Differenz in Prozentpunkten, Vergleich abschaltbar |
+
+Neue Bausteine, die sich aus der Schnittstelle bauen ließen:
+
+- **Hinweise** nach offengelegten Regeln (alle vier Einrichtungen haben welche,
+  keine ist als Baustein nachnutzbar).
+- **Homogenität der Lerngruppe** aus der Standardabweichung.
+- **Aufgabenring je Leitidee** (zepf, Mathematik).
+- **Tabelle der Teilgruppen** einer Schule oder eines Bezirks (indibit).
+- **„Als Tabelle anzeigen“** zu jedem Diagramm, wie bei zepf durchgängig.
+
+## Quellen und Lizenzen
+
+| Einrichtung | Quelle | Lizenz |
+|---|---|---|
+| kompetenztest.de | READMEs und Quelltext der vier Repositorien unter github.com/kompetenztestde | MIT; Illustrationen der Mathematik-Berichte CC BY-SA 4.0 (outermedia GmbH) |
+| zepf | github.com/zepf-RPTU/TBA3, Version 1.0, und die Dokumentation unter zepf-rptu.github.io/TBA3/docs/ | MIT, © zepf, RPTU |
+| indibit | tba3-elements und Spezifikation (github.com/indibit-eu) | MIT, © indibit GmbH |
+| indibit | Dokumentation der Demo (apps.indibit.eu/tba3/docs/) | keine Angabe: hier nur beschrieben |
+| ISQ | Rückmeldeportal (tba3.isqberlin.de) | keine Angabe, Quelltext nicht öffentlich: hier nur beschrieben |

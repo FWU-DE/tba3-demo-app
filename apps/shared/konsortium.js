@@ -147,6 +147,8 @@ export const RUECKMELDUNGEN = [
       'verlauf-ueber-messzeitpunkte',
       'einzelbericht',
       'materialanbindung',
+      'foerdergruppen', // drei Trainingsgruppen mit Material je Gruppe (ReadingTandem.vue), Erhebung 1.12.2026
+      'automatische-hinweise', // „Besonderheiten hervorheben“ mit offengelegten Regeln (BirdsResultsView.vue)
       'rollensichten',
           'lernverlauf-figuren', // BirdsResultsView.vue, Feather.vue, BirdColorPicker.vue
       'zeugnissaetze', // ReportCardHelper.vue, Reiter „Zeugnissätze“
@@ -185,6 +187,7 @@ export const RUECKMELDUNGEN = [
       'aufgabenbrowser', // TaskBrowserPage.vue
       'uebersichtskarten', // ResultDonutsSection.vue, FeedbackCircleD3.vue
       'personen-tabelle', // TableauCard.vue, TableauGroupRow.vue
+      'pseudonymisierung', // Codes als Vorgabe, Namen nur im Browser (stores/studentNames.ts), Erhebung 1.12.2026
           'kompetenzstufen-verteilung', // CompetenceLevelBand.vue, StudentsInCompetenceBoxes.vue (Erhebung 14.10.2026)
           'loesungshaeufigkeit-je-aufgabe', // TaskBarChart.vue, TaskList.vue (Erhebung 14.10.2026)
           'vergleichsebenen', // SubDomainChart.vue: Klasse gegen fairen Vergleich (Erhebung 14.10.2026)
@@ -220,6 +223,8 @@ export const RUECKMELDUNGEN = [
       'gefuehrter-ablauf',
       'einzelbericht',
       'kompetenzstufen-verteilung', // StackedBarChart.vue, SingleBarChart.vue
+      'automatische-hinweise', // SpecialView, useSpecialCasesNew.ts: sechs Sonderfälle mit Rat, Erhebung 1.12.2026
+      'barrierefreiheit', // Fokusfallen, ARIA-Tests, Vorlesen im SideModal
           'staerken-und-entwicklungsbedarfe', // GuidingIdeaView, BadResultsView (Erhebung 14.10.2026)
     ],
   },
@@ -279,12 +284,12 @@ export const RUECKMELDUNGEN = [
     code: 'https://github.com/indibit-eu/tba3-elements',
     doku: 'https://apps.indibit.eu/tba3/docs/',
     hinweis: {
-      de: 'Die Komponentenbibliothek ist als tba3-elements veröffentlicht. Lizenz: MIT.',
-      en: 'The component library is published as tba3-elements. Licence: MIT.',
+      de: 'Die Komponentenbibliothek ist als tba3-elements veröffentlicht (Lizenz: MIT, eigene Demo unter indibit-eu.github.io/tba3-elements/demo/). Die Demo hier ist nicht aus ihr gebaut; ihr Quelltext ist nicht veröffentlicht.',
+      en: 'The component library is published as tba3-elements (licence: MIT, own demo at indibit-eu.github.io/tba3-elements/demo/). The demo here is not built from it; its source is not published.',
     },
     technik: {
-      de: 'Angular 21 in modulfreier Bauweise mit signalbasierter Reaktivität, TypeScript im strikten Modus, Bootstrap 5, ECharts 6. Sieben Rückmeldeelemente sind als Web Components framework-unabhängig einbettbar.',
-      en: 'Angular 21, module-free with signal-based reactivity, TypeScript in strict mode, Bootstrap 5, ECharts 6. Seven report elements are embeddable as framework-independent web components.',
+      de: 'Angular 21 in modulfreier Bauweise mit signalbasierter Reaktivität, TypeScript im strikten Modus, Bootstrap 5, ECharts 6. Die Bibliothek tba3-elements bringt 15 Angular-Komponenten; sechs Elemente lassen sich laut Doku als Custom Elements einbetten (ohne Shadow DOM, mit globalem Bootstrap).',
+      en: 'Angular 21, module-free with signal-based reactivity, TypeScript in strict mode, Bootstrap 5, ECharts 6. The tba3-elements library has 15 Angular components; according to the docs six elements can be embedded as custom elements (no Shadow DOM, global Bootstrap required).',
     },
     bausteine: [
       'kompetenzstufen-verteilung',
@@ -454,8 +459,8 @@ export const RUECKMELDUNGEN = [
       'personen-tabelle',
       'erklaertexte',
           'glossar-mit-suche', // MaGlossarySearchModule, maGlossary.js
-      'aufgabenvorschau', // ItemPreviewOverlay
-      'export-mit-auswahl', // ExportService, ExportSelectionManager
+      'aufgabenvorschau', // showItemPreview (Platzhalter ohne Aufgabeninhalt, TBA3 1.0)
+      'export-mit-auswahl', // Merkliste: exportCart.js, exportSelectionUI.js (TBA3 1.0)
           'arbeitsstand', // notesController.js: Notizen je Ansicht, im Browser gespeichert (Erhebung 14.10.2026)
     ],
   },
@@ -489,8 +494,8 @@ export const RUECKMELDUNGEN = [
       'personen-tabelle',
       'erklaertexte',
           'glossar-mit-suche', // enGlossary.js
-      'aufgabenvorschau', // ItemPreviewOverlay
-      'export-mit-auswahl', // ExportService, ExportSelectionManager
+      'aufgabenvorschau', // showItemPreview (Platzhalter ohne Aufgabeninhalt, TBA3 1.0)
+      'export-mit-auswahl', // Merkliste: exportCart.js, exportSelectionUI.js (TBA3 1.0)
           'punktwolke', // scatterplotConfig (Erhebung 14.10.2026)
           'netzdiagramm', // styleSpiderChart.js (Erhebung 14.10.2026)
           'arbeitsstand', // notesController.js (Erhebung 14.10.2026)
@@ -523,12 +528,11 @@ export const RUECKMELDUNGEN = [
       'kompetenzstufen-verteilung',
       'vergleichsebenen',
       'erklaertexte',
-      'verlauf-ueber-messzeitpunkte', // slLongitudinalViewModule
+      'verlauf-ueber-messzeitpunkte', // slLongitudinalViewModule: aufeinanderfolgende Jahrgänge, keine Messwiederholung
       'materialanbindung', // slMaterialViewModule
       'glossar-mit-suche', // slGlossary.js
-      'export-mit-auswahl', // ExportService, ExportSelectionManager
-      'kontextmerkmal-ring', // slStudentCovariates
-          'abweichung-je-lerngruppe', // classDeviationConfig (Erhebung 14.10.2026)
+      'export-mit-auswahl', // Merkliste: exportCart.js, exportSelectionUI.js (TBA3 1.0)
+          'abweichung-je-lerngruppe', // groupDeviationConfig, mit Kennzahl-Menü (TBA3 1.0; Erhebung 1.12.2026)
           'gruppen-gegenueberstellung', // groupComparisonConfig (Erhebung 14.10.2026)
           'automatische-hinweise', // infoBoxModule: Lob- und Hinweistexte aus den Daten (Erhebung 14.10.2026)
           'fragebogenskalen', // selfEfficacyConfig, teachingQualityConfig (Erhebung 14.10.2026)
@@ -1105,8 +1109,8 @@ export const BAUSTEINE = [
     schicht: 'anzeige',
     name: { de: 'Lernverlauf als Figuren', en: 'Learning progress as figures' },
     zweck: {
-      de: 'Jede Schüler:in als eigene Figur auf einer Fläche aus Messzeitpunkt und Fähigkeit, die Kompetenzstufen als benannte Zonen statt als Zahlen. In der Messwiederholung sind es Vögel, deren Art die Stufe trägt — eine Darstellung, die eine Drittklässlerin über sich selbst lesen kann.',
-      en: 'Every student as their own figure on a plane of measurement point and ability, the competence levels as named zones rather than numbers. In the repeated measurement they are birds whose species carries the level — a display a third-grader can read about herself.',
+      de: 'Jede Schüler:in als eigene Figur auf einer Fläche aus Messzeitpunkt und Fähigkeit, die Kompetenzstufen als benannte Zonen statt als Zahlen. In der Messwiederholung sind es Vögel: die Flughöhe ist der Punktwert, die Art die Trainingsgruppe (Silbenmöwe, Wortfink, Textadler, nach Punktschwellen der letzten Messung), ein Schwarm je Messzeitpunkt — eine Darstellung, die eine Drittklässlerin über sich selbst lesen kann.',
+      en: 'Every student as their own figure on a plane of measurement point and ability, the competence levels as named zones rather than numbers. In the repeated measurement they are birds: flight height is the score, the species is the training group (Silbenmöwe, Wortfink, Textadler, by score thresholds at the last measurement), one flock per measurement point — a display a third-grader can read about herself.',
     },
     daten: { de: 'Mehrere Erhebungen je Schüler:in', en: 'Several measurements per student' },
     element: 'lernverlauf-figuren',
