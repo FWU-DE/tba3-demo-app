@@ -15,7 +15,8 @@
 // Aufruf: node tools/originale-aufnehmen.mjs [baustein …]
 // Mit Namen werden nur diese neu aufgenommen; die übrigen Einträge bleiben.
 //
-// Braucht Netz, Playwright und `magick`. Ein gescheitertes Rezept bricht nicht
+// Braucht Netz und Playwright; `magick` (ImageMagick) wenn vorhanden, sonst
+// verkleinert der Browser selbst. Ein gescheitertes Rezept bricht nicht
 // ab, behält aber sein altes Bild, falls es eines gibt — sonst fiele ein
 // Original weg, nur weil eine fremde Demo gerade hakt.
 
@@ -52,6 +53,9 @@ async function schritt(seite, s) {
   else if (s.waehle) await seite.locator(s.waehle).first().selectOption(s.wert);
   else if (s.text) await seite.getByText(s.text, { exact: true }).first().click();
   else if (s.warteAuf) await seite.locator(s.warteAuf).first().waitFor({ timeout: 30_000 });
+  // Klebende Kopfzeilen legen sich beim Scrollen über den Ausschnitt; vor der
+  // Aufnahme ausblenden (auch im Shadow DOM, Locator durchdringen es).
+  else if (s.verstecke) await seite.locator(s.verstecke).evaluateAll((els) => els.forEach((e) => { e.style.visibility = 'hidden'; }));
   if (s.warte) await seite.waitForTimeout(s.warte);
 }
 
@@ -76,14 +80,64 @@ async function aufnehmen(browser, rezept, ziel) {
     } else {
       await ausschnitt.screenshot({ path: png });
     }
-    execFileSync('magick', [png, '-resize', `${BREITE}x>`, '-strip', '-quality', '82', '-interlace', 'Plane', ziel]);
+    if (MAGICK) execFileSync('magick', [png, '-resize', `${BREITE}x>`, '-strip', '-quality', '82', '-interlace', 'Plane', ziel]);
+    else await verkleinern(browser, png, ziel);
     rmSync(png);
   } finally {
     await seite.close();
   }
 }
 
-const masse = (datei) => execFileSync('magick', ['identify', '-format', '%w %h', datei]).toString().split(' ').map(Number);
+/** Ist ImageMagick da? Ohne verkleinert und kodiert der Browser, der ohnehin läuft. */
+const MAGICK = (() => {
+  try {
+    execFileSync('magick', ['-version'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+})();
+
+/**
+ * Ersatz für `magick -resize 1200x> -quality 82`: das PNG in einer leeren
+ * Seite auf höchstens BREITE Pixel einpassen und als JPEG aufnehmen. Die
+ * Bilder sind etwas größer als die von ImageMagick (kein progressives JPEG),
+ * aber gleich scharf.
+ */
+async function verkleinern(browser, png, ziel) {
+  const daten = readFileSync(png);
+  const [breite, hoehe] = [daten.readUInt32BE(16), daten.readUInt32BE(20)];
+  const faktor = Math.min(1, BREITE / breite);
+  const w = Math.round(breite * faktor);
+  const h = Math.round(hoehe * faktor);
+  const seite = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+  try {
+    await seite.setContent(`<body style="margin:0"><img style="display:block;width:${w}px;height:${h}px" src="data:image/png;base64,${daten.toString('base64')}"></body>`);
+    await seite.screenshot({ path: ziel, type: 'jpeg', quality: 82 });
+  } finally {
+    await seite.close();
+  }
+}
+
+/** Breite und Höhe eines JPEG aus seinem SOF-Abschnitt — ohne ImageMagick. */
+function jpegMasse(daten) {
+  let i = 2;
+  while (i + 9 < daten.length) {
+    if (daten[i] !== 0xff) { i += 1; continue; }
+    const marke = daten[i + 1];
+    const laenge = daten.readUInt16BE(i + 2);
+    // SOF0–SOF15 ohne DHT (C4), JPG (C8) und DAC (CC).
+    if (marke >= 0xc0 && marke <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marke)) {
+      return [daten.readUInt16BE(i + 7), daten.readUInt16BE(i + 5)];
+    }
+    i += 2 + laenge;
+  }
+  throw new Error('kein JPEG-Bildkopf gefunden');
+}
+
+const masse = (datei) => (MAGICK
+  ? execFileSync('magick', ['identify', '-format', '%w %h', datei]).toString().split(' ').map(Number)
+  : jpegMasse(readFileSync(datei)));
 
 const rezepte = JSON.parse(readFileSync(REZEPTE, 'utf8'));
 const nur = process.argv.slice(2);

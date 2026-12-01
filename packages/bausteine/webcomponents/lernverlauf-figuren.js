@@ -53,11 +53,12 @@ function aufbauen(wurzel, zustand, el, t) {
 
   const inhalt = [
     // Zonen zuerst — sie sind der Hintergrund, auf dem alles andere liegt.
-    v.zonen.map((zone) => [
-      s('rect', {
-        class: 'zone', x: m.links, y: zone.y, width: m.flaecheBreite, height: zone.hoehe,
+    (v.abschnitte ?? [{ x: m.links, breite: m.flaecheBreite, zonen: v.zonen }]).map((abschnitt) =>
+      abschnitt.zonen.map((zone) => s('rect', {
+        class: 'zone', x: abschnitt.x, y: zone.y, width: abschnitt.breite, height: zone.hoehe,
         fill: zone.farbe ?? FARBEN[zone.index % FARBEN.length],
-      }),
+      }))),
+    v.zonen.map((zone) => [
       s('text', {
         class: 'zone-name', x: m.links + m.flaecheBreite + 10, y: zone.mitteY,
         'dominant-baseline': 'central', text: zone.label,

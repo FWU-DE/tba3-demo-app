@@ -113,6 +113,11 @@ export const TEXTE = {
   'heatmap.hoch': { de: 'hoch', en: 'high' },
   'heatmap.unter': { de: 'unter Erwartung', en: 'below expectation' },
   'heatmap.ueber': { de: 'über Erwartung', en: 'above expectation' },
+  'heatmap.richtig': { de: 'richtig', en: 'correct' },
+  'heatmap.falsch': { de: 'falsch', en: 'wrong' },
+  'heatmap.unbearbeitet': { de: 'nicht bearbeitet', en: 'not attempted' },
+  'heatmap.waehlen': { de: '{zeile} auswählen', en: 'Select {zeile}' },
+  'heatmap.richtig-nach': { de: 'Richtig gelöst, nach Merkmal:', en: 'Solved correctly, by attribute:' },
 
   // ── Kennzahl-Kachel ─────────────────────────────────────────────────────
   'kachel.ohne-wert': { de: 'kein Wert', en: 'no value' },
@@ -170,6 +175,10 @@ export const TEXTE = {
     de: '{label}: {wert}, {delta} Prozentpunkte',
     en: '{label}: {wert}, {delta} percentage points',
   },
+  'abweichung.guenstig': { de: 'günstig', en: 'favourable' },
+  'abweichung.unguenstig': { de: 'ungünstig', en: 'unfavourable' },
+  'abweichung.im-rahmen': { de: 'im Rahmen', en: 'within range' },
+  'abweichung.kennzahl': { de: 'Kennzahl', en: 'Metric' },
 
   // ── Zwei Gruppen gespiegelt ─────────────────────────────────────────────
   'pyramide.aria': { de: '{titel}: {links} gegen {rechts}', en: '{titel}: {links} versus {rechts}' },
@@ -185,6 +194,73 @@ export const TEXTE = {
     en: 'A radar chart needs at least three sub-competences.',
   },
   'netz.aria': { de: 'Netzdiagramm', en: 'Radar chart' },
+
+  // ── Als Tabelle anzeigen ────────────────────────────────────────────────
+  'tabelle.zeigen': { de: 'Als Tabelle anzeigen', en: 'Show as table' },
+  'tabelle.diagramm': { de: 'Als Diagramm anzeigen', en: 'Show as chart' },
+  'tabelle.leer': { de: 'Keine Werte', en: 'No values' },
+  'tabelle.gruppe': { de: 'Gruppe', en: 'Group' },
+  'tabelle.mittel': { de: 'Mittelwert', en: 'Mean' },
+  'tabelle.von': { de: 'von', en: 'from' },
+  'tabelle.bis': { de: 'bis', en: 'to' },
+  'tabelle.aufgabe': { de: 'Aufgabe', en: 'Item' },
+  'tabelle.stufe': { de: 'Stufe', en: 'Level' },
+  'tabelle.ergebnis': { de: 'Ergebnis', en: 'Result' },
+  'tabelle.erwartet': { de: 'erwartet', en: 'expected' },
+  'tabelle.abstand': { de: 'Abstand', en: 'Difference' },
+  'tabelle.abstand-zu': { de: 'Abstand zu {bezug}', en: 'Difference to {bezug}' },
+  'tabelle.bereich': { de: 'Bereich', en: 'Area' },
+  'tabelle.wert': { de: 'Wert', en: 'Value' },
+  'tabelle.karte': { de: 'Karte', en: 'Card' },
+  'tabelle.anteile': { de: 'Anteile', en: 'Shares' },
+  'tabelle.name': { de: 'Name', en: 'Name' },
+  'tabelle.punkte': { de: 'Punkte', en: 'Points' },
+  'tabelle.zone': { de: 'Zone', en: 'Zone' },
+  'tabelle.erhebung': { de: 'Erhebung', en: 'Assessment' },
+  'tabelle.vergleich': { de: 'Vergleich', en: 'Comparison' },
+  'tabelle.kennzahl': { de: 'Kennzahl', en: 'Metric' },
+  'tabelle.auspraegung': { de: 'Ausprägung', en: 'Category' },
+  'tabelle.anzahl': { de: 'Anzahl', en: 'Count' },
+  'tabelle.anteil': { de: 'Anteil', en: 'Share' },
+  'tabelle.streuung': { de: 'Streuung (Prozentpunkte)', en: 'Spread (percentage points)' },
+
+  // ── Punktwolke: Auswahl ─────────────────────────────────────────────────
+  'streu.ziehen': { de: 'Rahmen um Punkte ziehen, um sie auszuwählen', en: 'Drag a frame around points to select them' },
+  'streu.ausgewaehlt': { de: '{n} ausgewählt', en: '{n} selected' },
+  'streu.aufheben': { de: 'Auswahl aufheben', en: 'Clear selection' },
+
+  // ── Hinweise ────────────────────────────────────────────────────────────
+  'hinweise.leer': { de: 'Keine Regel trifft zu.', en: 'No rule applies.' },
+  'hinweise.hoch': { de: 'hohe Priorität', en: 'high priority' },
+  'hinweise.mittel': { de: 'mittlere Priorität', en: 'medium priority' },
+  'hinweise.niedrig': { de: 'niedrige Priorität', en: 'low priority' },
+  'hinweise.ruhig': { de: 'nicht ausgelöst', en: 'not triggered' },
+  'hinweise.regel': { de: 'Regel', en: 'Rule' },
+
+  // ── Tabelle der Teilgruppen ─────────────────────────────────────────────
+  'teilgruppen.leer': { de: 'Keine Teilgruppen', en: 'No subgroups' },
+  'teilgruppen.gruppe': { de: 'Gruppe', en: 'Group' },
+  'teilgruppen.abstand': { de: 'Abstand zu {bezug}', en: 'Difference to {bezug}' },
+  'teilgruppen.abstand-kurz': { de: 'Abstand', en: 'Difference' },
+
+  // ── Aufgabenring je Leitidee ────────────────────────────────────────────
+  'ring.aria': { de: 'Aufgabenringe je Leitidee', en: 'Item rings per key idea' },
+  'ring.leer': { de: 'Keine Aufgaben', en: 'No items' },
+  'ring.aufgabe': { de: '{ring}, Aufgabe {aufgabe}: {wert} %', en: '{ring}, item {aufgabe}: {wert} %' },
+  'ring.erwartet': { de: ' (erwartet {soll} %)', en: ' (expected {soll} %)' },
+  'ring.auffaellig': { de: 'auffällig', en: 'notable' },
+  'ring.liste': { de: 'Auffällige Teilaufgaben', en: 'Notable sub-items' },
+  'ring.zeile': { de: 'Aufgabe {aufgabe}: {wert} %', en: 'Item {aufgabe}: {wert} %' },
+
+  // ── Homogenität der Lerngruppe ──────────────────────────────────────────
+  'homogenitaet.aria': { de: 'Homogenität der Lerngruppe', en: 'Homogeneity of the learning group' },
+  'homogenitaet.leer': { de: 'Keine Streuung vorhanden', en: 'No spread available' },
+  'homogenitaet.homogen': { de: 'eher homogen', en: 'rather homogeneous' },
+  'homogenitaet.heterogen': { de: 'eher heterogen', en: 'rather heterogeneous' },
+  'homogenitaet.zeile': {
+    de: '{label}: Streuung {streuung} Prozentpunkte',
+    en: '{label}: spread {streuung} percentage points',
+  },
 };
 
 /**
@@ -291,6 +367,10 @@ export const TITEL_EN = {
   'abweichung-je-gruppe': 'Deviation per learning group',
   'gruppen-pyramide': 'Two groups mirrored',
   netzdiagramm: 'Radar chart of sub-competences',
+  homogenitaet: 'Homogeneity of the learning group',
+  aufgabenring: 'Item ring per key idea',
+  hinweise: 'Hints following disclosed rules',
+  'teilgruppen-tabelle': 'Table of subgroups',
 };
 
 /** Endpunkte, die kein Pfad sind, sondern ein Satz — nur die brauchen eine Übersetzung. */
@@ -298,6 +378,7 @@ export const ENDPUNKT_EN = {
   'lernverlauf-figuren': 'several assessments per student',
   selbsteinschaetzung: 'collected self-assessment, not part of the API',
   glossar: 'none — kept independent of data',
+  hinweise: 'key figures from /competence-levels or /aggregations, rules supplied from outside',
 };
 
 /** Platzhalter füllen: `{n}` → werte.n. Ein unbekannter bleibt sichtbar stehen. */

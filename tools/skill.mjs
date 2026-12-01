@@ -20,6 +20,7 @@ import {
   BAUSTEINE, EINRICHTUNGEN, RUECKMELDUNGEN, SCHICHTEN, ZIELGRUPPEN, rueckmeldungenZu,
 } from '../apps/shared/konsortium.js';
 import { DEMODATEN, lokal } from '../apps/portal/bausteine/demodaten.js';
+import { GLOSSAR_QUELLE, GLOSSAR_ZEPF } from '../apps/shared/glossar-zepf.js';
 import { DOKUMENTE, ORDNER as DOKUMENT_ORDNER, seitenPfad } from './dokumente.mjs';
 import { BASIS } from './maschinenlesbar.mjs';
 
@@ -30,6 +31,7 @@ export const ORDNER = join(root, 'skills', NAME);
 export const REFERENZEN = {
   'references/bausteine.md': () => referenzBausteine(),
   'references/katalog.md': () => referenzKatalog(),
+  'references/glossar.md': () => referenzGlossar(),
 };
 
 // Die Web Components erben von HTMLElement; zum Lesen ihrer Baupläne genügt in
@@ -162,6 +164,27 @@ export function referenzKatalog() {
   return `${teile.join('\n').trimEnd()}\n`;
 }
 
+/** Das Glossar der zepf-Rückmeldungen als Nachschlageteil: Begriffe, wie sie Lehrkräften erklärt werden. */
+export function referenzGlossar() {
+  const teile = [
+    '# Glossar: Begriffe der Rückmeldungen',
+    '',
+    '<!-- Erzeugt von tools/skill.mjs aus apps/shared/glossar-zepf.js — nicht von Hand ändern, `npm run skill:update`. -->',
+    '',
+    `Aus den Rückmeldungen des zepf (TBA3 1.0, Commit ${GLOSSAR_QUELLE.commit}), Lizenz MIT, © ${GLOSSAR_QUELLE.urheber}. Als Daten für <tba3-glossar>: ${BASIS}/gemeinsam/glossar-zepf.js (Export GLOSSAR_ZEPF).`,
+    '',
+    'Nimm diese Erklärungen, wenn du Fachbegriffe für Lehrkräfte oder Eltern erklärst, statt eigene zu erfinden.',
+    '',
+  ];
+  for (const e of GLOSSAR_ZEPF) {
+    teile.push(`## ${e.begriff}`, '');
+    const bereich = `Bereich: ${e.bereich.join(', ')}`;
+    teile.push(e.auch.length ? `Auch: ${e.auch.join(', ')} · ${bereich}` : bereich, '');
+    teile.push(e.erklaerung, '');
+  }
+  return `${teile.join('\n').trimEnd()}\n`;
+}
+
 /** /llms.txt — der Einstieg für Sprachmodelle, nach llmstxt.org. */
 export const llmsTxt = (basis = BASIS) => `# TBA3
 
@@ -176,6 +199,7 @@ export const llmsTxt = (basis = BASIS) => `# TBA3
 - [tba3-rueckmeldung](${basis}/skill/${NAME}/SKILL.md): Ablauf, Regeln und Datenschutz, um aus TBA3-Daten eine Rückmeldung zu bauen
 - [Bausteine: Eigenschaften und Beispiele](${basis}/skill/${NAME}/references/bausteine.md)
 - [Rückmeldungen und Katalog nach Zielgruppe](${basis}/skill/${NAME}/references/katalog.md)
+- [Glossar der Begriffe](${basis}/skill/${NAME}/references/glossar.md)
 
 ## Schnittstelle
 
@@ -188,6 +212,7 @@ export const llmsTxt = (basis = BASIS) => `# TBA3
 
 - [Rückmeldungen und Bausteine als JSON](${basis}/gemeinsam/konsortium.json)
 - [Web Components: Custom Elements Manifest](${basis}/bausteine/custom-elements.json)
+- [Glossar als Daten für <tba3-glossar>](${basis}/gemeinsam/glossar-zepf.js)
 - [Bausteine der Rückmeldungen](${basis}/dokumentation/bausteine-der-rueckmeldungen)
 
 ## Optional

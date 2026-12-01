@@ -2,11 +2,13 @@
 //
 // Gefunden in der Messwiederholung des kompetenztest.de: `BirdsResultsView.vue`
 // neben `Feather.vue` und `BirdColorPicker.vue`. Jede Schüler:in ist dort ein
-// Vogel, dessen **Art** die Kompetenzstufe trägt — Adler, Fink, Silbe, Möwe —,
-// und der über die Messzeitpunkte hinweg steigt oder sinkt.
+// Vogel, der über die Messzeitpunkte hinweg steigt oder sinkt: die Flughöhe ist
+// der Punktwert, die **Art** die Trainingsgruppe — Silbenmöwe, Wortfink,
+// Textadler, nach Punktschwellen der letzten Messung (`variables.ts`,
+// `trainingGroupThresholdDict`). Die Zonen hängen dort von der Klassenstufe ab.
 //
 // Warum das mehr ist als ein hübsches Bild: Eine Drittklässlerin kann über sich
-// selbst lesen, dass sie vom Finken zum Adler geworden ist. „Kompetenzstufe III
+// selbst lesen, dass sie vom Wortfinken zum Textadler geworden ist. „Kompetenzstufe III
 // im Leseverstehen" kann sie nicht lesen. Die Metapher ist die Übersetzung, und
 // sie gehört zur Rückmeldung, nicht zur Verzierung.
 //
@@ -18,7 +20,11 @@
 export const NAME = 'lernverlauf-figuren';
 
 export const STANDARD = {
-  /** [{ id?, label }] — die Messzeitpunkte, ältester zuerst. */
+  /**
+   * [{ id?, label, zonen? }] — die Messzeitpunkte, ältester zuerst. Eigene
+   * `zonen` je Zeitpunkt, wenn sich die Bänder verschieben: in der
+   * Messwiederholung hängen sie von der Klassenstufe ab.
+   */
   zeitpunkte: [],
   /** [{ label, von, bis, farbe? }] — benannte Bänder, etwa Kompetenzstufen. */
   zonen: [],
@@ -74,7 +80,7 @@ export function verlauf(props = {}) {
   const spanne = Math.max(1e-6, max - min);
   const y = (wert) => m.oben + m.flaecheHoehe - ((Math.max(min, Math.min(max, wert)) - min) / spanne) * m.flaecheHoehe;
 
-  const baender = zonen.map((zone, i) => {
+  const alsBaender = (liste) => (Array.isArray(liste) ? liste : []).map((zone, i) => {
     const oben = y(zone.bis);
     const unten = y(zone.von);
     return {
@@ -85,6 +91,19 @@ export function verlauf(props = {}) {
       mitteY: (oben + unten) / 2,
     };
   });
+  const baender = alsBaender(zonen);
+
+  // Zonen je Zeitpunkt: jeder Zeitpunkt bekommt den Streifen bis zur Mitte
+  // zwischen sich und seinen Nachbarn, darin seine eigenen Bänder.
+  const jeZeitpunkt = punkteX.some((z) => Array.isArray(z.zonen));
+  const abschnitte = jeZeitpunkt
+    ? punkteX.map((z, i) => {
+        const links = i === 0 ? m.links : (punkteX[i - 1].x + z.x) / 2;
+        const rechts = i === punkteX.length - 1 ? m.links + m.flaecheBreite : (z.x + punkteX[i + 1].x) / 2;
+        return { zeitpunkt: z.id, x: links, breite: Math.max(0, rechts - links), zonen: alsBaender(z.zonen ?? zonen) };
+      })
+    : null;
+  const zonenVon = new Map((abschnitte ?? []).map((a) => [a.zeitpunkt, a.zonen]));
 
   const figuren = personen.map((person, i) => {
     const werte = (person.werte ?? [])
@@ -101,7 +120,8 @@ export function verlauf(props = {}) {
       // Die letzte Messung bestimmt, in welcher Zone die Figur steht — danach
       // wird sie eingefärbt, wenn die Daten keine eigene Farbe nennen.
       zone: werte.length
-        ? baender.find((z) => werte.at(-1).wert >= z.von && werte.at(-1).wert <= z.bis) ?? null
+        ? (zonenVon.get(String(werte.at(-1).zeitpunkt)) ?? baender)
+          .find((z) => werte.at(-1).wert >= z.von && werte.at(-1).wert <= z.bis) ?? null
         : null,
     };
   });
@@ -110,7 +130,10 @@ export function verlauf(props = {}) {
     title,
     yTitel,
     zeitpunkte: punkteX,
-    zonen: baender,
+    // Ohne eigene Zonen je Zeitpunkt null; sonst gelten die Bänder des letzten
+    // Zeitpunkts für die Beschriftung rechts.
+    abschnitte,
+    zonen: abschnitte ? abschnitte.at(-1).zonen : baender,
     figuren,
     leer: figuren.every((f) => f.punkte.length === 0),
     masse: m,

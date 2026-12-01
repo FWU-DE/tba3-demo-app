@@ -91,6 +91,10 @@ export const {
   AbweichungJeGruppe,
   GruppenPyramide,
   Netzdiagramm,
+  Homogenitaet,
+  Aufgabenring,
+  Hinweise,
+  TeilgruppenTabelle,
 } = gebaut;
 
 /** Alle Komponenten, nach Namen. */

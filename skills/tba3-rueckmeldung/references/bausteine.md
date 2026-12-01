@@ -229,7 +229,7 @@ Beispiel:
 ## `<tba3-streudiagramm>` — Streudiagramm der Schüler:innen
 
 - Daten aus: `/groups/{id}/items?type=students`
-- Ereignisse: `punkt-gewaehlt`, `punkt-betreten`, `punkt-verlassen`
+- Ereignisse: `punkt-gewaehlt`, `punkt-betreten`, `punkt-verlassen`, `auswahl-geaendert`
 
 Eigenschaften mit Vorgabe:
 
@@ -246,7 +246,12 @@ Eigenschaften mit Vorgabe:
     "IV",
     "V"
   ],
-  "mittelwert": null
+  "mittelwert": null,
+  "xSkala": "stufen",
+  "schwellenX": [],
+  "schwellenY": [],
+  "auswahlRahmen": false,
+  "auswahl": []
 }
 ```
 
@@ -340,7 +345,7 @@ Beispiel:
 ## `<tba3-aufgaben-heatmap>` — Aufgaben-Heatmap
 
 - Daten aus: `/groups/{id}/items`
-- Ereignisse: `zelle-gewaehlt`
+- Ereignisse: `zelle-gewaehlt`, `auswahl-geaendert`
 
 Eigenschaften mit Vorgabe:
 
@@ -351,7 +356,11 @@ Eigenschaften mit Vorgabe:
   "werte": [],
   "title": "",
   "spanne": 20,
-  "skala": "abweichung"
+  "skala": "abweichung",
+  "auswaehlbar": false,
+  "auswahl": [],
+  "sortierung": null,
+  "nachMerkmal": false
 }
 ```
 
@@ -564,7 +573,9 @@ Eigenschaften mit Vorgabe:
   "selbstLabel": "Selbsteinschätzung",
   "gemessenLabel": "Gemessen",
   "schwelle": 15,
-  "xTitel": "Anteil (%)"
+  "xTitel": "Anteil (%)",
+  "stufen": null,
+  "toleranz": 1
 }
 ```
 
@@ -651,7 +662,7 @@ Beispiel:
 ## `<tba3-abweichung-je-gruppe>` — Abweichung je Lerngruppe
 
 - Daten aus: `/groups/{id}/competence-levels · /schools/{id}/competence-levels`
-- Ereignisse: `gruppe-gewaehlt`
+- Ereignisse: `gruppe-gewaehlt`, `kennzahl-gewaehlt`
 
 Eigenschaften mit Vorgabe:
 
@@ -661,7 +672,10 @@ Eigenschaften mit Vorgabe:
   "bezug": {"label":"Schule","wert":null},
   "gruppen": [],
   "einheit": "%",
-  "schwelle": 5
+  "schwelle": 5,
+  "richtung": "hoeher-besser",
+  "kennzahlen": [],
+  "kennzahl": null
 }
 ```
 
@@ -748,6 +762,134 @@ Beispiel (Listen gekürzt — `achsen`: 3 von 4):
     {"id":"person","label":"Anna","werte":{"sz":72,"sc":58,"le":81,"sp":49}},
     {"id":"klasse","label":"3a","werte":{"sz":63,"sc":55,"le":66,"sp":52}},
     {"id":"land","label":"Land","werte":{"sz":60,"sc":57,"le":62,"sp":55}}
+  ]
+}
+```
+
+## `<tba3-homogenitaet>` — Homogenität der Lerngruppe
+
+- Daten aus: `/groups/{id}/aggregations`
+- Ereignisse: `gruppe-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "gruppen": [],
+  "maximum": 25
+}
+```
+
+Beispiel (Listen gekürzt — `gruppen`: 3 von 4):
+
+```json
+{
+  "titel": "Wie unterschiedlich sind die Ergebnisse?",
+  "gruppen": [
+    {"id":"3a","label":"3a Deutsch","streuung":13.8,"n":25},
+    {"id":"3b","label":"3b Deutsch","streuung":21.5,"n":24},
+    {"id":"3c","label":"3c Deutsch","streuung":9.6,"n":26}
+  ]
+}
+```
+
+## `<tba3-aufgabenring>` — Aufgabenring je Leitidee
+
+- Daten aus: `/groups/{id}/items`
+- Ereignisse: `aufgabe-gewaehlt`, `ring-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "ringe": [],
+  "schwelle": 20,
+  "hoechstens": 5,
+  "spanne": 20
+}
+```
+
+Beispiel:
+
+```json
+{
+  "titel": "Aufgaben je Leitidee",
+  "ringe": [
+    {"id":"le","label":"Lesen","aufgaben":[{"id":"1.1","label":"1.1","wert":84,"erwartet":63},{"id":"1.2","label":"1.2","wert":64,"erwartet":75},{"id":"1.5","label":"1.5","wert":32,"erwartet":51},{"id":"2.5","label":"2.5","wert":77,"erwartet":59},{"id":"3.3","label":"3.3","wert":68,"erwartet":39},{"id":"3.4","label":"3.4","wert":32,"erwartet":31}]},
+    {"id":"ho","label":"Zuhören","aufgaben":[{"id":"1.1","label":"1.1","wert":68,"erwartet":84},{"id":"2.7","label":"2.7","wert":41,"erwartet":61},{"id":"3.1","label":"3.1","wert":64,"erwartet":59},{"id":"3.8","label":"3.8","wert":64,"erwartet":38}]}
+  ]
+}
+```
+
+## `<tba3-hinweise>` — Hinweise nach offengelegten Regeln
+
+- Daten aus: `Kennzahlen aus /competence-levels oder /aggregations, Regeln von außen`
+- Ereignisse: `hinweis-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "kennzahlen": {},
+  "regeln": [],
+  "alleZeigen": false
+}
+```
+
+Beispiel:
+
+```json
+{
+  "titel": "Hinweise zur 3b",
+  "kennzahlen": {"unterMindest":41,"schuleUnterMindest":17,"abRegel":41,"zuhoerenUnter":50},
+  "regeln": [
+    {"id":"mindest","kennzahl":"unterMindest","bezug":"schuleUnterMindest","vergleich":">=","wert":5,"prioritaet":"hoch","text":"Lesen: {unterMindest} % unter dem Mindeststandard, {abstand} Punkte mehr als die Schule.","impuls":"Welche Kinder brauchen zuerst Leseförderung?"},
+    {"id":"zuhoeren","kennzahl":"zuhoerenUnter","vergleich":">=","wert":30,"prioritaet":"hoch","text":"Zuhören: die Hälfte der Klasse ({zuhoerenUnter} %) unter dem Mindeststandard."},
+    {"id":"regel","kennzahl":"abRegel","vergleich":"<","wert":50,"prioritaet":"mittel","text":"Weniger als die Hälfte erreicht im Lesen den Regelstandard ({abRegel} %)."}
+  ]
+}
+```
+
+## `<tba3-teilgruppen-tabelle>` — Tabelle der Teilgruppen
+
+- Daten aus: `/schools/{id}/competence-levels?type=group · /states/{id}/competence-levels?type=school`
+- Ereignisse: `gruppe-gewaehlt`, `sortiert`, `kennzahl-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "kennzahlen": [],
+  "kennzahl": null,
+  "oben": [],
+  "gruppen": [],
+  "vergleich": null,
+  "sortierung": "wert",
+  "richtung": "ab",
+  "schwelle": 5
+}
+```
+
+Beispiel:
+
+```json
+{
+  "titel": "Klassen der Schule",
+  "kennzahlen": [
+    {"id":"ab3","label":"Anteil ab Regelstandard"},
+    {"id":"unter","label":"Anteil unter Mindeststandard","richtung":"niedriger-besser"}
+  ],
+  "oben": [
+    {"id":"schule","label":"Schule","n":71,"werte":{"ab3":68,"unter":17}}
+  ],
+  "gruppen": [
+    {"id":"3a","label":"3a Deutsch","n":25,"werte":{"ab3":64,"unter":12}},
+    {"id":"3b","label":"3b Deutsch","n":22,"werte":{"ab3":41,"unter":41}},
+    {"id":"3c","label":"3c Deutsch","n":24,"werte":{"ab3":96,"unter":0}}
   ]
 }
 ```

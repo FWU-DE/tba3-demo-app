@@ -225,6 +225,40 @@ const DATEN = {
       { id: 'klasse', label: '8a', werte: { zo: 58, gm: 52, rf: 61, ms: 49, dh: 57 } },
     ],
   },
+  hinweise: {
+    titel: 'Hinweise zur Klasse',
+    kennzahlen: { unterMindest: 41, schuleUnterMindest: 17, abRegel: 41 },
+    regeln: [
+      { id: 'mindest', kennzahl: 'unterMindest', bezug: 'schuleUnterMindest', vergleich: '>=', wert: 5, prioritaet: 'hoch',
+        text: '{unterMindest} % unter dem Mindeststandard, {abstand} Punkte mehr als die Schule.', impuls: 'Welche Kinder brauchen zuerst Förderung?' },
+      { id: 'regel', kennzahl: 'abRegel', vergleich: '<', wert: 50, prioritaet: 'mittel', text: 'Weniger als die Hälfte erreicht den Regelstandard ({abRegel} %).' },
+    ],
+  },
+  'teilgruppen-tabelle': {
+    titel: 'Schulen im Bezirk',
+    kennzahlen: [{ id: 'ms', label: 'Mindeststandard erreicht' }, { id: 'unter', label: 'unter Mindeststandard', richtung: 'niedriger-besser' }],
+    oben: [{ id: 'bezirk', label: 'Bezirk', werte: { ms: 78, unter: 22 } }],
+    gruppen: [
+      { id: 's1', label: 'Grundschule Nord', n: 74, werte: { ms: 85, unter: 15 } },
+      { id: 's2', label: 'Grundschule Süd', n: 61, werte: { ms: 69, unter: 31 } },
+    ],
+  },
+  aufgabenring: {
+    titel: 'Aufgaben je Leitidee',
+    ringe: [
+      { id: 'zo', label: 'Zahl', aufgaben: [{ id: '1.1', label: '1.1', wert: 82, erwartet: 75 }, { id: '1.2', label: '1.2', wert: 31, erwartet: 60 }, { id: '1.3', label: '1.3', wert: 70, erwartet: 66 }] },
+      { id: 'rf', label: 'Raum und Form', aufgaben: [{ id: '2.1', label: '2.1', wert: 55, erwartet: 58 }, { id: '2.2', label: '2.2', wert: 64 }] },
+    ],
+  },
+  homogenitaet: {
+    titel: 'Wie unterschiedlich sind die Ergebnisse?',
+    gruppen: [
+      { id: '8a', label: '8a', streuung: 17.4, n: 27 },
+      { id: '8b', label: '8b', streuung: 11.2, n: 26 },
+      { id: 'schule', label: 'Schule', streuung: 14.9 },
+      { id: 'land', label: 'Land', streuung: 28.3 },
+    ],
+  },
 };
 
 const pascal = (name) => name.replace(/(^|-)([a-zäöü])/g, (_, __, c) => c.toUpperCase());

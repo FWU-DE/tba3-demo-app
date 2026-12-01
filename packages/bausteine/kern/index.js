@@ -139,6 +139,9 @@ export {
   ausschlag,
   farbe as heatmapFarbe,
   raster as heatmapRaster,
+  ZUSTAENDE as HEATMAP_ZUSTAENDE,
+  zustandVon as heatmapZustand,
+  zustandFarbe as heatmapZustandFarbe,
 } from './aufgaben-heatmap.js';
 
 export {
@@ -176,7 +179,19 @@ export {
 export { NAME as MERKMAL_GRADIENT, STANDARD as merkmalGradientStandard, gradient } from './merkmal-gradient.js';
 export {
   NAME as ABWEICHUNG_JE_GRUPPE, STANDARD as abweichungStandard,
-  bewertung as abweichungBewertung, abweichung,
+  bewertung as abweichungBewertung, wertung as abweichungWertung, aktiveKennzahl as abweichungKennzahl, abweichung,
 } from './abweichung-je-gruppe.js';
 export { NAME as GRUPPEN_PYRAMIDE, STANDARD as gruppenPyramideStandard, pyramide } from './gruppen-pyramide.js';
 export { NAME as NETZDIAGRAMM, STANDARD as netzdiagrammStandard, netz } from './netzdiagramm.js';
+export {
+  NAME as HINWEISE, STANDARD as hinweiseStandard, VERGLEICHE as HINWEIS_VERGLEICHE, auswerten as hinweisAuswerten, hinweise,
+} from './hinweise.js';
+export {
+  NAME as TEILGRUPPEN_TABELLE, STANDARD as teilgruppenStandard, tabelle as teilgruppenTabelle,
+} from './teilgruppen-tabelle.js';
+export {
+  NAME as AUFGABENRING, STANDARD as aufgabenringStandard, bogen as aufgabenringBogen, ringe as aufgabenringe,
+} from './aufgabenring.js';
+export {
+  NAME as HOMOGENITAET, STANDARD as homogenitaetStandard, lage as homogenitaetLage, homogenitaet,
+} from './homogenitaet.js';

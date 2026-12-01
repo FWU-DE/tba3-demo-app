@@ -330,7 +330,7 @@ verschicken lässt.
 
 ### Der Baustein-Katalog
 
-`BAUSTEINE` in derselben Datei führt 43 Bausteine in drei Schichten —
+`BAUSTEINE` in derselben Datei führt 47 Bausteine in drei Schichten —
 Anzeigebausteine, Rückmeldeelemente, Rahmen. Der Aufbau stammt von indibit (16
 Anzeigekomponenten, 13 Rückmeldeelemente, 3 Rollen-Sichten) und passt auf die
 anderen drei Einrichtungen genauso.

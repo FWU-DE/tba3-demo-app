@@ -75,6 +75,18 @@ export const DOKUMENTE = [
     },
   },
   {
+    slug: 'erkenntnisse-aus-den-rueckmeldungen',
+    zielgruppe: 'alle',
+    datei: 'erkenntnisse-aus-den-rueckmeldungen.md',
+    englisch: 'erkenntnisse-aus-den-rueckmeldungen.en.md',
+    eigen: true,
+    kurz: { de: 'Erkenntnisse aus den Rückmeldungen', en: 'Findings from the reports' },
+    beschreibung: {
+      de: 'Was die Einrichtungen jenseits der Bausteine gelernt haben: Regeln für Schülerberichte, ehrliche Vergleiche, Hinweise mit offengelegter Regel, Selbsteinschätzung, Fördergruppen — mit Quelle und Lizenz.',
+      en: 'What the institutions learned beyond the building blocks: rules for student reports, honest comparisons, hints with a disclosed rule, self-assessment, support groups — with source and licence.',
+    },
+  },
+  {
     slug: 'demo-rezepte',
     zielgruppe: 'technik',
     datei: 'demo-rezepte.md',

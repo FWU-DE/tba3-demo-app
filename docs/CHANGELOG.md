@@ -10,9 +10,26 @@ Request.
 - Skill „tba3-rueckmeldung“ für Sprachmodelle unter `/skill/tba3-rueckmeldung/` (Ablauf, Regeln, Datenschutz; Bausteine und Katalog erzeugt, `npm run skill:update`) und `/llms.txt`.
 - `/llms-full.txt`: Skill und alle Dokumente als ein Markdown.
 - Custom Elements Manifest der Bausteine (`packages/bausteine/custom-elements.json`, `/bausteine/custom-elements.json`; `npm run bausteine:manifest`).
+- Dokument „Erkenntnisse aus den Rückmeldungen“ (DE/EN) aus der Erhebung vom 1.12.2026; der Skill übernimmt die Regeln daraus.
+- Baustein `<tba3-homogenitaet>`: Homogenität der Lerngruppe aus der Standardabweichung (Klassenbericht Mathematik).
+- `<tba3-selbsteinschaetzung>`: Stufenskala mit Toleranz (`stufen`, `toleranz`); `<tba3-aufgaben-heatmap>`: Antwortmatrix (`skala: 'zustand'`); `<tba3-abweichung-je-gruppe>`: Färbung nach günstig/ungünstig (`richtung`) und Kennzahl-Menü (`kennzahlen`); `<tba3-aufgaben-heatmap>`: Zeilen auswählen (`auswaehlbar`); `<tba3-lernverlauf-figuren>`: Zonen je Messzeitpunkt.
+- Katalog: Aufgabenring je Leitidee (zepf), Tabelle der Teilgruppen (indibit), Lernpfade (ISQ) — 47 Bausteine.
+- Baustein `<tba3-aufgabenring>`: Aufgabenring je Leitidee (zepf, Mathematik).
+- Baustein `<tba3-hinweise>`: Hinweise nach offengelegten Regeln über Kennzahlen (alle vier Einrichtungen).
+- Baustein `<tba3-teilgruppen-tabelle>`: Schulen oder Klassen mit Kennzahl-Menü und Abstand zum Vergleich (indibit).
+- `<tba3-streudiagramm>`: Auswahl per Rahmen (`auswahlRahmen`).
+- „Als Tabelle anzeigen“ an jedem Diagramm-Baustein: ein Umschalter zeigt dieselben Zahlen als Tabelle (`webcomponents/tabellen.js`).
+- Glossar der zepf-Rückmeldungen (57 Begriffe, MIT) als Daten unter `/gemeinsam/glossar-zepf.js` und als Skill-Referenz (`npm run glossar:zepf`).
+- `<tba3-aufgaben-heatmap>`: Sortierung (`sortierung`) und Färbung nach Aufgabenmerkmal (`nachMerkmal`); `<tba3-streudiagramm>`: zwei Lösungsquoten gegeneinander mit Schwellen (`xSkala: 'prozent'`, `schwellenX`, `schwellenY`).
+
+### Changed
+- Katalog nach der Erhebung vom 1.12.2026: zepf auf TBA3 1.0, neue Zuordnungen bei kompetenztest.de, Technikangabe indibit; Klassenbericht Mathematik mit Homogenität statt Streubereich je Merkmal.
+- Erhebung der Demos neu (`docs/erhebung/rueckmeldungen.json`), Übersichtsbilder der zepf-Rückmeldungen nach TBA3 1.0.
+- Originale der zepf-Rückmeldungen nach TBA3 1.0 neu aufgenommen (15 Rezepte umgestellt, neu: Aufgabenring); `tools/originale-aufnehmen.mjs` braucht kein ImageMagick mehr (verkleinert sonst im Browser) und kann überlagernde Kopfzeilen ausblenden (`verstecke`).
 
 ### Fixed
 - `.gitattributes` erzwingt LF in Repository und Checkout; 14 mit CRLF eingecheckte Dateien auf LF umgestellt.
+- Lernverlauf als Figuren: die Vogelart ist die Trainingsgruppe, nicht die Kompetenzstufe; Kontextmerkmal-Ring nicht mehr der zepf-Schulleitungsrückmeldung zugeordnet.
 
 ## [1.1.0] — 2026-11-05
 

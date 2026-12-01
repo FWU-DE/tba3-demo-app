@@ -130,6 +130,23 @@ Aus den Rückmeldungen des Konsortiums
   Kompetenzen, nicht Kindern.
 - **Weniger ist mehr.** Eine Rückmeldung, die alles enthält, wird nicht
   gelesen. Nimm, was die Frage beantwortet.
+- **Testhefte nicht vermischen.** Lösungsquoten aus verschiedenen Testheften
+  (`properties.booklet`) weder vergleichen noch zusammenfassen; Kompetenzstufen
+  darf man vergleichen.
+- **Nach günstig und ungünstig färben, nicht nach Richtung.** Ein steigender
+  Anteil unter dem Mindeststandard ist schlecht. Als „auffällig“ gilt bei den
+  Einrichtungen übereinstimmend ein Abstand ab 5 Prozentpunkten.
+- **Verläufe vorsichtig lesen.** Eine Veränderung nach einer Maßnahme beweist
+  nicht, dass die Maßnahme sie bewirkt hat. Ein Vergleich aufeinanderfolgender
+  Jahrgänge ist kein Längsschnitt derselben Gruppe.
+- **Hinweise mit offengelegter Regel.** Wer automatisch etwas hervorhebt, nennt
+  die Bedingung, die Zahlen im Satz und einen Impuls für das Gespräch.
+- **Für Schüler:innen**: einen Teilbereich nur ab mindestens fünf Aufgaben
+  zurückmelden, keine Zahlen und keinen Landesvergleich, jede Schüler:in bekommt
+  mindestens eine Stärke.
+
+Begründungen und Quellen zu diesen Regeln:
+`https://tba3.softwarehub.schule/dokumentation/erkenntnisse-aus-den-rueckmeldungen`.
 - **Die Rückmeldung ersetzt nicht das Gespräch.** Formuliere Befunde als
   Anlass zum Nachsehen, nicht als Urteil über Unterricht.
 
@@ -154,7 +171,8 @@ eine Lehrkraft nach einer Rückmeldung für einen Elternabend oder Elternbrief,
 - **Was Eltern tun können**, passend zu den Bereichen (Lesen, Zuhören …), und
   Material mit `audience: "parents"` aus `/materials` zum Mitnehmen.
 - **Einfache Sprache**, keine Fachbegriffe ohne Erklärung, keine
-  Aufgabennummern ohne Titel.
+  Aufgabennummern ohne Titel. Erklärungen für Fachbegriffe stehen in
+  [references/glossar.md](references/glossar.md).
 
 ## Datenschutz
 

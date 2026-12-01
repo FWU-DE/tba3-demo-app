@@ -11,51 +11,51 @@ Welche Rückmeldungen sich an wen richten und welche Bausteine sie zeigen — de
 ### Lehrkraft
 
 - **Messwiederholung Deutsch, Klasse 3** (kompetenztest.de (FSU Jena)) — https://kompetenztestde.github.io/report-messwiederholung/
-  Bausteine: Positionsskala mit Zonen, Verlauf über Messzeitpunkte, Einzelbericht, Materialanbindung, Rollensichten, Lernverlauf als Figuren, Zeugnissätze, Namen gegen Codes, Tabelle je Person
+  Bausteine: Positionsskala mit Zonen, Verlauf über Messzeitpunkte, Einzelbericht, Materialanbindung, Fördergruppen, Automatische Hinweise, Rollensichten, Lernverlauf als Figuren, Zeugnissätze, Namen gegen Codes, Tabelle je Person
 - **Lernstand-Barometer Deutsch, Klasse 8** (kompetenztest.de (FSU Jena)) — https://lernstand-barometer.ktest.de/login
-  Bausteine: Rollensichten, Einzelbericht, Bericht ausgeben, Selbsteinschätzung gegen Ergebnis, Aufgabenbrowser, Übersichtskarten, Tabelle je Person, Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Auszeichnungen, Erklärtexte, Aufgabenvorschau
+  Bausteine: Rollensichten, Einzelbericht, Bericht ausgeben, Selbsteinschätzung gegen Ergebnis, Aufgabenbrowser, Übersichtskarten, Tabelle je Person, Namen gegen Codes, Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Auszeichnungen, Erklärtexte, Aufgabenvorschau
 - **Kompetenzstand Mathematik: Klassenbericht, Klasse 8** (kompetenztest.de (FSU Jena)) — https://kompetenztestde.github.io/kompetenzstand-mathematik-klassenbericht/
-  Bausteine: Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Profil-Heatmap, Kennzahl mit Vergleich, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Geführter Ablauf, Erklärtexte
+  Bausteine: Lösungshäufigkeit je Aufgabe, Homogenität der Lerngruppe, Profil-Heatmap, Kennzahl mit Vergleich, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Geführter Ablauf, Erklärtexte
 - **Klassenrückmeldung** (indibit) — https://apps.indibit.eu/tba3/class-teacher
   Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Profil-Heatmap, Fördergruppen, Materialanbindung, Einzelbericht, Tabelle je Person, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Übersichtskarten, Kontextmerkmal als Ring
 - **Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8** (ISQ Berlin) — https://tba3.isqberlin.de/
-  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
+  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
 - **Mathematik, Klasse 3** (zepf (RPTU)) — https://zepf-rptu.github.io/TBA3/ma
-  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Tabelle je Person, Erklärtexte, Glossar mit Suche, Aufgabenvorschau, Export mit Auswahl, Arbeitsstand
+  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Tabelle je Person, Erklärtexte, Aufgabenring je Leitidee, Glossar mit Suche, Aufgabenvorschau, Export mit Auswahl, Arbeitsstand
 - **Englisch, Klasse 8** (zepf (RPTU)) — https://zepf-rptu.github.io/TBA3/en
   Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Tabelle je Person, Erklärtexte, Glossar mit Suche, Aufgabenvorschau, Export mit Auswahl, Punktwolke, Netzdiagramm der Teilkompetenzen, Arbeitsstand
 
 ### Fachkonferenz
 
 - **Lernstand-Barometer Deutsch, Klasse 8** (kompetenztest.de (FSU Jena)) — https://lernstand-barometer.ktest.de/login
-  Bausteine: Rollensichten, Einzelbericht, Bericht ausgeben, Selbsteinschätzung gegen Ergebnis, Aufgabenbrowser, Übersichtskarten, Tabelle je Person, Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Auszeichnungen, Erklärtexte, Aufgabenvorschau
+  Bausteine: Rollensichten, Einzelbericht, Bericht ausgeben, Selbsteinschätzung gegen Ergebnis, Aufgabenbrowser, Übersichtskarten, Tabelle je Person, Namen gegen Codes, Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Auszeichnungen, Erklärtexte, Aufgabenvorschau
 
 ### Schulleitung
 
 - **Schulrückmeldung** (indibit) — https://apps.indibit.eu/tba3/school-manager
   Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Filterleiste, Kontextmerkmal als Ring, Standard-Erreichung, Übersichtskarten, Kennzahl mit Vergleich, Profil-Heatmap, Lösungsquote nach Merkmal, Stärken und Entwicklungsbedarfe, Automatische Hinweise
 - **Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8** (ISQ Berlin) — https://tba3.isqberlin.de/
-  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
+  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
 - **Schulleitung** (zepf (RPTU)) — https://zepf-rptu.github.io/TBA3/sl
-  Bausteine: Verteilung über die Kompetenzstufen, Vergleichsebenen, Erklärtexte, Verlauf über Messzeitpunkte, Materialanbindung, Glossar mit Suche, Export mit Auswahl, Kontextmerkmal als Ring, Abweichung je Lerngruppe, Zwei Gruppen gespiegelt, Automatische Hinweise, Fragebogenskalen neben dem Testergebnis, Arbeitsstand
+  Bausteine: Verteilung über die Kompetenzstufen, Vergleichsebenen, Erklärtexte, Verlauf über Messzeitpunkte, Materialanbindung, Glossar mit Suche, Export mit Auswahl, Abweichung je Lerngruppe, Zwei Gruppen gespiegelt, Automatische Hinweise, Fragebogenskalen neben dem Testergebnis, Arbeitsstand
 
 ### Schulaufsicht
 
 - **Schulaufsichtsrückmeldung** (indibit) — https://apps.indibit.eu/tba3/school-supervision
-  Bausteine: Vergleichsebenen, Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Filterleiste, Kennzahl mit Vergleich, Übersichtskarten, Lösungsquote nach Merkmal, Automatische Hinweise
+  Bausteine: Vergleichsebenen, Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Filterleiste, Kennzahl mit Vergleich, Übersichtskarten, Lösungsquote nach Merkmal, Automatische Hinweise, Tabelle der Teilgruppen
 - **Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8** (ISQ Berlin) — https://tba3.isqberlin.de/
-  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
+  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
 
 ### Schüler:in
 
 - **Messwiederholung Deutsch, Klasse 3** (kompetenztest.de (FSU Jena)) — https://kompetenztestde.github.io/report-messwiederholung/
-  Bausteine: Positionsskala mit Zonen, Verlauf über Messzeitpunkte, Einzelbericht, Materialanbindung, Rollensichten, Lernverlauf als Figuren, Zeugnissätze, Namen gegen Codes, Tabelle je Person
+  Bausteine: Positionsskala mit Zonen, Verlauf über Messzeitpunkte, Einzelbericht, Materialanbindung, Fördergruppen, Automatische Hinweise, Rollensichten, Lernverlauf als Figuren, Zeugnissätze, Namen gegen Codes, Tabelle je Person
 - **Lernstand-Barometer Deutsch, Klasse 8** (kompetenztest.de (FSU Jena)) — https://lernstand-barometer.ktest.de/login
-  Bausteine: Rollensichten, Einzelbericht, Bericht ausgeben, Selbsteinschätzung gegen Ergebnis, Aufgabenbrowser, Übersichtskarten, Tabelle je Person, Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Auszeichnungen, Erklärtexte, Aufgabenvorschau
+  Bausteine: Rollensichten, Einzelbericht, Bericht ausgeben, Selbsteinschätzung gegen Ergebnis, Aufgabenbrowser, Übersichtskarten, Tabelle je Person, Namen gegen Codes, Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Auszeichnungen, Erklärtexte, Aufgabenvorschau
 - **Kompetenzstand Mathematik: Schülerbericht, Klasse 8** (kompetenztest.de (FSU Jena)) — https://kompetenztestde.github.io/kompetenzstand-mathematik-schuelerinnenbericht
-  Bausteine: Geführter Ablauf, Einzelbericht, Verteilung über die Kompetenzstufen, Stärken und Entwicklungsbedarfe
+  Bausteine: Geführter Ablauf, Einzelbericht, Verteilung über die Kompetenzstufen, Automatische Hinweise, Barrierefreiheit, Stärken und Entwicklungsbedarfe
 - **Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8** (ISQ Berlin) — https://tba3.isqberlin.de/
-  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
+  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
 
 ## Katalog der Bausteine
 
@@ -99,7 +99,15 @@ Wo liegt der mittlere Bereich je Teilbereich — und wo darin steht eine einzeln
 
 - Daten: Aggregationen je Teilbereich
 - Web Component: `<tba3-perzentilbaender>`
-- In: Kompetenzstand Mathematik: Klassenbericht, Klasse 8; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
+- In: Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
+
+#### Homogenität der Lerngruppe
+
+Wie unterschiedlich sind die Ergebnisse in der Klasse? Eine Marke auf einer Strecke von „eher homogen“ bis „eher heterogen“, aus der Standardabweichung — keine Wertung, sondern ein Hinweis darauf, wie stark der Unterricht differenzieren muss.
+
+- Daten: Standardabweichung je Gruppe (Aggregationen)
+- Web Component: `<tba3-homogenitaet>`
+- In: Kompetenzstand Mathematik: Klassenbericht, Klasse 8
 
 #### Verlauf über Messzeitpunkte
 
@@ -111,11 +119,19 @@ Mehrere Erhebungen als Linie, mit Band und Vergleichslinie. Der einzige Baustein
 
 #### Profil-Heatmap
 
-Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung. Das Muster ist die Aussage: eine Zeile, die durchgehend kühl ist, betrifft alle; eine kühle Spalte betrifft eine Person.
+Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung — oder als Antwortmatrix mit den Zuständen richtig, falsch und nicht bearbeitet. Das Muster ist die Aussage: eine Zeile, die durchgehend kühl ist, betrifft alle; eine kühle Spalte betrifft eine Person.
 
 - Daten: Aufgaben je Schüler:in
 - Web Component: `<tba3-aufgaben-heatmap>`
 - In: Kompetenzstand Mathematik: Klassenbericht, Klasse 8; Klassenrückmeldung; Schulrückmeldung
+
+#### Aufgabenring je Leitidee
+
+Ein Ring je Leitidee (oder allgemeiner Kompetenz, Anforderungsbereich), jedes Segment eine Teilaufgabe, die Füllung die Lösungsquote der Gruppe gegen den Pilotierungswert. Zeigt in einem Blick, in welchem Bereich die Gruppe hängt — und welche einzelnen Aufgaben darin auffallen.
+
+- Daten: Aufgaben je Ebene, mit Leitidee und Pilotierungswert
+- Web Component: `<tba3-aufgabenring>`
+- In: Mathematik, Klasse 3
 
 #### Tabelle je Person
 
@@ -175,11 +191,19 @@ Wie hängt das Ergebnis mit einem Hintergrundmerkmal zusammen? Die Lösungsquote
 
 #### Abweichung je Lerngruppe
 
-Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je Klasse um eine Nulllinie. Für die Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt.
+Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je Klasse um eine Nulllinie. Für die Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt. Gefärbt wird nach günstig und ungünstig, nicht nach Richtung: beim Anteil unter dem Mindeststandard ist ein Balken nach oben ungünstig.
 
 - Daten: Kompetenzstufen oder Lösungsquoten je Lerngruppe und Schule
 - Web Component: `<tba3-abweichung-je-gruppe>`
 - In: Schulleitung
+
+#### Tabelle der Teilgruppen
+
+Die Schulen eines Bezirks oder die Klassen einer Schule als sortierbare Tabelle, die übergeordnete Ebene als feste Zeile oben, mit umschaltbarer Kennzahl (Mindeststandard erreicht, oberer Bereich, Verteilung) und Abstand zum Vergleich. Die Arbeitsliste der Schulaufsicht.
+
+- Daten: Kompetenzstufen oder Aggregationen je Schule bzw. Lerngruppe
+- Web Component: `<tba3-teilgruppen-tabelle>`
+- In: Schulaufsichtsrückmeldung
 
 #### Zwei Gruppen gespiegelt
 
@@ -203,11 +227,11 @@ Ein kategoriales Merkmal der Gruppe — sozioökonomischer Status, Teilnahmequot
 
 - Daten: Kovariaten je Schüler:in
 - Web Component: `<tba3-kontextmerkmal-ring>`
-- In: Klassenrückmeldung; Schulrückmeldung; Schulleitung
+- In: Klassenrückmeldung; Schulrückmeldung
 
 #### Lernverlauf als Figuren
 
-Jede Schüler:in als eigene Figur auf einer Fläche aus Messzeitpunkt und Fähigkeit, die Kompetenzstufen als benannte Zonen statt als Zahlen. In der Messwiederholung sind es Vögel, deren Art die Stufe trägt — eine Darstellung, die eine Drittklässlerin über sich selbst lesen kann.
+Jede Schüler:in als eigene Figur auf einer Fläche aus Messzeitpunkt und Fähigkeit, die Kompetenzstufen als benannte Zonen statt als Zahlen. In der Messwiederholung sind es Vögel: die Flughöhe ist der Punktwert, die Art die Trainingsgruppe (Silbenmöwe, Wortfink, Textadler, nach Punktschwellen der letzten Messung), ein Schwarm je Messzeitpunkt — eine Darstellung, die eine Drittklässlerin über sich selbst lesen kann.
 
 - Daten: Mehrere Erhebungen je Schüler:in
 - Web Component: `<tba3-lernverlauf-figuren>`
@@ -239,7 +263,7 @@ Lernende nach Förderniveau gebündelt, von Hand nachjustierbar. Der Übergabepu
 
 - Daten: Ergebnisse je Schüler:in plus eine Regel
 - Web Component: `<tba3-schueler-tabelle>`
-- In: Klassenrückmeldung; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
+- In: Messwiederholung Deutsch, Klasse 3; Klassenrückmeldung; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
 
 #### Materialanbindung
 
@@ -248,6 +272,14 @@ Von einem Befund zu passendem Fördermaterial, ohne die Anwendung zu verlassen. 
 - Daten: Merkmal oder Fördergruppe als Suchanfrage
 - Web Component: noch keine — als Text oder eigenes HTML bauen
 - In: Messwiederholung Deutsch, Klasse 3; Klassenrückmeldung; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8; Schulleitung
+
+#### Lernpfade aus Aufgabenempfehlungen
+
+Die Lehrkraft stellt aus empfohlenen Aufgaben Lernpfade zusammen, die Schüler:innen abarbeiten und abhaken. Schließt die Lücke zwischen Befund und Unterricht: was eine Rückmeldung empfiehlt, landet als Aufgabe bei den Kindern.
+
+- Daten: Aufgabenkatalog und Empfehlungen — nicht Teil der Schnittstelle (Materialentwurf berührt es)
+- Web Component: noch keine — als Text oder eigenes HTML bauen
+- In: Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
 
 #### Aufgabenbrowser
 
@@ -278,8 +310,8 @@ Der Bericht als nummerierte Schrittfolge statt als Dashboard. Wer nicht täglich
 Aus Verteilung, Vergleich und Entwicklung erzeugte Sätze, abhängig von den gesetzten Filtern. Nimmt der Leserin das Ablesen ab — und die Möglichkeit, es anders abzulesen. Deshalb gehört dazu, dass der Satz seine Rechnung nennt.
 
 - Daten: Die gesetzten Filter und ihre Ergebnisse
-- Web Component: noch keine — als Text oder eigenes HTML bauen
-- In: Schulrückmeldung; Schulaufsichtsrückmeldung; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8; Schulleitung
+- Web Component: `<tba3-hinweise>`
+- In: Messwiederholung Deutsch, Klasse 3; Kompetenzstand Mathematik: Schülerbericht, Klasse 8; Schulrückmeldung; Schulaufsichtsrückmeldung; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8; Schulleitung
 
 #### Auszeichnungen
 
@@ -315,7 +347,7 @@ Aus den Ergebnissen formulierte Sätze zum Übernehmen und Abwandeln. Der Schrit
 
 #### Selbsteinschätzung gegen Ergebnis
 
-Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwischen beidem ist pädagogisch oft der interessantere Befund als das Ergebnis allein — und sie taucht in keiner Ergebnisrückmeldung auf, die nur Ergebnisse kennt.
+Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwischen beidem ist pädagogisch oft der interessantere Befund als das Ergebnis allein — und sie taucht in keiner Ergebnisrückmeldung auf, die nur Ergebnisse kennt. Im Original auf fünf Stufen gegen die Kompetenzstufe, eine Stufe Abstand gilt als stimmig.
 
 - Daten: Erhobene Selbsteinschätzung, nicht Teil der Schnittstelle
 - Web Component: `<tba3-selbsteinschaetzung>`
@@ -387,7 +419,7 @@ Kontrast, Tastaturbedienung, Bedeutung nicht allein über Farbe. Prüfbar gemach
 
 - Daten: Keine — eine Eigenschaft jeder Darstellung
 - Web Component: noch keine — als Text oder eigenes HTML bauen
-- In: Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
+- In: Kompetenzstand Mathematik: Schülerbericht, Klasse 8; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
 
 #### Namen gegen Codes
 
@@ -395,7 +427,7 @@ Ein Umschalter, der Namen durch Codes ersetzt und die Ergebnisse stehen lässt. 
 
 - Daten: Keine — eine Darstellungsentscheidung
 - Web Component: noch keine — als Text oder eigenes HTML bauen
-- In: Messwiederholung Deutsch, Klasse 3
+- In: Messwiederholung Deutsch, Klasse 3; Lernstand-Barometer Deutsch, Klasse 8
 
 #### Glossar mit Suche
 

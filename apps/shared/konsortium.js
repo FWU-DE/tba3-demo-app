@@ -147,6 +147,8 @@ export const RUECKMELDUNGEN = [
       'verlauf-ueber-messzeitpunkte',
       'einzelbericht',
       'materialanbindung',
+      'foerdergruppen', // drei Trainingsgruppen mit Material je Gruppe (ReadingTandem.vue), Erhebung 1.12.2026
+      'automatische-hinweise', // „Besonderheiten hervorheben“ mit offengelegten Regeln (BirdsResultsView.vue)
       'rollensichten',
           'lernverlauf-figuren', // BirdsResultsView.vue, Feather.vue, BirdColorPicker.vue
       'zeugnissaetze', // ReportCardHelper.vue, Reiter „Zeugnissätze“
@@ -185,6 +187,7 @@ export const RUECKMELDUNGEN = [
       'aufgabenbrowser', // TaskBrowserPage.vue
       'uebersichtskarten', // ResultDonutsSection.vue, FeedbackCircleD3.vue
       'personen-tabelle', // TableauCard.vue, TableauGroupRow.vue
+      'pseudonymisierung', // Codes als Vorgabe, Namen nur im Browser (stores/studentNames.ts), Erhebung 1.12.2026
           'kompetenzstufen-verteilung', // CompetenceLevelBand.vue, StudentsInCompetenceBoxes.vue (Erhebung 14.10.2026)
           'loesungshaeufigkeit-je-aufgabe', // TaskBarChart.vue, TaskList.vue (Erhebung 14.10.2026)
           'vergleichsebenen', // SubDomainChart.vue: Klasse gegen fairen Vergleich (Erhebung 14.10.2026)
@@ -220,6 +223,8 @@ export const RUECKMELDUNGEN = [
       'gefuehrter-ablauf',
       'einzelbericht',
       'kompetenzstufen-verteilung', // StackedBarChart.vue, SingleBarChart.vue
+      'automatische-hinweise', // SpecialView, useSpecialCasesNew.ts: sechs Sonderfälle mit Rat, Erhebung 1.12.2026
+      'barrierefreiheit', // Fokusfallen, ARIA-Tests, Vorlesen im SideModal
           'staerken-und-entwicklungsbedarfe', // GuidingIdeaView, BadResultsView (Erhebung 14.10.2026)
     ],
   },
@@ -251,8 +256,8 @@ export const RUECKMELDUNGEN = [
     },
     bausteine: [
           'loesungshaeufigkeit-je-aufgabe', // Top- und Flop-Aufgaben, „Ergebnisse im Detail“ (Erhebung 14.10.2026)
-          'streubereich-je-merkmal', // „Homogenität der Klasse“: eher homogen ↔ eher heterogen (Erhebung 14.10.2026)
-          'profil-heatmap', // „Ergebnisse im Detail“: Schüler:innen × Aufgaben, richtig/falsch/nicht bearbeitet (Erhebung 14.10.2026)
+          'homogenitaet', // „Homogenität der Klasse“: eine Marke, Standardabweichung / 25 (useAggregations.ts, ConclusionView.vue); Erhebung 1.12.2026, vorher als Streubereich je Merkmal geführt
+          'profil-heatmap', // „Ergebnisse im Detail“: Schüler:innen × Aufgaben, richtig/falsch/nicht bearbeitet → aufgaben-heatmap mit skala 'zustand' (Erhebung 1.12.2026)
           'kennzahl-mit-vergleich', // Gesamtergebnis der Klasse gegen korrigierten Landesmittelwert (Erhebung 14.10.2026)
           'vergleichsebenen', // Klasse, korrigierter Landesmittelwert, Schule (Erhebung 14.10.2026)
           'staerken-und-entwicklungsbedarfe', // Leitideen, „Top Aufgaben“ / „Flop Aufgaben“ (Erhebung 14.10.2026)
@@ -279,12 +284,12 @@ export const RUECKMELDUNGEN = [
     code: 'https://github.com/indibit-eu/tba3-elements',
     doku: 'https://apps.indibit.eu/tba3/docs/',
     hinweis: {
-      de: 'Die Komponentenbibliothek ist als tba3-elements veröffentlicht. Lizenz: MIT.',
-      en: 'The component library is published as tba3-elements. Licence: MIT.',
+      de: 'Die Komponentenbibliothek ist als tba3-elements veröffentlicht (Lizenz: MIT, eigene Demo unter indibit-eu.github.io/tba3-elements/demo/). Die Demo hier ist nicht aus ihr gebaut; ihr Quelltext ist nicht veröffentlicht.',
+      en: 'The component library is published as tba3-elements (licence: MIT, own demo at indibit-eu.github.io/tba3-elements/demo/). The demo here is not built from it; its source is not published.',
     },
     technik: {
-      de: 'Angular 21 in modulfreier Bauweise mit signalbasierter Reaktivität, TypeScript im strikten Modus, Bootstrap 5, ECharts 6. Sieben Rückmeldeelemente sind als Web Components framework-unabhängig einbettbar.',
-      en: 'Angular 21, module-free with signal-based reactivity, TypeScript in strict mode, Bootstrap 5, ECharts 6. Seven report elements are embeddable as framework-independent web components.',
+      de: 'Angular 21 in modulfreier Bauweise mit signalbasierter Reaktivität, TypeScript im strikten Modus, Bootstrap 5, ECharts 6. Die Bibliothek tba3-elements bringt 15 Angular-Komponenten; sechs Elemente lassen sich laut Doku als Custom Elements einbetten (ohne Shadow DOM, mit globalem Bootstrap).',
+      en: 'Angular 21, module-free with signal-based reactivity, TypeScript in strict mode, Bootstrap 5, ECharts 6. The tba3-elements library has 15 Angular components; according to the docs six elements can be embedded as custom elements (no Shadow DOM, global Bootstrap required).',
     },
     bausteine: [
       'kompetenzstufen-verteilung',
@@ -373,6 +378,7 @@ export const RUECKMELDUNGEN = [
       'uebersichtskarten', // app-overview-dashboard
           'sozialer-gradient', // app-covariate-gradient-chart (Erhebung 14.10.2026)
           'automatische-hinweise', // „Empfohlene Handlungsfelder“ (Erhebung 14.10.2026)
+      'teilgruppen-tabelle', // Reiter „Schulübersicht“; in tba3-elements subgroups-table (Erhebung 1.12.2026)
     ],
   },
   {
@@ -411,6 +417,7 @@ export const RUECKMELDUNGEN = [
       'staerken-und-entwicklungsbedarfe',
       'foerdergruppen',
       'materialanbindung',
+      'lernpfade',
       'aufgabenbrowser',
       'einzelbericht',
       'automatische-hinweise',
@@ -453,9 +460,10 @@ export const RUECKMELDUNGEN = [
       'vergleichsebenen',
       'personen-tabelle',
       'erklaertexte',
+      'aufgabenring', // itemRing: Ringe je Leitidee, gruppierbar, Fokus auf auffällige Teilaufgaben (TBA3 1.0; Erhebung 1.12.2026)
           'glossar-mit-suche', // MaGlossarySearchModule, maGlossary.js
-      'aufgabenvorschau', // ItemPreviewOverlay
-      'export-mit-auswahl', // ExportService, ExportSelectionManager
+      'aufgabenvorschau', // showItemPreview (Platzhalter ohne Aufgabeninhalt, TBA3 1.0)
+      'export-mit-auswahl', // Merkliste: exportCart.js, exportSelectionUI.js (TBA3 1.0)
           'arbeitsstand', // notesController.js: Notizen je Ansicht, im Browser gespeichert (Erhebung 14.10.2026)
     ],
   },
@@ -489,8 +497,8 @@ export const RUECKMELDUNGEN = [
       'personen-tabelle',
       'erklaertexte',
           'glossar-mit-suche', // enGlossary.js
-      'aufgabenvorschau', // ItemPreviewOverlay
-      'export-mit-auswahl', // ExportService, ExportSelectionManager
+      'aufgabenvorschau', // showItemPreview (Platzhalter ohne Aufgabeninhalt, TBA3 1.0)
+      'export-mit-auswahl', // Merkliste: exportCart.js, exportSelectionUI.js (TBA3 1.0)
           'punktwolke', // scatterplotConfig (Erhebung 14.10.2026)
           'netzdiagramm', // styleSpiderChart.js (Erhebung 14.10.2026)
           'arbeitsstand', // notesController.js (Erhebung 14.10.2026)
@@ -523,12 +531,11 @@ export const RUECKMELDUNGEN = [
       'kompetenzstufen-verteilung',
       'vergleichsebenen',
       'erklaertexte',
-      'verlauf-ueber-messzeitpunkte', // slLongitudinalViewModule
+      'verlauf-ueber-messzeitpunkte', // slLongitudinalViewModule: aufeinanderfolgende Jahrgänge, keine Messwiederholung
       'materialanbindung', // slMaterialViewModule
       'glossar-mit-suche', // slGlossary.js
-      'export-mit-auswahl', // ExportService, ExportSelectionManager
-      'kontextmerkmal-ring', // slStudentCovariates
-          'abweichung-je-lerngruppe', // classDeviationConfig (Erhebung 14.10.2026)
+      'export-mit-auswahl', // Merkliste: exportCart.js, exportSelectionUI.js (TBA3 1.0)
+          'abweichung-je-lerngruppe', // groupDeviationConfig, mit Kennzahl-Menü (TBA3 1.0; Erhebung 1.12.2026)
           'gruppen-gegenueberstellung', // groupComparisonConfig (Erhebung 14.10.2026)
           'automatische-hinweise', // infoBoxModule: Lob- und Hinweistexte aus den Daten (Erhebung 14.10.2026)
           'fragebogenskalen', // selfEfficacyConfig, teachingQualityConfig (Erhebung 14.10.2026)
@@ -670,6 +677,20 @@ export const BAUSTEINE = [
     beleg: 'sachbericht',
   },
   {
+    id: 'homogenitaet',
+    schicht: 'anzeige',
+    name: { de: 'Homogenität der Lerngruppe', en: 'Homogeneity of the learning group' },
+    zweck: {
+      de: 'Wie unterschiedlich sind die Ergebnisse in der Klasse? Eine Marke auf einer Strecke von „eher homogen“ bis „eher heterogen“, aus der Standardabweichung — keine Wertung, sondern ein Hinweis darauf, wie stark der Unterricht differenzieren muss.',
+      en: 'How varied are the results in the class? One marker on a line from “rather homogeneous” to “rather heterogeneous”, from the standard deviation — not a judgement, but a hint at how much teaching has to differentiate.',
+    },
+    daten: { de: 'Standardabweichung je Gruppe (Aggregationen)', en: 'Standard deviation per group (aggregations)' },
+    element: 'homogenitaet',
+    quelle: null,
+    reiter: null,
+    beleg: 'artefakt',
+  },
+  {
     id: 'verlauf-ueber-messzeitpunkte',
     schicht: 'anzeige',
     name: { de: 'Verlauf über Messzeitpunkte', en: 'Progress across measurement points' },
@@ -688,14 +709,28 @@ export const BAUSTEINE = [
     schicht: 'anzeige',
     name: { de: 'Profil-Heatmap', en: 'Profile heat map' },
     zweck: {
-      de: 'Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung. Das Muster ist die Aussage: eine Zeile, die durchgehend kühl ist, betrifft alle; eine kühle Spalte betrifft eine Person.',
-      en: 'Items or characteristics against people or learning groups, coloured by deviation. The pattern is the statement: a row that is cool throughout concerns everyone; a cool column concerns one person.',
+      de: 'Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung — oder als Antwortmatrix mit den Zuständen richtig, falsch und nicht bearbeitet. Das Muster ist die Aussage: eine Zeile, die durchgehend kühl ist, betrifft alle; eine kühle Spalte betrifft eine Person.',
+      en: 'Items or characteristics against people or learning groups, coloured by deviation — or as an answer matrix with the states correct, wrong and not attempted. The pattern is the statement: a row that is cool throughout concerns everyone; a cool column concerns one person.',
     },
     daten: { de: 'Aufgaben je Schüler:in', en: 'Items per student' },
     element: 'aufgaben-heatmap',
     quelle: 'items-schueler',
     reiter: null,
     beleg: 'sachbericht',
+  },
+  {
+    id: 'aufgabenring',
+    schicht: 'anzeige',
+    name: { de: 'Aufgabenring je Leitidee', en: 'Item ring per key idea' },
+    zweck: {
+      de: 'Ein Ring je Leitidee (oder allgemeiner Kompetenz, Anforderungsbereich), jedes Segment eine Teilaufgabe, die Füllung die Lösungsquote der Gruppe gegen den Pilotierungswert. Zeigt in einem Blick, in welchem Bereich die Gruppe hängt — und welche einzelnen Aufgaben darin auffallen.',
+      en: 'One ring per key idea (or general competence, requirement area), each segment one sub-item, the fill the group’s solution rate against the pilot value. Shows at a glance in which area the group struggles — and which single items stand out in it.',
+    },
+    daten: { de: 'Aufgaben je Ebene, mit Leitidee und Pilotierungswert', en: 'Items per level, with key idea and pilot value' },
+    element: 'aufgabenring',
+    quelle: null,
+    reiter: null,
+    beleg: 'artefakt',
   },
   {
     id: 'personen-tabelle',
@@ -801,13 +836,27 @@ export const BAUSTEINE = [
     schicht: 'anzeige',
     name: { de: 'Abweichung je Lerngruppe', en: 'Deviation per learning group' },
     zweck: {
-      de: 'Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je Klasse um eine Nulllinie. Für die Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt.',
-      en: 'How far is each class above or below the school value? One bar per class around a zero line. For school leadership, the quickest answer to where a conversation is worthwhile.',
+      de: 'Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je Klasse um eine Nulllinie. Für die Schulleitung die schnellste Antwort auf die Frage, wo es sich zu reden lohnt. Gefärbt wird nach günstig und ungünstig, nicht nach Richtung: beim Anteil unter dem Mindeststandard ist ein Balken nach oben ungünstig.',
+      en: 'How far is each class above or below the school value? One bar per class around a zero line. For school leadership, the quickest answer to where a conversation is worthwhile. Coloured by favourable and unfavourable, not by direction: for the share below the minimum standard a bar going up is unfavourable.',
     },
     daten: { de: 'Kompetenzstufen oder Lösungsquoten je Lerngruppe und Schule', en: 'Competence levels or solution rates per learning group and school' },
     element: 'abweichung-je-gruppe',
     quelle: 'gruppen-der-schule',
     reiter: 'delta',
+    beleg: 'artefakt',
+  },
+  {
+    id: 'teilgruppen-tabelle',
+    schicht: 'anzeige',
+    name: { de: 'Tabelle der Teilgruppen', en: 'Table of subgroups' },
+    zweck: {
+      de: 'Die Schulen eines Bezirks oder die Klassen einer Schule als sortierbare Tabelle, die übergeordnete Ebene als feste Zeile oben, mit umschaltbarer Kennzahl (Mindeststandard erreicht, oberer Bereich, Verteilung) und Abstand zum Vergleich. Die Arbeitsliste der Schulaufsicht.',
+      en: 'The schools of a district or the classes of a school as a sortable table, the parent level as a fixed row on top, with a switchable metric (minimum standard reached, upper range, distribution) and distance to the comparison. The working list of school supervision.',
+    },
+    daten: { de: 'Kompetenzstufen oder Aggregationen je Schule bzw. Lerngruppe', en: 'Competence levels or aggregations per school or learning group' },
+    element: 'teilgruppen-tabelle',
+    quelle: null,
+    reiter: null,
     beleg: 'artefakt',
   },
   {
@@ -897,6 +946,20 @@ export const BAUSTEINE = [
     beleg: 'sachbericht',
   },
   {
+    id: 'lernpfade',
+    schicht: 'element',
+    name: { de: 'Lernpfade aus Aufgabenempfehlungen', en: 'Learning paths from item recommendations' },
+    zweck: {
+      de: 'Die Lehrkraft stellt aus empfohlenen Aufgaben Lernpfade zusammen, die Schüler:innen abarbeiten und abhaken. Schließt die Lücke zwischen Befund und Unterricht: was eine Rückmeldung empfiehlt, landet als Aufgabe bei den Kindern.',
+      en: 'The teacher assembles learning paths from recommended items, which students work through and tick off. Closes the gap between finding and teaching: what a report recommends ends up as a task with the children.',
+    },
+    daten: { de: 'Aufgabenkatalog und Empfehlungen — nicht Teil der Schnittstelle (Materialentwurf berührt es)', en: 'Item catalogue and recommendations — not part of the API (the material draft touches on it)' },
+    element: null,
+    quelle: null,
+    reiter: null,
+    beleg: 'artefakt',
+  },
+  {
     id: 'aufgabenbrowser',
     schicht: 'element',
     name: { de: 'Aufgabenbrowser', en: 'Item browser' },
@@ -947,7 +1010,7 @@ export const BAUSTEINE = [
       en: 'Sentences generated from distribution, comparison and development, depending on the filters set. It saves the reader the reading — and the chance to read it differently. Hence a sentence must name its calculation.',
     },
     daten: { de: 'Die gesetzten Filter und ihre Ergebnisse', en: 'The filters set and their results' },
-    element: null,
+    element: 'hinweise',
     quelle: null,
     reiter: null,
     beleg: 'sachbericht',
@@ -1105,8 +1168,8 @@ export const BAUSTEINE = [
     schicht: 'anzeige',
     name: { de: 'Lernverlauf als Figuren', en: 'Learning progress as figures' },
     zweck: {
-      de: 'Jede Schüler:in als eigene Figur auf einer Fläche aus Messzeitpunkt und Fähigkeit, die Kompetenzstufen als benannte Zonen statt als Zahlen. In der Messwiederholung sind es Vögel, deren Art die Stufe trägt — eine Darstellung, die eine Drittklässlerin über sich selbst lesen kann.',
-      en: 'Every student as their own figure on a plane of measurement point and ability, the competence levels as named zones rather than numbers. In the repeated measurement they are birds whose species carries the level — a display a third-grader can read about herself.',
+      de: 'Jede Schüler:in als eigene Figur auf einer Fläche aus Messzeitpunkt und Fähigkeit, die Kompetenzstufen als benannte Zonen statt als Zahlen. In der Messwiederholung sind es Vögel: die Flughöhe ist der Punktwert, die Art die Trainingsgruppe (Silbenmöwe, Wortfink, Textadler, nach Punktschwellen der letzten Messung), ein Schwarm je Messzeitpunkt — eine Darstellung, die eine Drittklässlerin über sich selbst lesen kann.',
+      en: 'Every student as their own figure on a plane of measurement point and ability, the competence levels as named zones rather than numbers. In the repeated measurement they are birds: flight height is the score, the species is the training group (Silbenmöwe, Wortfink, Textadler, by score thresholds at the last measurement), one flock per measurement point — a display a third-grader can read about herself.',
     },
     daten: { de: 'Mehrere Erhebungen je Schüler:in', en: 'Several measurements per student' },
     element: 'lernverlauf-figuren',
@@ -1147,8 +1210,8 @@ export const BAUSTEINE = [
     schicht: 'element',
     name: { de: 'Selbsteinschätzung gegen Ergebnis', en: 'Self-assessment against result' },
     zweck: {
-      de: 'Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwischen beidem ist pädagogisch oft der interessantere Befund als das Ergebnis allein — und sie taucht in keiner Ergebnisrückmeldung auf, die nur Ergebnisse kennt.',
-      en: 'What the student thinks she can do, next to what the test measures. The gap between the two is often the more interesting finding than the result alone — and it appears in no report that knows only results.',
+      de: 'Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwischen beidem ist pädagogisch oft der interessantere Befund als das Ergebnis allein — und sie taucht in keiner Ergebnisrückmeldung auf, die nur Ergebnisse kennt. Im Original auf fünf Stufen gegen die Kompetenzstufe, eine Stufe Abstand gilt als stimmig.',
+      en: 'What the student thinks she can do, next to what the test measures. The gap between the two is often the more interesting finding than the result alone — and it appears in no report that knows only results. In the original on five steps against the competence level; one step apart counts as matching.',
     },
     daten: { de: 'Erhobene Selbsteinschätzung, nicht Teil der Schnittstelle', en: 'Collected self-assessment, not part of the API' },
     element: 'selbsteinschaetzung',

@@ -17,6 +17,7 @@
 
 import { themaCss } from '../kern/thema.js';
 import { VORGABEN, spracheAus, uebersetzer } from '../kern/texte.js';
+import { TABELLEN, tabelleFuer } from './tabellen.js';
 
 // ── Sprache ────────────────────────────────────────────────────────────────
 //
@@ -103,6 +104,8 @@ export function elementKlasse({ name, standard, stil, aufbauen }) {
     #geplant = false;
     #verbunden = false;
     #sprache = null;
+    /** „Als Tabelle anzeigen“: eine Ansicht der betrachtenden Person, keine Eigenschaft der Daten. */
+    #alsTabelle = false;
 
     constructor() {
       super();
@@ -187,7 +190,25 @@ export function elementKlasse({ name, standard, stil, aufbauen }) {
       this.shadowRoot.append(stilElement);
 
       const fragment = document.createDocumentFragment();
-      aufbauen(fragment, { ...this.#lokal(sprache), sprache }, this, uebersetzer(sprache));
+      const t = uebersetzer(sprache);
+      const zustand = { ...this.#lokal(sprache), sprache };
+      const tabelle = TABELLEN[name] !== undefined;
+      if (tabelle) {
+        // Wie bei zepf an jedem Diagramm: dieselben Zahlen als Tabelle.
+        const knopf = document.createElement('button');
+        knopf.type = 'button';
+        knopf.className = 'tabelle-umschalter';
+        knopf.setAttribute('aria-pressed', String(this.#alsTabelle));
+        knopf.textContent = this.#alsTabelle ? t('tabelle.diagramm') : t('tabelle.zeigen');
+        knopf.addEventListener('click', () => {
+          this.#alsTabelle = !this.#alsTabelle;
+          this.#zeichnen();
+          this.shadowRoot.querySelector('.tabelle-umschalter')?.focus();
+        });
+        fragment.append(knopf);
+      }
+      if (tabelle && this.#alsTabelle) fragment.append(datentabelle(tabelleFuer(name, zustand, t), t));
+      else aufbauen(fragment, zustand, this, t);
       this.shadowRoot.append(fragment);
     }
 
@@ -230,6 +251,39 @@ export function elementKlasse({ name, standard, stil, aufbauen }) {
   };
 }
 
+/** Die Tabelle zu „Als Tabelle anzeigen“: Kopfzeile, Zeilen, der erste Wert als Zeilenkopf. */
+function datentabelle({ kopf, zeilen }, t) {
+  if (!zeilen.length) {
+    const leer = document.createElement('p');
+    leer.className = 'gedaempft';
+    leer.textContent = t('tabelle.leer');
+    return leer;
+  }
+  const huelle = document.createElement('div');
+  huelle.className = 'scroll';
+  const tabelle = document.createElement('table');
+  tabelle.className = 'datentabelle';
+  const thead = tabelle.createTHead().insertRow();
+  for (const k of kopf) {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.textContent = k;
+    thead.append(th);
+  }
+  const tbody = tabelle.createTBody();
+  for (const zeile of zeilen) {
+    const tr = tbody.insertRow();
+    zeile.forEach((wert, i) => {
+      const zelle = document.createElement(i === 0 ? 'th' : 'td');
+      if (i === 0) zelle.scope = 'row';
+      zelle.textContent = wert;
+      tr.append(zelle);
+    });
+  }
+  huelle.append(tabelle);
+  return huelle;
+}
+
 /** Regeln, die jeder Baustein braucht. */
 const GRUNDSTIL = `
 :host {
@@ -267,6 +321,16 @@ figcaption {
  * responsive Geometrie — die Bausteine rechnen ihre Maße heute aus festen
  * Konstanten in MASSE.
  */
+.tabelle-umschalter {
+  display: block; margin-left: auto; margin-bottom: 4px;
+  font: inherit; font-size: 0.85em; cursor: pointer;
+  color: var(--tba3-_farbe-marke); background: none;
+  border: 1px solid var(--tba3-_farbe-linie); border-radius: var(--tba3-_radius); padding: 2px 8px;
+}
+.datentabelle { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.datentabelle th, .datentabelle td { padding: 3px 10px; border-bottom: 1px solid var(--tba3-_farbe-linie); text-align: right; }
+.datentabelle th[scope="row"], .datentabelle thead th:first-child { text-align: left; }
+.datentabelle thead th { font-weight: 600; color: var(--tba3-_farbe-text-gedaempft); }
 .scroll svg {
   display: block;
   max-width: 100%;

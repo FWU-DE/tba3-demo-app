@@ -326,6 +326,55 @@ export const DEMODATEN = [
         { id: 'land', label: text('Land', 'State'), werte: { sz: 60, sc: 57, le: 62, sp: 55 } },
       ],
     },
+    hinweise: {
+      titel: text('Hinweise zur 3b', 'Hints on 3b'),
+      kennzahlen: { unterMindest: 41, schuleUnterMindest: 17, abRegel: 41, zuhoerenUnter: 50 },
+      regeln: [
+        { id: 'mindest', kennzahl: 'unterMindest', bezug: 'schuleUnterMindest', vergleich: '>=', wert: 5, prioritaet: 'hoch',
+          text: text('Lesen: {unterMindest} % unter dem Mindeststandard, {abstand} Punkte mehr als die Schule.', 'Reading: {unterMindest} % below the minimum standard, {abstand} points more than the school.'),
+          impuls: text('Welche Kinder brauchen zuerst Leseförderung?', 'Which children need reading support first?') },
+        { id: 'zuhoeren', kennzahl: 'zuhoerenUnter', vergleich: '>=', wert: 30, prioritaet: 'hoch',
+          text: text('Zuhören: die Hälfte der Klasse ({zuhoerenUnter} %) unter dem Mindeststandard.', 'Listening: half the class ({zuhoerenUnter} %) below the minimum standard.') },
+        { id: 'regel', kennzahl: 'abRegel', vergleich: '<', wert: 50, prioritaet: 'mittel',
+          text: text('Weniger als die Hälfte erreicht im Lesen den Regelstandard ({abRegel} %).', 'Fewer than half reach the regular standard in reading ({abRegel} %).') },
+      ],
+    },
+    'teilgruppen-tabelle': {
+      titel: text('Klassen der Schule', 'Classes of the school'),
+      kennzahlen: [
+        { id: 'ab3', label: text('Anteil ab Regelstandard', 'Share at or above regular standard') },
+        { id: 'unter', label: text('Anteil unter Mindeststandard', 'Share below minimum standard'), richtung: 'niedriger-besser' },
+      ],
+      oben: [{ id: 'schule', label: text('Schule', 'School'), n: 71, werte: { ab3: 68, unter: 17 } }],
+      gruppen: [
+        { id: '3a', label: '3a Deutsch', n: 25, werte: { ab3: 64, unter: 12 } },
+        { id: '3b', label: '3b Deutsch', n: 22, werte: { ab3: 41, unter: 41 } },
+        { id: '3c', label: '3c Deutsch', n: 24, werte: { ab3: 96, unter: 0 } },
+      ],
+    },
+    aufgabenring: {
+      titel: text('Aufgaben je Leitidee', 'Items per key idea'),
+      ringe: [
+        { id: 'le', label: 'Lesen', aufgaben: [
+          { id: '1.1', label: '1.1', wert: 84, erwartet: 63 }, { id: '1.2', label: '1.2', wert: 64, erwartet: 75 },
+          { id: '1.5', label: '1.5', wert: 32, erwartet: 51 }, { id: '2.5', label: '2.5', wert: 77, erwartet: 59 },
+          { id: '3.3', label: '3.3', wert: 68, erwartet: 39 }, { id: '3.4', label: '3.4', wert: 32, erwartet: 31 },
+        ] },
+        { id: 'ho', label: text('Zuhören', 'Listening'), aufgaben: [
+          { id: '1.1', label: '1.1', wert: 68, erwartet: 84 }, { id: '2.7', label: '2.7', wert: 41, erwartet: 61 },
+          { id: '3.1', label: '3.1', wert: 64, erwartet: 59 }, { id: '3.8', label: '3.8', wert: 64, erwartet: 38 },
+        ] },
+      ],
+    },
+    homogenitaet: {
+      titel: text('Wie unterschiedlich sind die Ergebnisse?', 'How varied are the results?'),
+      gruppen: [
+        { id: '3a', label: '3a Deutsch', streuung: 13.8, n: 25 },
+        { id: '3b', label: '3b Deutsch', streuung: 21.5, n: 24 },
+        { id: '3c', label: '3c Deutsch', streuung: 9.6, n: 26 },
+        { id: 'schule', label: text('Schule', 'School'), streuung: 16.2 },
+      ],
+    },
     glossar: {
       title: text('Begriffe dieser Rückmeldung', 'Terms in this report'),
       eintraege: [
@@ -620,6 +669,60 @@ export const DEMODATEN = [
         { id: 'person', label: 'Ben', werte: { zo: 68, gm: 41, rf: 77, fz: 52, dz: 60 } },
         { id: 'klasse', label: '8b', werte: { zo: 59, gm: 50, rf: 62, fz: 48, dz: 56 } },
         { id: 'land', label: text('Land', 'State'), werte: { zo: 57, gm: 53, rf: 58, fz: 51, dz: 55 } },
+      ],
+    },
+    hinweise: {
+      titel: text('Hinweise zur 8b', 'Hints on 8b'),
+      kennzahlen: { ms: 79, schuleMs: 86, oben: 18 },
+      regeln: [
+        { id: 'ms', kennzahl: 'ms', bezug: 'schuleMs', vergleich: '<=', wert: -5, prioritaet: 'hoch',
+          text: text('{ms} % erreichen den Mindeststandard, {abstand} Punkte gegenüber der Schule.', '{ms} % reach the minimum standard, {abstand} points against the school.'),
+          impuls: text('Wo liegen die Unterschiede zu den Parallelklassen?', 'Where are the differences to the parallel classes?') },
+        { id: 'oben', kennzahl: 'oben', vergleich: '<', wert: 20, prioritaet: 'niedrig',
+          text: text('Nur {oben} % im oberen Leistungsbereich.', 'Only {oben} % in the upper range.') },
+      ],
+    },
+    'teilgruppen-tabelle': {
+      titel: text('Schulen im Bezirk', 'Schools in the district'),
+      kennzahlen: [
+        { id: 'ms', label: text('Mindeststandard erreicht', 'Minimum standard reached') },
+        { id: 'oben', label: text('Oberer Leistungsbereich', 'Upper range') },
+      ],
+      oben: [
+        { id: 'land', label: text('Land', 'State'), werte: { ms: 81, oben: 24 } },
+        { id: 'bezirk', label: text('Bezirk', 'District'), werte: { ms: 78, oben: 21 } },
+      ],
+      vergleich: 'bezirk',
+      gruppen: [
+        { id: 'gym', label: 'Gymnasium Beispielstadt', n: 106, werte: { ms: 93, oben: 41 } },
+        { id: 'gs', label: 'Grundschule Musterstadt', n: 71, werte: { ms: 83, oben: 30 } },
+        { id: 'rs', label: 'Realschule am Park', n: 88, werte: { ms: 71, oben: 12 } },
+      ],
+    },
+    aufgabenring: {
+      titel: text('Aufgaben je Leitidee', 'Items per key idea'),
+      ringe: [
+        { id: 'zo', label: 'Zahl und Operation', aufgaben: [
+          { id: '1', label: '1', wert: 48, erwartet: 77 }, { id: '2', label: '2', wert: 48, erwartet: 65 },
+          { id: '3', label: '3', wert: 69, erwartet: 48 }, { id: '14', label: '14', wert: 56, erwartet: 25 },
+        ] },
+        { id: 'rf', label: 'Raum und Form', aufgaben: [
+          { id: '19', label: '19', wert: 69, erwartet: 67 }, { id: '20', label: '20', wert: 81, erwartet: 57 },
+          { id: '21', label: '21', wert: 48, erwartet: 51 }, { id: '23', label: '23', wert: 29, erwartet: 27 },
+          { id: '30', label: '30', wert: 52, erwartet: 54 },
+        ] },
+        { id: 'dz', label: 'Daten und Zufall', aufgaben: [
+          { id: '11', label: '11', wert: 73, erwartet: 74 }, { id: '12', label: '12', wert: 23, erwartet: 38 },
+          { id: '13', label: '13', wert: 17, erwartet: 21 },
+        ] },
+      ],
+    },
+    homogenitaet: {
+      titel: text('Wie unterschiedlich sind die Ergebnisse?', 'How varied are the results?'),
+      gruppen: [
+        { id: '8b', label: '8b Mathematik', streuung: 18.7, n: 26 },
+        { id: 'schule', label: 'Gymnasium Beispielstadt', streuung: 15.1 },
+        { id: 'land', label: text('Land', 'State'), streuung: 27.4 },
       ],
     },
     glossar: {

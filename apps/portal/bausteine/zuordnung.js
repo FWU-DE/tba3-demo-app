@@ -224,6 +224,38 @@ export const NUR_BAUSTEIN = [
       en: 'The profile of one person across the domains — the catalogue is organised by items and levels, not by people. From the zepf English report (survey of 14 Oct 2026).',
     },
   },
+  {
+    baustein: 'hinweise',
+    anzeige: { de: 'Hinweise nach offengelegten Regeln', en: 'Hints following disclosed rules' },
+    grund: {
+      de: 'Text aus Regeln über Kennzahlen — keine Darstellung der Schau. Alle vier Einrichtungen haben so etwas; der Baustein macht die Regel sichtbar (Erhebung 1.12.2026).',
+      en: 'Text from rules over key figures — not a view of the catalogue. All four institutions have something like it; the block makes the rule visible (survey of 1 Dec 2026).',
+    },
+  },
+  {
+    baustein: 'teilgruppen-tabelle',
+    anzeige: { de: 'Tabelle der Teilgruppen', en: 'Table of subgroups' },
+    grund: {
+      de: 'Schulen eines Bezirks oder Klassen einer Schule — die Sicht der Schulaufsicht, die Schau zeigt eine Lerngruppe. Vorbild: subgroups-table in tba3-elements (indibit, MIT).',
+      en: 'Schools of a district or classes of a school — the supervision view; the catalogue shows one learning group. Model: subgroups-table in tba3-elements (indibit, MIT).',
+    },
+  },
+  {
+    baustein: 'aufgabenring',
+    anzeige: { de: 'Aufgabenring je Leitidee', en: 'Item ring per key idea' },
+    grund: {
+      de: 'Aufgaben gruppiert nach Leitidee als Ringe — die Schau ordnet Aufgaben als Tabelle. Aus der Mathematik-Rückmeldung des zepf, TBA3 1.0 (Erhebung 1.12.2026).',
+      en: 'Items grouped by key idea as rings — the catalogue lists items as a table. From the zepf mathematics report, TBA3 1.0 (survey of 1 Dec 2026).',
+    },
+  },
+  {
+    baustein: 'homogenitaet',
+    anzeige: { de: 'Homogenität der Lerngruppe', en: 'Homogeneity of the learning group' },
+    grund: {
+      de: 'Eine Marke je Gruppe zwischen „eher homogen“ und „eher heterogen“, aus der Standardabweichung — die Schau hat dafür keine Ansicht. Aus dem Klassenbericht Mathematik des kompetenztest.de (Erhebung 1.12.2026).',
+      en: 'One marker per group between “rather homogeneous” and “rather heterogeneous”, from the standard deviation — the catalogue has no view for it. From the kompetenztest.de mathematics class report (survey of 1 Dec 2026).',
+    },
+  },
 ];
 
 export const ZAHLEN = {
