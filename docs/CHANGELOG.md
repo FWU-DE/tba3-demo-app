@@ -10,9 +10,14 @@ Request.
 - Skill „tba3-rueckmeldung“ für Sprachmodelle unter `/skill/tba3-rueckmeldung/` (Ablauf, Regeln, Datenschutz; Bausteine und Katalog erzeugt, `npm run skill:update`) und `/llms.txt`.
 - `/llms-full.txt`: Skill und alle Dokumente als ein Markdown.
 - Custom Elements Manifest der Bausteine (`packages/bausteine/custom-elements.json`, `/bausteine/custom-elements.json`; `npm run bausteine:manifest`).
+- Dokument „Erkenntnisse aus den Rückmeldungen“ (DE/EN) aus der Erhebung vom 1.12.2026; der Skill übernimmt die Regeln daraus.
+
+### Changed
+- Katalog nach der Erhebung vom 1.12.2026: zepf auf TBA3 1.0, neue Zuordnungen bei kompetenztest.de, Technikangabe indibit.
 
 ### Fixed
 - `.gitattributes` erzwingt LF in Repository und Checkout; 14 mit CRLF eingecheckte Dateien auf LF umgestellt.
+- Lernverlauf als Figuren: die Vogelart ist die Trainingsgruppe, nicht die Kompetenzstufe; Kontextmerkmal-Ring nicht mehr der zepf-Schulleitungsrückmeldung zugeordnet.
 
 ## [1.1.0] — 2026-11-05
 
