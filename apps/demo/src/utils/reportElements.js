@@ -522,6 +522,110 @@ export const netzProfil = (datenSchueler, { domaene, leitidee, klasse }) => {
   };
 };
 
+// ── Bausteine aus der Erhebung vom Dezember 2026 ───────────────────────────
+//
+// Dieselben Regeln wie oben: nur, was die Antwort hergibt. Was von außen käme
+// (Ortsangaben, Fragebögen, Aufgabeninhalte), zeichnet die Ansicht nicht.
+
+/** Standardabweichung der Lösungsquoten je Schüler:in — die Streuung der Lerngruppe. */
+export const homogenitaetGruppen = (datenSchueler, { label }) => {
+  const quoten = schuelerZusammenfuehren(datenSchueler).map((s) => quote(alleAufgaben(s)));
+  if (quoten.length < 2) return [];
+  const m = mittel(quoten);
+  const streuung = Math.sqrt(quoten.reduce((s, q) => s + (q - m) ** 2, 0) / (quoten.length - 1));
+  return [{ id: 'gruppe', label, streuung: Math.round(streuung * 10) / 10, n: quoten.length }];
+};
+
+/** Ein Ring je Domäne, ein Segment je Aufgabe mit Ergebnis und Erwartung. */
+export const aufgabenRinge = (daten, { domaene }) =>
+  aggregate(daten)
+    .filter((e) => e.items?.length)
+    .map((e) => ({
+      id: e.domain?.name ?? 'gesamt',
+      label: domaene(e.domain?.name),
+      aufgaben: e.items.map((item) => ({
+        id: aufgabenSchluessel(item),
+        label: aufgabenSchluessel(item),
+        wert: prozent(item.descriptiveStatistics?.mean),
+        erwartet: erwartung(item) ?? undefined,
+      })),
+    }));
+
+/** Anteil auf Stufe I — unter dem Mindeststandard. */
+const unterMindest = (daten) => {
+  const zeile = gesamtZeile(daten, { label: '', farbe: () => null });
+  if (!zeile) return null;
+  return zeile.levels.filter((l) => l.nameShort === 'I').reduce((s, l) => s + l.pct, 0);
+};
+
+/** Alle Lerngruppen der Schule als Tabelle, die Schule fest darüber. */
+export const teilgruppenDaten = (geschwister, { schule, abRegel, unterMindest: unterLabel }) => {
+  const alle = (geschwister ?? []).flatMap(({ daten }) => (Array.isArray(daten) ? daten : []));
+  const gruppen = (geschwister ?? [])
+    .map(({ id, name, daten }) => ({ id, label: name, werte: { regel: abRegelstandard(daten), unter: unterMindest(daten) } }))
+    .filter((g) => g.werte.regel !== null);
+  return {
+    kennzahlen: [
+      { id: 'regel', label: abRegel },
+      { id: 'unter', label: unterLabel, richtung: 'niedriger-besser' },
+    ],
+    oben: gruppen.length ? [{ id: 'schule', label: schule, werte: { regel: abRegelstandard(alle), unter: unterMindest(alle) } }] : [],
+    gruppen,
+  };
+};
+
+/**
+ * Die Kennzahlen, auf die Hinweise und Auszeichnungen schauen: die Lerngruppe
+ * gegen ihre Schule, beide aus denselben Gruppenantworten gerechnet.
+ */
+export const stufenKennzahlen = (datenGruppe, geschwister) => {
+  const alle = (geschwister ?? []).flatMap(({ daten }) => (Array.isArray(daten) ? daten : []));
+  const werte = {
+    abRegel: abRegelstandard(datenGruppe),
+    unterMindest: unterMindest(datenGruppe),
+    schuleAbRegel: abRegelstandard(alle),
+    schuleUnterMindest: unterMindest(alle),
+  };
+  return Object.fromEntries(Object.entries(werte).filter(([, w]) => w !== null));
+};
+
+/**
+ * Einzelbericht für eine Schüler:in: je Domäne die Stufe aus der
+ * Stufen-Antwort. Gezeigt wird ein Code statt des Namens — der Bericht gehört
+ * der Person, nicht dem Beamer.
+ */
+export const einzelDaten = (datenStufen, { domaene, code }) => {
+  const eintraege = schuelerEintraege(datenStufen);
+  const erste = eintraege[0]?.id;
+  if (!erste) return null;
+  const bereiche = eintraege
+    .filter((e) => e.id === erste && e.competenceLevels?.[0]?.nameShort)
+    .map((e) => ({ id: e.domain?.name ?? 'gesamt', label: domaene(e.domain?.name), stufe: e.competenceLevels[0].nameShort }));
+  return bereiche.length ? { name: code, bereiche } : null;
+};
+
+/**
+ * Materialien aus `/materials` für den Baustein: Titel, Beschreibung, Art und
+ * die Stufen, an denen ein Material hängt.
+ */
+export const materialDaten = (materialien, stufeAusAnhang, artName = (k) => k) =>
+  (Array.isArray(materialien) ? materialien : []).map((m, i) => ({
+    id: m.id ?? String(i),
+    titel: m.title ?? m.id,
+    beschreibung: m.description ?? '',
+    art: m.kind ? artName(m.kind) : '',
+    stufen: (m.attachments ?? []).filter((a) => a.scope === 'competence-level').map(stufeAusAnhang).filter(Boolean),
+    link: m.url,
+  }));
+
+/** Die Stufe, auf der die meisten Kinder der Lerngruppe stehen, ab der untersten gezählt — Stufe I, sobald jemand dort steht. */
+export const foerderStufe = (datenGruppe) => {
+  const zeile = gesamtZeile(datenGruppe, { label: '', farbe: () => null });
+  if (!zeile) return null;
+  const unterste = zeile.levels.find((l) => l.pct > 0);
+  return unterste ? { stufe: unterste.nameShort, anteil: unterste.pct } : null;
+};
+
 export default {
   kontextmerkmal,
   standardErreichung,
@@ -542,4 +646,11 @@ export default {
   abweichungGruppen,
   gruppenPyramide,
   netzProfil,
+  homogenitaetGruppen,
+  aufgabenRinge,
+  teilgruppenDaten,
+  stufenKennzahlen,
+  einzelDaten,
+  materialDaten,
+  foerderStufe,
 };
