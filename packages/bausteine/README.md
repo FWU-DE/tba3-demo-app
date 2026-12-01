@@ -115,6 +115,13 @@ fest, und ein Test prüft, dass dort kein Baustein fehlt.
 
 ---
 
+### Als Tabelle anzeigen
+
+Jedes Diagramm hat oben rechts einen Umschalter „Als Tabelle anzeigen“: dieselben
+Zahlen als Tabelle, aus denselben Eigenschaften (`webcomponents/tabellen.js`).
+Bausteine, die selbst Tabelle oder Text sind, haben keinen. Wie bei zepf: Wer ein
+Diagramm nicht sehen oder nicht lesen kann, braucht die Werte.
+
 ## Native Web Component
 
 Ohne Build, ohne Framework, ohne Paketmanager:

@@ -179,6 +179,7 @@ originals. Caught up with this survey:
 | Hints following disclosed rules | new: rules over key figures yield cards with a priority, the figures in the sentence, a prompt and the visible rule; fixed comparisons only, never code |
 | Table of subgroups | new: schools or classes sortable, parent levels fixed on top, metric menu, difference by favourable and unfavourable |
 | Scatter plot | Selection by drawing a frame (`auswahlRahmen`, event `auswahl-geaendert`) |
+| All charts | "Show as table": a toggle on every chart shows the same figures as a table, as zepf does throughout |
 | Homogeneity of the learning group | new: one marker per group from the standard deviation, as in the mathematics class report |
 
 Still open:
@@ -191,9 +192,6 @@ Still open:
 
 Still open:
 
-- **"Show as table"** for every chart, as zepf does throughout. Today the item
-  table, student table, heatmap and table of subgroups have a table; the other
-  charts lack one.
 - **Learning paths** (ISQ) are in the catalogue without an element: item
   catalogue and recommendations are not part of the API.
 

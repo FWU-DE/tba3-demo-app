@@ -18,6 +18,7 @@ Request.
 - Baustein `<tba3-hinweise>`: Hinweise nach offengelegten Regeln über Kennzahlen (alle vier Einrichtungen).
 - Baustein `<tba3-teilgruppen-tabelle>`: Schulen oder Klassen mit Kennzahl-Menü und Abstand zum Vergleich (indibit).
 - `<tba3-streudiagramm>`: Auswahl per Rahmen (`auswahlRahmen`).
+- „Als Tabelle anzeigen“ an jedem Diagramm-Baustein: ein Umschalter zeigt dieselben Zahlen als Tabelle (`webcomponents/tabellen.js`).
 - Glossar der zepf-Rückmeldungen (57 Begriffe, MIT) als Daten unter `/gemeinsam/glossar-zepf.js` und als Skill-Referenz (`npm run glossar:zepf`).
 - `<tba3-aufgaben-heatmap>`: Sortierung (`sortierung`) und Färbung nach Aufgabenmerkmal (`nachMerkmal`); `<tba3-streudiagramm>`: zwei Lösungsquoten gegeneinander mit Schwellen (`xSkala: 'prozent'`, `schwellenX`, `schwellenY`).
 

@@ -186,6 +186,7 @@ zurückblieben. Mit dieser Erhebung nachgezogen:
 | Hinweise nach offengelegten Regeln | neu: Regeln über Kennzahlen ergeben Karten mit Priorität, den Zahlen im Satz, einem Impuls und der sichtbaren Regel; nur feste Vergleiche, nie Code |
 | Tabelle der Teilgruppen | neu: Schulen oder Klassen sortierbar, übergeordnete Ebenen fest oben, Kennzahl-Menü, Abstand nach günstig und ungünstig |
 | Punktwolke | Auswahl per Rahmen (`auswahlRahmen`, Ereignis `auswahl-geaendert`) |
+| Alle Diagramme | „Als Tabelle anzeigen“: ein Umschalter an jedem Diagramm zeigt dieselben Zahlen als Tabelle, wie bei zepf durchgängig |
 | Homogenität der Lerngruppe | neu: eine Marke je Gruppe aus der Standardabweichung, wie im Klassenbericht Mathematik |
 
 Noch offen:
@@ -198,9 +199,6 @@ Noch offen:
 
 Weiter offen:
 
-- **„Als Tabelle anzeigen“** zu jedem Diagramm, wie bei zepf durchgängig. Heute
-  haben Aufgaben-Tabelle, Schülertabelle, Heatmap und Teilgruppen-Tabelle eine
-  Tabelle; für die übrigen Diagramme fehlt sie.
 - **Lernpfade** (ISQ) stehen im Katalog ohne Element: Aufgabenkatalog und
   Empfehlungen sind nicht Teil der Schnittstelle.
 

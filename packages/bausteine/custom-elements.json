@@ -578,6 +578,10 @@
               "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
             },
             {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
               "name": "--tba3-farbe-fokus",
               "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
             },
@@ -757,6 +761,10 @@
             {
               "name": "--tba3-farbe-text-invers",
               "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
             },
             {
               "name": "--tba3-farbe-fokus",
@@ -1846,6 +1854,10 @@
               "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
             },
             {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
               "name": "--tba3-farbe-fokus",
               "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
             },
@@ -2185,12 +2197,20 @@
               "description": "Vorgabe: transparent"
             },
             {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
               "name": "--tba3-farbe-text",
               "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
             },
             {
               "name": "--tba3-farbe-text-gedaempft",
               "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
             },
             {
               "name": "--tba3-farbe-fokus",
@@ -2215,6 +2235,10 @@
             {
               "name": "--tba3-stufe-5",
               "description": "Vorgabe hell: #2f7a44, dunkel: #4da86a"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
             },
             {
               "name": "--tba3-abstand",
@@ -2332,6 +2356,10 @@
               "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
             },
             {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
               "name": "--tba3-farbe-text",
               "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
             },
@@ -2354,6 +2382,10 @@
             {
               "name": "--tba3-farbe-unter",
               "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
             },
             {
               "name": "--tba3-abstand",
@@ -2607,6 +2639,10 @@
               "description": "Vorgabe: transparent"
             },
             {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
               "name": "--tba3-farbe-raster",
               "description": "Vorgabe hell: #ededed, dunkel: #2c3038"
             },
@@ -2621,6 +2657,10 @@
             {
               "name": "--tba3-farbe-text-invers",
               "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
             },
             {
               "name": "--tba3-farbe-fokus",
@@ -2645,6 +2685,10 @@
             {
               "name": "--tba3-stufe-5",
               "description": "Vorgabe hell: #2f7a44, dunkel: #4da86a"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
             },
             {
               "name": "--tba3-abstand",
@@ -2775,6 +2819,10 @@
               "description": "Vorgabe: transparent"
             },
             {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
               "name": "--tba3-farbe-raster",
               "description": "Vorgabe hell: #ededed, dunkel: #2c3038"
             },
@@ -2801,6 +2849,10 @@
             {
               "name": "--tba3-farbe-unter",
               "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
             },
             {
               "name": "--tba3-abstand",
@@ -3082,6 +3134,10 @@
               "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
             },
             {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
               "name": "--tba3-abstand",
               "description": "Vorgabe: 8px"
             }
@@ -3218,6 +3274,10 @@
               "description": "Vorgabe: transparent"
             },
             {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
               "name": "--tba3-farbe-raster",
               "description": "Vorgabe hell: #ededed, dunkel: #2c3038"
             },
@@ -3228,6 +3288,10 @@
             {
               "name": "--tba3-farbe-text-gedaempft",
               "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
             },
             {
               "name": "--tba3-farbe-fokus",
@@ -3248,6 +3312,10 @@
             {
               "name": "--tba3-farbe-unter",
               "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
             },
             {
               "name": "--tba3-abstand",
@@ -3344,12 +3412,20 @@
               "description": "Vorgabe: transparent"
             },
             {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
               "name": "--tba3-farbe-text",
               "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
             },
             {
               "name": "--tba3-farbe-text-gedaempft",
               "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
             },
             {
               "name": "--tba3-farbe-fokus",
@@ -3398,6 +3474,10 @@
             {
               "name": "--tba3-stufe-5-text",
               "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
             },
             {
               "name": "--tba3-abstand",
@@ -3534,6 +3614,10 @@
               "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
             },
             {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
               "name": "--tba3-abstand",
               "description": "Vorgabe: 8px"
             }
@@ -3646,6 +3730,10 @@
             {
               "name": "--tba3-farbe-hervorhebung",
               "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
             },
             {
               "name": "--tba3-abstand",
@@ -3762,6 +3850,10 @@
               "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
             },
             {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
               "name": "--tba3-farbe-text",
               "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
             },
@@ -3780,6 +3872,10 @@
             {
               "name": "--tba3-farbe-unter",
               "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
             },
             {
               "name": "--tba3-abstand",
@@ -3891,6 +3987,10 @@
             {
               "name": "--tba3-farbe-text-gedaempft",
               "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
             },
             {
               "name": "--tba3-farbe-fokus",
@@ -4080,6 +4180,10 @@
               "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
             },
             {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
               "name": "--tba3-farbe-fokus",
               "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
             },
@@ -4094,6 +4198,10 @@
             {
               "name": "--tba3-farbe-unter",
               "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
             },
             {
               "name": "--tba3-abstand",
