@@ -17,7 +17,8 @@ stellt. Sie ist nicht die vollständige Auswertung. Der Ablauf:
 1. **Zielgruppe und Frage klären.** Wer liest das, und was will die Person
    danach tun? Lehrkraft (Unterricht planen), Fachkonferenz (Schwerpunkte
    setzen), Schulleitung (Lage der Schule), Schulaufsicht (Schulen begleiten),
-   Schüler:in (eigener Stand). Fehlt die Zielgruppe, frag nach — sie bestimmt
+   Schüler:in (eigener Stand), Eltern (Elternabend, Elternbrief; siehe
+   „Für Eltern“ unten). Fehlt die Zielgruppe, frag nach — sie bestimmt
    alles Weitere.
 2. **Bausteine wählen.** Nimm die Bausteine, die genau diese Frage
    beantworten, in [references/katalog.md](references/katalog.md). Dort steht
@@ -62,6 +63,48 @@ Vergleichsgruppe in der Antwort, ruf sie einzeln ab (`/groups/3b-deutsch/…`,
 Domänen kommen oft als Kürzel (`le` Leseverstehen, `ho` Hörverstehen,
 `rs` Rechtschreibung); nenne sie ausgeschrieben.
 
+### Vergleichsebenen
+
+- **Schule** ist für die meisten Zielgruppen der beste Bezugswert. Die
+  Antwort von `/schools/{id}/competence-levels` enthält neben der Schule auch
+  jede ihrer Klassen; nimm für den Schulwert die Wertegruppen mit der Id der
+  Schule. Sag dazu, dass die eigene Klasse im Schulwert mitgezählt ist.
+- **Parallelklassen** stecken in derselben Antwort, ein eigener Abruf ist nicht
+  nötig. Sie sind ein guter Vergleich für Lehrkräfte und Fachkonferenzen
+  (Baustein „Abweichung je Lerngruppe“). Für Eltern biete sie höchstens als
+  zweite Ebene an, mit dem Hinweis, dass Klassen sich in ihrer
+  Zusammensetzung unterscheiden und ein Unterschied kein Zeugnis für eine
+  Klasse oder Lehrkraft ist.
+- **Land**: Die Antwort kann viele Wertegruppen mit verschiedenen
+  Stufenmodellen enthalten, ohne zu sagen, welche zum Test der Klasse gehört.
+  Ist das so, lass den Landeswert weg oder frag nach. Erwähne einen
+  weggelassenen Wert nicht, wenn niemand nach ihm gefragt hat.
+- **Erwartung je Aufgabe**: `/items` liefert je Aufgabe die übliche
+  Lösungsquote (`solutionFrequencyPrimarySchool` in Klasse 3,
+  `solutionFrequencyGymnasium` bzw. `…NonGymnasium` in Klasse 8). Das ist der
+  Bezugswert für „leichter oder schwerer als anderswo“.
+
+### Fördermaterial
+
+`GET /materials` (Entwurf, noch in Abstimmung; Spezifikation:
+`https://tba3.softwarehub.schule/schnittstelle/material-spec.yml`) liefert
+Material, das an etwas aus der Rückmeldung gehängt ist (`attachments`: eine
+Kompetenzstufe, eine Aufgabe, ein Test, oder allgemein). Filter über HTTP:
+`subject`, `domain`, `competenceLevel`, `kind`, `audience`, `scope`, `item`,
+`test`, `language` (das MCP-Werkzeug `tba3_list_materials` nennt seine Filter
+anders). Wichtige Felder: `kind` (`support`,
+`example`, `info`, `solution`, `diagnostic` …) und `audience` (`teacher`,
+`student`, `parents`).
+
+- Ordne Material der Stufe zu, auf der Kinder **dieser** Gruppe stehen, und
+  sag, für wie viele es gedacht ist.
+- Prüf, ob es zum Test passt: Die Stufen Ia und Ib gibt es nur in VERA 8;
+  Material zu VERA 8 gehört nicht in eine Rückmeldung zu VERA 3.
+- Findet sich für einen Bereich nichts (z. B. Zuhören), sag das, statt
+  anderes Material einzusetzen.
+- Im Entwurf sind die Adressen Platzhalter (`materials.example.org`); nenne
+  dann Titel, Art und Quelle, aber verlinke nicht.
+
 Spezifikation: `https://tba3.softwarehub.schule/schnittstelle/tba3-spec.yml`.
 Rezepte für schwierige Fälle (Kovariaten, Leitideen in Mathematik,
 Aggregationen kombinieren):
@@ -89,6 +132,29 @@ Aus den Rückmeldungen des Konsortiums
   gelesen. Nimm, was die Frage beantwortet.
 - **Die Rückmeldung ersetzt nicht das Gespräch.** Formuliere Befunde als
   Anlass zum Nachsehen, nicht als Urteil über Unterricht.
+
+## Für Eltern
+
+Keine der elf Rückmeldungen des Konsortiums richtet sich an Eltern. Fragt
+eine Lehrkraft nach einer Rückmeldung für einen Elternabend oder Elternbrief,
+übersetze die Bausteine für Lehrkräfte:
+
+- **Nur Klassenwerte.** Einzelne Kinder gehören ins Einzelgespräch; sag das
+  auf der Seite.
+- **Sagen, was VERA ist und was nicht**: keine Note, nicht im Zeugnis, ein
+  einziger Tag. VERA 3 misst schon am Ziel für das Ende der Klasse 4.
+- **Weniger Stufen.** Fasse I–V zu drei Gruppen zusammen (unter
+  Mindeststandard, Mindeststandard, Regelstandard oder höher) und erkläre die
+  Begriffe in einem Satz.
+- **Brüche statt nur Prozente**: „9 von 22 Kindern (41 %)“. Bei 22 Kindern
+  macht ein Kind 4,5 Prozentpunkte aus; sag das.
+- **Was gut läuft zuerst**, dann woran die Klasse arbeitet. Maßnahmen der
+  Lehrkraft kommen aus ihren Worten, nicht aus den Daten; trenn beides
+  sichtbar. VERA misst einmal, eine Entwicklung lässt sich daraus nicht zeigen.
+- **Was Eltern tun können**, passend zu den Bereichen (Lesen, Zuhören …), und
+  Material mit `audience: "parents"` aus `/materials` zum Mitnehmen.
+- **Einfache Sprache**, keine Fachbegriffe ohne Erklärung, keine
+  Aufgabennummern ohne Titel.
 
 ## Datenschutz
 
