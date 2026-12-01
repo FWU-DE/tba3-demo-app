@@ -11,6 +11,9 @@ Request.
 - `/llms-full.txt`: Skill und alle Dokumente als ein Markdown.
 - Custom Elements Manifest der Bausteine (`packages/bausteine/custom-elements.json`, `/bausteine/custom-elements.json`; `npm run bausteine:manifest`).
 
+### Fixed
+- `.gitattributes` erzwingt LF in Repository und Checkout; 14 mit CRLF eingecheckte Dateien auf LF umgestellt.
+
 ## [1.1.0] — 2026-11-05
 
 ### Added
