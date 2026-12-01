@@ -161,6 +161,51 @@ did right after the test. Teachers had asked for this.
 - **Focus handling and read-aloud** in both mathematics reports
   (kompetenztest.de).
 
+## What applies to the whole application
+
+Nine ideas from the reports are not a display but properties of the whole
+application. They therefore have no element; whoever assembles a report from
+the building blocks has to build them in.
+
+- **Role views** (kompetenztest.de, ISQ): supervision, leadership, teacher and
+  student see the same data at their own depth. One library, four
+  compositions.
+- **Filter bar** (indibit, ISQ): level, subject, year and data type belong in
+  the address bar. Otherwise a view cannot be shared, and the back button does
+  the wrong thing.
+- **Working state** (ISQ, zepf): saving filters, notes and comments. A report
+  is rarely read in one sitting.
+- **Export the report** and **Export with a selection** (kompetenztest.de,
+  ISQ, zepf): in a meeting there is paper on the table. Choose what goes in
+  before exporting; a report containing everything does not get read.
+- **Names versus codes** (kompetenztest.de): one action that replaces names
+  with codes, for projectors and screen sharing.
+- **Explanatory texts** (all): keep tooltips, glossary and tours separate from
+  the data, so text can change without touching the analysis.
+- **Bilingualism** (ISQ): the language choice belongs to the reader and holds
+  in every view; data stay untranslated.
+- **Accessibility** (all, see above): make it checkable rather than aspire to
+  it.
+
+## Cross-check per report
+
+As of 1 December 2026: every building block the catalogue assigns to a report
+has an element, except the ideas for the whole application above.
+
+| Report | Building blocks | of which without an element |
+|---|---|---|
+| kompetenztest.de, repeated measurement German 3 | 11 | Role views, Names versus codes |
+| kompetenztest.de, Lernstand-Barometer German 8 | 14 | Role views, Export the report, Names versus codes, Explanatory texts |
+| kompetenztest.de, mathematics: student report | 6 | Accessibility |
+| kompetenztest.de, mathematics: class report | 8 | Explanatory texts |
+| indibit, class report | 11 | – |
+| indibit, school report | 12 | Filter bar |
+| indibit, school supervision report | 9 | Filter bar |
+| ISQ, feedback portal | 21 | Role views, Filter bar, Working state, Export the report, Explanatory texts, Bilingualism, Accessibility |
+| zepf, mathematics 3 | 10 | Explanatory texts, Export with a selection, Working state |
+| zepf, English 8 | 11 | Explanatory texts, Export with a selection, Working state |
+| zepf, school leadership | 12 | Explanatory texts, Export with a selection, Working state |
+
 ## What this means for the building blocks
 
 The comparison also showed where our building blocks fell short of the
