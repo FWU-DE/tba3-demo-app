@@ -202,7 +202,7 @@ Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je K
 Die Schulen eines Bezirks oder die Klassen einer Schule als sortierbare Tabelle, die übergeordnete Ebene als feste Zeile oben, mit umschaltbarer Kennzahl (Mindeststandard erreicht, oberer Bereich, Verteilung) und Abstand zum Vergleich. Die Arbeitsliste der Schulaufsicht.
 
 - Daten: Kompetenzstufen oder Aggregationen je Schule bzw. Lerngruppe
-- Web Component: noch keine — als Text oder eigenes HTML bauen
+- Web Component: `<tba3-teilgruppen-tabelle>`
 - In: Schulaufsichtsrückmeldung
 
 #### Zwei Gruppen gespiegelt
@@ -310,7 +310,7 @@ Der Bericht als nummerierte Schrittfolge statt als Dashboard. Wer nicht täglich
 Aus Verteilung, Vergleich und Entwicklung erzeugte Sätze, abhängig von den gesetzten Filtern. Nimmt der Leserin das Ablesen ab — und die Möglichkeit, es anders abzulesen. Deshalb gehört dazu, dass der Satz seine Rechnung nennt.
 
 - Daten: Die gesetzten Filter und ihre Ergebnisse
-- Web Component: noch keine — als Text oder eigenes HTML bauen
+- Web Component: `<tba3-hinweise>`
 - In: Messwiederholung Deutsch, Klasse 3; Kompetenzstand Mathematik: Schülerbericht, Klasse 8; Schulrückmeldung; Schulaufsichtsrückmeldung; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8; Schulleitung
 
 #### Auszeichnungen

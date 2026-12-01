@@ -218,7 +218,7 @@ Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je K
 
 Die Schulen eines Bezirks oder die Klassen einer Schule als sortierbare Tabelle, die übergeordnete Ebene als feste Zeile oben, mit umschaltbarer Kennzahl (Mindeststandard erreicht, oberer Bereich, Verteilung) und Abstand zum Vergleich. Die Arbeitsliste der Schulaufsicht.
 
-*Daten:* Kompetenzstufen oder Aggregationen je Schule bzw. Lerngruppe · *Bibliothek:* noch keiner · *Gefunden bei:* indibit
+*Daten:* Kompetenzstufen oder Aggregationen je Schule bzw. Lerngruppe · *Bibliothek:* `<tba3-teilgruppen-tabelle>` · *Gefunden bei:* indibit
 
 ### Zwei Gruppen gespiegelt
 
@@ -336,7 +336,7 @@ Der Bericht als nummerierte Schrittfolge statt als Dashboard. Wer nicht täglich
 
 Aus Verteilung, Vergleich und Entwicklung erzeugte Sätze, abhängig von den gesetzten Filtern. Nimmt der Leserin das Ablesen ab — und die Möglichkeit, es anders abzulesen. Deshalb gehört dazu, dass der Satz seine Rechnung nennt.
 
-*Daten:* Die gesetzten Filter und ihre Ergebnisse · *Bibliothek:* noch keiner · *Genannt von:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
+*Daten:* Die gesetzten Filter und ihre Ergebnisse · *Bibliothek:* `<tba3-hinweise>` · *Genannt von:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
 
 ![Empfohlene Handlungsfelder: automatisch priorisierte Hinweiskarten mit Dringlichkeit, Begründung aus den Daten und Handlungsimpulsen.](/beispiele/bilder/originale/automatische-hinweise.jpg "Original: indibit, Schulrückmeldung")
 
@@ -492,8 +492,8 @@ vollständig eine Projektzusammenfassung sein kann. Wer nur die Berichte liest,
 Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Verlauf über Messzeitpunkte, Tabelle je Person, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Einzelbericht, Automatische Hinweise, Erklärtexte. Das ist der belastbare Kern einer
 Rückmeldung — wer eine neue baut, fängt hier an.
 
-**Was noch kein Baustein in `@tba3/bausteine` ist** (20 Einträge):
-Gebietskarte, Tabelle der Teilgruppen, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Geführter Ablauf, Automatische Hinweise, Auszeichnungen, Fragebogenskalen neben dem Testergebnis, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit, Aufgabenvorschau, Namen gegen Codes, Export mit Auswahl. Ein Teil davon ist keine
+**Was noch kein Baustein in `@tba3/bausteine` ist** (18 Einträge):
+Gebietskarte, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Geführter Ablauf, Auszeichnungen, Fragebogenskalen neben dem Testergebnis, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit, Aufgabenvorschau, Namen gegen Codes, Export mit Auswahl. Ein Teil davon ist keine
 Visualisierung, sondern ein Rahmen und gehört auch nicht in eine
 Visualisierungsbibliothek. Der Rest ist eine Liste offener Arbeit.
 

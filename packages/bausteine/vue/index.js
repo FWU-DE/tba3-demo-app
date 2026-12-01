@@ -93,6 +93,8 @@ export const {
   Netzdiagramm,
   Homogenitaet,
   Aufgabenring,
+  Hinweise,
+  TeilgruppenTabelle,
 } = gebaut;
 
 /** Alle Komponenten, nach Namen. */

@@ -229,7 +229,7 @@ Beispiel:
 ## `<tba3-streudiagramm>` — Streudiagramm der Schüler:innen
 
 - Daten aus: `/groups/{id}/items?type=students`
-- Ereignisse: `punkt-gewaehlt`, `punkt-betreten`, `punkt-verlassen`
+- Ereignisse: `punkt-gewaehlt`, `punkt-betreten`, `punkt-verlassen`, `auswahl-geaendert`
 
 Eigenschaften mit Vorgabe:
 
@@ -249,7 +249,9 @@ Eigenschaften mit Vorgabe:
   "mittelwert": null,
   "xSkala": "stufen",
   "schwellenX": [],
-  "schwellenY": []
+  "schwellenY": [],
+  "auswahlRahmen": false,
+  "auswahl": []
 }
 ```
 
@@ -817,6 +819,77 @@ Beispiel:
   "ringe": [
     {"id":"le","label":"Lesen","aufgaben":[{"id":"1.1","label":"1.1","wert":84,"erwartet":63},{"id":"1.2","label":"1.2","wert":64,"erwartet":75},{"id":"1.5","label":"1.5","wert":32,"erwartet":51},{"id":"2.5","label":"2.5","wert":77,"erwartet":59},{"id":"3.3","label":"3.3","wert":68,"erwartet":39},{"id":"3.4","label":"3.4","wert":32,"erwartet":31}]},
     {"id":"ho","label":"Zuhören","aufgaben":[{"id":"1.1","label":"1.1","wert":68,"erwartet":84},{"id":"2.7","label":"2.7","wert":41,"erwartet":61},{"id":"3.1","label":"3.1","wert":64,"erwartet":59},{"id":"3.8","label":"3.8","wert":64,"erwartet":38}]}
+  ]
+}
+```
+
+## `<tba3-hinweise>` — Hinweise nach offengelegten Regeln
+
+- Daten aus: `Kennzahlen aus /competence-levels oder /aggregations, Regeln von außen`
+- Ereignisse: `hinweis-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "kennzahlen": {},
+  "regeln": [],
+  "alleZeigen": false
+}
+```
+
+Beispiel:
+
+```json
+{
+  "titel": "Hinweise zur 3b",
+  "kennzahlen": {"unterMindest":41,"schuleUnterMindest":17,"abRegel":41,"zuhoerenUnter":50},
+  "regeln": [
+    {"id":"mindest","kennzahl":"unterMindest","bezug":"schuleUnterMindest","vergleich":">=","wert":5,"prioritaet":"hoch","text":"Lesen: {unterMindest} % unter dem Mindeststandard, {abstand} Punkte mehr als die Schule.","impuls":"Welche Kinder brauchen zuerst Leseförderung?"},
+    {"id":"zuhoeren","kennzahl":"zuhoerenUnter","vergleich":">=","wert":30,"prioritaet":"hoch","text":"Zuhören: die Hälfte der Klasse ({zuhoerenUnter} %) unter dem Mindeststandard."},
+    {"id":"regel","kennzahl":"abRegel","vergleich":"<","wert":50,"prioritaet":"mittel","text":"Weniger als die Hälfte erreicht im Lesen den Regelstandard ({abRegel} %)."}
+  ]
+}
+```
+
+## `<tba3-teilgruppen-tabelle>` — Tabelle der Teilgruppen
+
+- Daten aus: `/schools/{id}/competence-levels?type=group · /states/{id}/competence-levels?type=school`
+- Ereignisse: `gruppe-gewaehlt`, `sortiert`, `kennzahl-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "kennzahlen": [],
+  "kennzahl": null,
+  "oben": [],
+  "gruppen": [],
+  "vergleich": null,
+  "sortierung": "wert",
+  "richtung": "ab",
+  "schwelle": 5
+}
+```
+
+Beispiel:
+
+```json
+{
+  "titel": "Klassen der Schule",
+  "kennzahlen": [
+    {"id":"ab3","label":"Anteil ab Regelstandard"},
+    {"id":"unter","label":"Anteil unter Mindeststandard","richtung":"niedriger-besser"}
+  ],
+  "oben": [
+    {"id":"schule","label":"Schule","n":71,"werte":{"ab3":68,"unter":17}}
+  ],
+  "gruppen": [
+    {"id":"3a","label":"3a Deutsch","n":25,"werte":{"ab3":64,"unter":12}},
+    {"id":"3b","label":"3b Deutsch","n":22,"werte":{"ab3":41,"unter":41}},
+    {"id":"3c","label":"3c Deutsch","n":24,"werte":{"ab3":96,"unter":0}}
   ]
 }
 ```

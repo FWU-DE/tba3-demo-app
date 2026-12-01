@@ -15,6 +15,9 @@ Request.
 - `<tba3-selbsteinschaetzung>`: Stufenskala mit Toleranz (`stufen`, `toleranz`); `<tba3-aufgaben-heatmap>`: Antwortmatrix (`skala: 'zustand'`); `<tba3-abweichung-je-gruppe>`: Färbung nach günstig/ungünstig (`richtung`) und Kennzahl-Menü (`kennzahlen`); `<tba3-aufgaben-heatmap>`: Zeilen auswählen (`auswaehlbar`); `<tba3-lernverlauf-figuren>`: Zonen je Messzeitpunkt.
 - Katalog: Aufgabenring je Leitidee (zepf), Tabelle der Teilgruppen (indibit), Lernpfade (ISQ) — 47 Bausteine.
 - Baustein `<tba3-aufgabenring>`: Aufgabenring je Leitidee (zepf, Mathematik).
+- Baustein `<tba3-hinweise>`: Hinweise nach offengelegten Regeln über Kennzahlen (alle vier Einrichtungen).
+- Baustein `<tba3-teilgruppen-tabelle>`: Schulen oder Klassen mit Kennzahl-Menü und Abstand zum Vergleich (indibit).
+- `<tba3-streudiagramm>`: Auswahl per Rahmen (`auswahlRahmen`).
 - Glossar der zepf-Rückmeldungen (57 Begriffe, MIT) als Daten unter `/gemeinsam/glossar-zepf.js` und als Skill-Referenz (`npm run glossar:zepf`).
 - `<tba3-aufgaben-heatmap>`: Sortierung (`sortierung`) und Färbung nach Aufgabenmerkmal (`nachMerkmal`); `<tba3-streudiagramm>`: zwei Lösungsquoten gegeneinander mit Schwellen (`xSkala: 'prozent'`, `schwellenX`, `schwellenY`).
 

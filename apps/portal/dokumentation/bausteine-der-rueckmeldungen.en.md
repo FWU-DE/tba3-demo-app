@@ -218,7 +218,7 @@ How far is each class above or below the school value? One bar per class around 
 
 The schools of a district or the classes of a school as a sortable table, the parent level as a fixed row on top, with a switchable metric (minimum standard reached, upper range, distribution) and distance to the comparison. The working list of school supervision.
 
-*Data:* Competence levels or aggregations per school or learning group · *Library:* none yet · *Found at:* indibit
+*Data:* Competence levels or aggregations per school or learning group · *Library:* `<tba3-teilgruppen-tabelle>` · *Found at:* indibit
 
 ### Two groups mirrored
 
@@ -336,7 +336,7 @@ The report as a numbered sequence rather than a dashboard. Whoever does not hand
 
 Sentences generated from distribution, comparison and development, depending on the filters set. It saves the reader the reading — and the chance to read it differently. Hence a sentence must name its calculation.
 
-*Data:* The filters set and their results · *Library:* none yet · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
+*Data:* The filters set and their results · *Library:* `<tba3-hinweise>` · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
 
 ![Recommended fields of action: automatically prioritised cards with urgency, a data-based rationale and suggested actions.](/beispiele/bilder/originale/automatische-hinweise.jpg "Original: indibit, School report")
 
@@ -492,8 +492,8 @@ quarter of what was built.
 Distribution across competence levels, Solution frequency per item, Progress across measurement points, Table per person, Comparison levels, Strengths and development needs, Support groups, Material link-up, Individual report, Automatic insights, Explanatory texts. This is the reliable core of a
 report — anyone building a new one starts here.
 
-**What is not yet a building block in `@tba3/bausteine`** (20 entries):
-Area map, Table of subgroups, Material link-up, Learning paths from item recommendations, Item browser, Individual report, Guided sequence, Automatic insights, Awards, Questionnaire scales next to the test result, Role views, Filter bar, Working state, Export the report, Explanatory texts, Bilingualism, Accessibility, Item preview, Names versus codes, Export with a selection. Some of these are not
+**What is not yet a building block in `@tba3/bausteine`** (18 entries):
+Area map, Material link-up, Learning paths from item recommendations, Item browser, Individual report, Guided sequence, Awards, Questionnaire scales next to the test result, Role views, Filter bar, Working state, Export the report, Explanatory texts, Bilingualism, Accessibility, Item preview, Names versus codes, Export with a selection. Some of these are not
 visualisations but frames, and do not belong in a visualisation library either.
 The rest is a list of open work.
 

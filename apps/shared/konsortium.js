@@ -854,13 +854,9 @@ export const BAUSTEINE = [
       en: 'The schools of a district or the classes of a school as a sortable table, the parent level as a fixed row on top, with a switchable metric (minimum standard reached, upper range, distribution) and distance to the comparison. The working list of school supervision.',
     },
     daten: { de: 'Kompetenzstufen oder Aggregationen je Schule bzw. Lerngruppe', en: 'Competence levels or aggregations per school or learning group' },
-    element: null,
+    element: 'teilgruppen-tabelle',
     quelle: null,
     reiter: null,
-    offen: {
-      de: 'Noch kein Baustein: Vorbild ist subgroups-table in tba3-elements (indibit, MIT); die Werte kommen aus competence-levels mit type=school bzw. group. Erhebung 1.12.2026.',
-      en: 'No building block yet: the model is subgroups-table in tba3-elements (indibit, MIT); the values come from competence-levels with type=school or group. Survey of 1 Dec 2026.',
-    },
     beleg: 'artefakt',
   },
   {
@@ -1014,7 +1010,7 @@ export const BAUSTEINE = [
       en: 'Sentences generated from distribution, comparison and development, depending on the filters set. It saves the reader the reading — and the chance to read it differently. Hence a sentence must name its calculation.',
     },
     daten: { de: 'Die gesetzten Filter und ihre Ergebnisse', en: 'The filters set and their results' },
-    element: null,
+    element: 'hinweise',
     quelle: null,
     reiter: null,
     beleg: 'sachbericht',

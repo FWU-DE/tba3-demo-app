@@ -266,3 +266,84 @@ describe('Aufgabenring je Leitidee (zepf, Mathematik)', () => {
     expect(ringe({}).leer).toBe(true);
   });
 });
+
+describe('Hinweise nach offengelegten Regeln (alle vier Einrichtungen)', () => {
+  const regeln = [
+    { id: 'a', kennzahl: 'unter', bezug: 'schule', vergleich: '>=', wert: 5, prioritaet: 'hoch', text: '{unter} % unter, {abstand} mehr als die Schule.' },
+    { id: 'b', kennzahl: 'ab3', vergleich: '<', wert: 'ziel', prioritaet: 'niedrig', text: 'Ab Stufe III: {ab3} %.' },
+    { id: 'c', kennzahl: 'ab3', vergleich: '>', wert: 90, prioritaet: 'mittel', text: 'fast alle' },
+  ];
+
+  it('löst nach Regel aus, sortiert nach Priorität und nennt die Zahlen im Satz', async () => {
+    const { hinweise } = await import('../kern/hinweise.js');
+    const g = hinweise({ kennzahlen: { unter: 41, schule: 17, ab3: 41, ziel: 50 }, regeln });
+    expect(g.hinweise.map((x) => x.id)).toEqual(['a', 'b']);
+    expect(g.hinweise[0].text).toBe('41 % unter, 24 mehr als die Schule.');
+    expect(g.hinweise[0].regel).toEqual({ kennzahl: 'unter', bezug: 'schule', vergleich: '>=', wert: '5', istText: '24' });
+    expect(g.ausgeloest).toBe(2);
+  });
+
+  it('zeigt auf Wunsch auch nicht ausgelöste Regeln, hinten', async () => {
+    const { hinweise } = await import('../kern/hinweise.js');
+    const g = hinweise({ kennzahlen: { unter: 41, schule: 17, ab3: 41, ziel: 50 }, regeln, alleZeigen: true });
+    expect(g.hinweise.map((x) => [x.id, x.ausgeloest])).toEqual([['a', true], ['b', true], ['c', false]]);
+  });
+
+  it('wertet nie Code aus und übersteht kaputte Regeln', async () => {
+    const { hinweise, auswerten } = await import('../kern/hinweise.js');
+    expect(auswerten({ kennzahl: 'x', vergleich: '); alert(1); (', wert: 1 }, { x: 5 })).toBeNull();
+    expect(auswerten({ kennzahl: 'fehlt', vergleich: '>', wert: 1 }, {})).toBeNull();
+    expect(auswerten(null, {})).toBeNull();
+    const g = hinweise({ kennzahlen: null, regeln: [null, 'quatsch', { vergleich: '>' }] });
+    expect(g.leer).toBe(true);
+  });
+});
+
+describe('Tabelle der Teilgruppen (indibit, subgroups-table)', () => {
+  const eingabe = {
+    kennzahlen: [{ id: 'ms', label: 'MS' }, { id: 'unter', label: 'unter MS', richtung: 'niedriger-besser' }],
+    oben: [{ id: 'land', label: 'Land', werte: { ms: 80, unter: 20 } }, { id: 'bezirk', label: 'Bezirk', werte: { ms: 78, unter: 22 } }],
+    vergleich: 'bezirk',
+    gruppen: [
+      { id: 'a', label: 'Nord', werte: { ms: 85, unter: 15 } },
+      { id: 'b', label: 'Süd', werte: { ms: 69, unter: 31 } },
+      { id: 'c', label: 'Ost', werte: {} },
+    ],
+  };
+
+  it('rechnet den Abstand zum gewählten Vergleich und wertet ihn nach der Richtung der Kennzahl', async () => {
+    const { tabelle } = await import('../kern/teilgruppen-tabelle.js');
+    const g = tabelle(eingabe);
+    expect(g.bezug.id).toBe('bezirk');
+    expect(g.oben.map((z) => z.fest)).toEqual([true, true]);
+    expect(g.zeilen.map((z) => z.id)).toEqual(['a', 'b', 'c']);
+    expect(g.zeilen[0]).toMatchObject({ abstand: 7, wertung: 'guenstig' });
+    const unter = tabelle({ ...eingabe, kennzahl: 'unter' });
+    expect(unter.zeilen.find((z) => z.id === 'b')).toMatchObject({ abstand: 9, wertung: 'unguenstig' });
+  });
+
+  it('sortiert nach Wert, Abstand oder Name, Zeilen ohne Wert hinten', async () => {
+    const { tabelle } = await import('../kern/teilgruppen-tabelle.js');
+    expect(tabelle({ ...eingabe, richtung: 'auf' }).zeilen.map((z) => z.id)).toEqual(['b', 'a', 'c']);
+    expect(tabelle({ ...eingabe, sortierung: 'label', richtung: 'auf' }).zeilen.map((z) => z.label)).toEqual(['Nord', 'Ost', 'Süd']);
+    expect(tabelle({}).leer).toBe(true);
+    expect(() => tabelle({ kennzahlen: [null], gruppen: [null, 5], oben: 'x' })).not.toThrow();
+  });
+});
+
+describe('Streudiagramm: Auswahl per Rahmen (zepf, Englisch)', () => {
+  it('nimmt die Punkte, deren Mitte im Rahmen liegt, Ecken in beliebiger Reihenfolge', async () => {
+    const { imRahmen } = await import('../kern/streudiagramm.js');
+    const punkte = [{ id: 'a', x: 10, y: 10 }, { id: 'b', x: 50, y: 50 }, { id: 'c', x: 90, y: 90 }];
+    expect(imRahmen(punkte, { x1: 60, y1: 60, x2: 0, y2: 0 })).toEqual(['a', 'b']);
+    expect(imRahmen(punkte, { x1: Number.NaN, y1: 0, x2: 1, y2: 1 })).toEqual([]);
+    expect(imRahmen(null, { x1: 0, y1: 0, x2: 1, y2: 1 })).toEqual([]);
+  });
+
+  it('markiert ausgewählte Punkte', async () => {
+    const { geometrie } = await import('../kern/streudiagramm.js');
+    const g = geometrie({ auswahl: ['b'], punkte: [{ id: 'a', x: 2, y: 40 }, { id: 'b', x: 3, y: 60 }] });
+    expect(g.punkte.find((p) => p.id === 'b').gewaehlt).toBe(true);
+    expect(g.punkte.find((p) => p.id === 'a').gewaehlt).toBe(false);
+  });
+});

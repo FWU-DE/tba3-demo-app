@@ -326,6 +326,32 @@ export const DEMODATEN = [
         { id: 'land', label: text('Land', 'State'), werte: { sz: 60, sc: 57, le: 62, sp: 55 } },
       ],
     },
+    hinweise: {
+      titel: text('Hinweise zur 3b', 'Hints on 3b'),
+      kennzahlen: { unterMindest: 41, schuleUnterMindest: 17, abRegel: 41, zuhoerenUnter: 50 },
+      regeln: [
+        { id: 'mindest', kennzahl: 'unterMindest', bezug: 'schuleUnterMindest', vergleich: '>=', wert: 5, prioritaet: 'hoch',
+          text: text('Lesen: {unterMindest} % unter dem Mindeststandard, {abstand} Punkte mehr als die Schule.', 'Reading: {unterMindest} % below the minimum standard, {abstand} points more than the school.'),
+          impuls: text('Welche Kinder brauchen zuerst Leseförderung?', 'Which children need reading support first?') },
+        { id: 'zuhoeren', kennzahl: 'zuhoerenUnter', vergleich: '>=', wert: 30, prioritaet: 'hoch',
+          text: text('Zuhören: die Hälfte der Klasse ({zuhoerenUnter} %) unter dem Mindeststandard.', 'Listening: half the class ({zuhoerenUnter} %) below the minimum standard.') },
+        { id: 'regel', kennzahl: 'abRegel', vergleich: '<', wert: 50, prioritaet: 'mittel',
+          text: text('Weniger als die Hälfte erreicht im Lesen den Regelstandard ({abRegel} %).', 'Fewer than half reach the regular standard in reading ({abRegel} %).') },
+      ],
+    },
+    'teilgruppen-tabelle': {
+      titel: text('Klassen der Schule', 'Classes of the school'),
+      kennzahlen: [
+        { id: 'ab3', label: text('Anteil ab Regelstandard', 'Share at or above regular standard') },
+        { id: 'unter', label: text('Anteil unter Mindeststandard', 'Share below minimum standard'), richtung: 'niedriger-besser' },
+      ],
+      oben: [{ id: 'schule', label: text('Schule', 'School'), n: 71, werte: { ab3: 68, unter: 17 } }],
+      gruppen: [
+        { id: '3a', label: '3a Deutsch', n: 25, werte: { ab3: 64, unter: 12 } },
+        { id: '3b', label: '3b Deutsch', n: 22, werte: { ab3: 41, unter: 41 } },
+        { id: '3c', label: '3c Deutsch', n: 24, werte: { ab3: 96, unter: 0 } },
+      ],
+    },
     aufgabenring: {
       titel: text('Aufgaben je Leitidee', 'Items per key idea'),
       ringe: [
@@ -643,6 +669,34 @@ export const DEMODATEN = [
         { id: 'person', label: 'Ben', werte: { zo: 68, gm: 41, rf: 77, fz: 52, dz: 60 } },
         { id: 'klasse', label: '8b', werte: { zo: 59, gm: 50, rf: 62, fz: 48, dz: 56 } },
         { id: 'land', label: text('Land', 'State'), werte: { zo: 57, gm: 53, rf: 58, fz: 51, dz: 55 } },
+      ],
+    },
+    hinweise: {
+      titel: text('Hinweise zur 8b', 'Hints on 8b'),
+      kennzahlen: { ms: 79, schuleMs: 86, oben: 18 },
+      regeln: [
+        { id: 'ms', kennzahl: 'ms', bezug: 'schuleMs', vergleich: '<=', wert: -5, prioritaet: 'hoch',
+          text: text('{ms} % erreichen den Mindeststandard, {abstand} Punkte gegenüber der Schule.', '{ms} % reach the minimum standard, {abstand} points against the school.'),
+          impuls: text('Wo liegen die Unterschiede zu den Parallelklassen?', 'Where are the differences to the parallel classes?') },
+        { id: 'oben', kennzahl: 'oben', vergleich: '<', wert: 20, prioritaet: 'niedrig',
+          text: text('Nur {oben} % im oberen Leistungsbereich.', 'Only {oben} % in the upper range.') },
+      ],
+    },
+    'teilgruppen-tabelle': {
+      titel: text('Schulen im Bezirk', 'Schools in the district'),
+      kennzahlen: [
+        { id: 'ms', label: text('Mindeststandard erreicht', 'Minimum standard reached') },
+        { id: 'oben', label: text('Oberer Leistungsbereich', 'Upper range') },
+      ],
+      oben: [
+        { id: 'land', label: text('Land', 'State'), werte: { ms: 81, oben: 24 } },
+        { id: 'bezirk', label: text('Bezirk', 'District'), werte: { ms: 78, oben: 21 } },
+      ],
+      vergleich: 'bezirk',
+      gruppen: [
+        { id: 'gym', label: 'Gymnasium Beispielstadt', n: 106, werte: { ms: 93, oben: 41 } },
+        { id: 'gs', label: 'Grundschule Musterstadt', n: 71, werte: { ms: 83, oben: 30 } },
+        { id: 'rs', label: 'Realschule am Park', n: 88, werte: { ms: 71, oben: 12 } },
       ],
     },
     aufgabenring: {

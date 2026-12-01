@@ -195,6 +195,25 @@ export const TEXTE = {
   },
   'netz.aria': { de: 'Netzdiagramm', en: 'Radar chart' },
 
+  // ── Punktwolke: Auswahl ─────────────────────────────────────────────────
+  'streu.ziehen': { de: 'Rahmen um Punkte ziehen, um sie auszuwählen', en: 'Drag a frame around points to select them' },
+  'streu.ausgewaehlt': { de: '{n} ausgewählt', en: '{n} selected' },
+  'streu.aufheben': { de: 'Auswahl aufheben', en: 'Clear selection' },
+
+  // ── Hinweise ────────────────────────────────────────────────────────────
+  'hinweise.leer': { de: 'Keine Regel trifft zu.', en: 'No rule applies.' },
+  'hinweise.hoch': { de: 'hohe Priorität', en: 'high priority' },
+  'hinweise.mittel': { de: 'mittlere Priorität', en: 'medium priority' },
+  'hinweise.niedrig': { de: 'niedrige Priorität', en: 'low priority' },
+  'hinweise.ruhig': { de: 'nicht ausgelöst', en: 'not triggered' },
+  'hinweise.regel': { de: 'Regel', en: 'Rule' },
+
+  // ── Tabelle der Teilgruppen ─────────────────────────────────────────────
+  'teilgruppen.leer': { de: 'Keine Teilgruppen', en: 'No subgroups' },
+  'teilgruppen.gruppe': { de: 'Gruppe', en: 'Group' },
+  'teilgruppen.abstand': { de: 'Abstand zu {bezug}', en: 'Difference to {bezug}' },
+  'teilgruppen.abstand-kurz': { de: 'Abstand', en: 'Difference' },
+
   // ── Aufgabenring je Leitidee ────────────────────────────────────────────
   'ring.aria': { de: 'Aufgabenringe je Leitidee', en: 'Item rings per key idea' },
   'ring.leer': { de: 'Keine Aufgaben', en: 'No items' },
@@ -321,6 +340,8 @@ export const TITEL_EN = {
   netzdiagramm: 'Radar chart of sub-competences',
   homogenitaet: 'Homogeneity of the learning group',
   aufgabenring: 'Item ring per key idea',
+  hinweise: 'Hints following disclosed rules',
+  'teilgruppen-tabelle': 'Table of subgroups',
 };
 
 /** Endpunkte, die kein Pfad sind, sondern ein Satz — nur die brauchen eine Übersetzung. */
@@ -328,6 +349,7 @@ export const ENDPUNKT_EN = {
   'lernverlauf-figuren': 'several assessments per student',
   selbsteinschaetzung: 'collected self-assessment, not part of the API',
   glossar: 'none — kept independent of data',
+  hinweise: 'key figures from /competence-levels or /aggregations, rules supplied from outside',
 };
 
 /** Platzhalter füllen: `{n}` → werte.n. Ein unbekannter bleibt sichtbar stehen. */

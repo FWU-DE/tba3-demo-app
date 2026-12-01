@@ -225,6 +225,22 @@ export const NUR_BAUSTEIN = [
     },
   },
   {
+    baustein: 'hinweise',
+    anzeige: { de: 'Hinweise nach offengelegten Regeln', en: 'Hints following disclosed rules' },
+    grund: {
+      de: 'Text aus Regeln über Kennzahlen — keine Darstellung der Schau. Alle vier Einrichtungen haben so etwas; der Baustein macht die Regel sichtbar (Erhebung 1.12.2026).',
+      en: 'Text from rules over key figures — not a view of the catalogue. All four institutions have something like it; the block makes the rule visible (survey of 1 Dec 2026).',
+    },
+  },
+  {
+    baustein: 'teilgruppen-tabelle',
+    anzeige: { de: 'Tabelle der Teilgruppen', en: 'Table of subgroups' },
+    grund: {
+      de: 'Schulen eines Bezirks oder Klassen einer Schule — die Sicht der Schulaufsicht, die Schau zeigt eine Lerngruppe. Vorbild: subgroups-table in tba3-elements (indibit, MIT).',
+      en: 'Schools of a district or classes of a school — the supervision view; the catalogue shows one learning group. Model: subgroups-table in tba3-elements (indibit, MIT).',
+    },
+  },
+  {
     baustein: 'aufgabenring',
     anzeige: { de: 'Aufgabenring je Leitidee', en: 'Item ring per key idea' },
     grund: {

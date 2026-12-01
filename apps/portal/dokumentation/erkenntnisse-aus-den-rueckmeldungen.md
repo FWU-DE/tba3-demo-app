@@ -183,6 +183,9 @@ zurückblieben. Mit dieser Erhebung nachgezogen:
 | Aufgaben-Heatmap | Sortierung nach Ergebnis oder Name (`sortierung`), richtige Zellen nach Aufgabenmerkmal gefärbt (`nachMerkmal`) |
 | Punktwolke | Zwei Lösungsquoten gegeneinander, etwa Lesen gegen Hören, mit Schwellen auf beiden Achsen (`xSkala: 'prozent'`) |
 | Aufgabenring je Leitidee | neu: ein Ring je Leitidee, ein Segment je Teilaufgabe, auffällige Teilaufgaben darunter |
+| Hinweise nach offengelegten Regeln | neu: Regeln über Kennzahlen ergeben Karten mit Priorität, den Zahlen im Satz, einem Impuls und der sichtbaren Regel; nur feste Vergleiche, nie Code |
+| Tabelle der Teilgruppen | neu: Schulen oder Klassen sortierbar, übergeordnete Ebenen fest oben, Kennzahl-Menü, Abstand nach günstig und ungünstig |
+| Punktwolke | Auswahl per Rahmen (`auswahlRahmen`, Ereignis `auswahl-geaendert`) |
 | Homogenität der Lerngruppe | neu: eine Marke je Gruppe aus der Standardabweichung, wie im Klassenbericht Mathematik |
 
 Noch offen:
@@ -191,17 +194,15 @@ Noch offen:
 |---|---|
 | Selbsteinschätzung | Vereinbarte Lernziele im Ausdruck |
 | Lernverlauf als Figuren | Klick zur Einzelansicht |
-| Punktwolke | Auswahl per Rahmen als Tabellenfilter |
 | Kompetenzstufen-Leiste | Umschalter auf Differenz in Prozentpunkten, Vergleich abschaltbar |
 
-Neue Bausteine, die sich aus der Schnittstelle bauen ließen (die Tabelle der
-Teilgruppen und die Lernpfade stehen seit dieser Erhebung im Katalog, noch ohne
-eigenes Element):
+Weiter offen:
 
-- **Hinweise** nach offengelegten Regeln (alle vier Einrichtungen haben welche,
-  keine ist als Baustein nachnutzbar).
-- **Tabelle der Teilgruppen** einer Schule oder eines Bezirks (indibit).
-- **„Als Tabelle anzeigen“** zu jedem Diagramm, wie bei zepf durchgängig.
+- **„Als Tabelle anzeigen“** zu jedem Diagramm, wie bei zepf durchgängig. Heute
+  haben Aufgaben-Tabelle, Schülertabelle, Heatmap und Teilgruppen-Tabelle eine
+  Tabelle; für die übrigen Diagramme fehlt sie.
+- **Lernpfade** (ISQ) stehen im Katalog ohne Element: Aufgabenkatalog und
+  Empfehlungen sind nicht Teil der Schnittstelle.
 
 ## Quellen und Lizenzen
 

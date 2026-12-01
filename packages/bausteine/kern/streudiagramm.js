@@ -30,7 +30,25 @@ export const STANDARD = {
   schwellenX: [],
   /** [{ wert, label? }] — waagerechte Schwellen auf der Y-Achse. */
   schwellenY: [],
+  /**
+   * Punkte per Rahmen auswählen (Ziehen auf freier Fläche) — wie der
+   * Filter-Dialog der Englisch-Rückmeldung des zepf, der die Auswahl an die
+   * Tabelle weitergibt. Ereignis `auswahl-geaendert`.
+   */
+  auswahlRahmen: false,
+  /** Ids der ausgewählten Punkte. */
+  auswahl: [],
 };
+
+/** Die Ids der Punkte, deren Mitte im Rahmen liegt (Koordinaten des SVG, Ecken in beliebiger Reihenfolge). */
+export function imRahmen(punkte, rahmen) {
+  if (!rahmen || ![rahmen.x1, rahmen.y1, rahmen.x2, rahmen.y2].every(Number.isFinite)) return [];
+  const [links, rechts] = [Math.min(rahmen.x1, rahmen.x2), Math.max(rahmen.x1, rahmen.x2)];
+  const [oben, unten] = [Math.min(rahmen.y1, rahmen.y2), Math.max(rahmen.y1, rahmen.y2)];
+  return (Array.isArray(punkte) ? punkte : [])
+    .filter((p) => p && p.x >= links && p.x <= rechts && p.y >= oben && p.y <= unten)
+    .map((p) => p.id);
+}
 
 export const MASSE = {
   links: 52,
@@ -60,7 +78,8 @@ function versatz(anzahl) {
 }
 
 export function geometrie(props = {}) {
-  const { punkte, title, xTitel, yTitel, stufen, mittelwert, xSkala, schwellenX, schwellenY } = { ...STANDARD, ...props };
+  const { punkte, title, xTitel, yTitel, stufen, mittelwert, xSkala, schwellenX, schwellenY, auswahl } = { ...STANDARD, ...props };
+  const gewaehlt = new Set(Array.isArray(auswahl) ? auswahl : []);
   const prozent = xSkala === 'prozent';
   const liste = Array.isArray(punkte) ? punkte : [];
   const m = MASSE;
@@ -91,6 +110,7 @@ export function geometrie(props = {}) {
       const py = y(p.y);
       gezeichnet.push({
         id: p.id ?? `${p.name}-${i}`,
+        gewaehlt: gewaehlt.has(p.id ?? `${p.name}-${i}`),
         name: p.name ?? '',
         initialen: p.initialen ?? (p.name ?? '').split(' ').map((w) => w[0] ?? '').join('').slice(0, 2).toUpperCase(),
         x: px,

@@ -176,6 +176,9 @@ originals. Caught up with this survey:
 | Item heatmap | Sorting by result or name (`sortierung`), correct cells coloured by item attribute (`nachMerkmal`) |
 | Scatter plot | Two solution rates against each other, e.g. reading against listening, with thresholds on both axes (`xSkala: 'prozent'`) |
 | Item ring per key idea | new: one ring per key idea, one segment per sub-item, notable sub-items below |
+| Hints following disclosed rules | new: rules over key figures yield cards with a priority, the figures in the sentence, a prompt and the visible rule; fixed comparisons only, never code |
+| Table of subgroups | new: schools or classes sortable, parent levels fixed on top, metric menu, difference by favourable and unfavourable |
+| Scatter plot | Selection by drawing a frame (`auswahlRahmen`, event `auswahl-geaendert`) |
 | Homogeneity of the learning group | new: one marker per group from the standard deviation, as in the mathematics class report |
 
 Still open:
@@ -184,17 +187,15 @@ Still open:
 |---|---|
 | Self-assessment | Agreed learning goals on the printout |
 | Learning progress as figures | Click to the individual view |
-| Scatter plot | Selection by drawing a frame as a table filter |
 | Competence level bar | Switch to difference in percentage points, comparison can be switched off |
 
-New building blocks that could be built from the API (the table of subgroups and
-the learning paths are in the catalogue since this survey, still without an
-element of their own):
+Still open:
 
-- **Hints** following disclosed rules (all four institutions have them, none is
-  reusable as a building block).
-- **Table of subgroups** of a school or district (indibit).
-- **"Show as table"** for every chart, as zepf does throughout.
+- **"Show as table"** for every chart, as zepf does throughout. Today the item
+  table, student table, heatmap and table of subgroups have a table; the other
+  charts lack one.
+- **Learning paths** (ISQ) are in the catalogue without an element: item
+  catalogue and recommendations are not part of the API.
 
 ## Sources and licences
 

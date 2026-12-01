@@ -1224,6 +1224,24 @@
               },
               "default": "[]",
               "description": "[{ wert, label? }] — waagerechte Schwellen auf der Y-Achse."
+            },
+            {
+              "kind": "field",
+              "name": "auswahlRahmen",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Punkte per Rahmen auswählen (Ziehen auf freier Fläche) — wie der Filter-Dialog der Englisch-Rückmeldung des zepf, der die Auswahl an die Tabelle weitergibt. Ereignis `auswahl-geaendert`."
+            },
+            {
+              "kind": "field",
+              "name": "auswahl",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "Ids der ausgewählten Punkte."
             }
           ],
           "events": [
@@ -1241,6 +1259,12 @@
             },
             {
               "name": "punkt-verlassen",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "auswahl-geaendert",
               "type": {
                 "text": "CustomEvent"
               }
@@ -3779,6 +3803,320 @@
           "declaration": {
             "name": "AufgabenringElement",
             "module": "webcomponents/aufgabenring.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/hinweise.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "HinweiseElement",
+          "tagName": "tba3-hinweise",
+          "customElement": true,
+          "summary": "Hinweise nach offengelegten Regeln",
+          "description": "Hinweise nach offengelegten Regeln — Aus Verteilung, Vergleich und Entwicklung erzeugte Sätze, abhängig von den gesetzten Filtern. Nimmt der Leserin das Ablesen ab — und die Möglichkeit, es anders abzulesen. Deshalb gehört dazu, dass der Satz seine Rechnung nennt. — Daten aus: Kennzahlen aus /competence-levels oder /aggregations, Regeln von außen",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "kennzahlen",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "description": "{ name: zahl } — die Kennzahlen, auf die die Regeln schauen, etwa { unterMindest: 41, schuleUnterMindest: 17 }."
+            },
+            {
+              "kind": "field",
+              "name": "regeln",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, kennzahl, vergleich: '>'|'>='|'<'|'<=', wert, text, impuls?, prioritaet?, bezug? }] `wert` ist eine Zahl oder der Name einer Kennzahl; `bezug` (optional) eine Kennzahl, die abgezogen wird, bevor verglichen wird (Abstand zum Vergleich). `text` und `impuls` dürfen {kennzahl-name} und {abstand} enthalten."
+            },
+            {
+              "kind": "field",
+              "name": "alleZeigen",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hinweise ohne Treffer als „nicht ausgelöst“ mitzeigen — zum Prüfen der Regeln."
+            }
+          ],
+          "events": [
+            {
+              "name": "hinweis-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-mono",
+              "description": "Vorgabe: ui-monospace, SFMono-Regular, Menlo, monospace"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-hervorhebung",
+              "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
+            },
+            {
+              "name": "--tba3-stufe-3",
+              "description": "Vorgabe hell: #d9b23a, dunkel: #e8c65e"
+            },
+            {
+              "name": "--tba3-farbe-unter",
+              "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "HinweiseElement",
+          "declaration": {
+            "name": "HinweiseElement",
+            "module": "webcomponents/hinweise.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-hinweise",
+          "declaration": {
+            "name": "HinweiseElement",
+            "module": "webcomponents/hinweise.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/teilgruppen-tabelle.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "TeilgruppenTabelleElement",
+          "tagName": "tba3-teilgruppen-tabelle",
+          "customElement": true,
+          "summary": "Tabelle der Teilgruppen",
+          "description": "Tabelle der Teilgruppen — Die Schulen eines Bezirks oder die Klassen einer Schule als sortierbare Tabelle, die übergeordnete Ebene als feste Zeile oben, mit umschaltbarer Kennzahl (Mindeststandard erreicht, oberer Bereich, Verteilung) und Abstand zum Vergleich. Die Arbeitsliste der Schulaufsicht. — Daten aus: /schools/{id}/competence-levels?type=group · /states/{id}/competence-levels?type=school",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "kennzahlen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, label, richtung?, einheit? }] — die Kennzahlen zum Umschalten."
+            },
+            {
+              "kind": "field",
+              "name": "kennzahl",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "null",
+              "description": "Id der gezeigten Kennzahl; ohne Angabe die erste."
+            },
+            {
+              "kind": "field",
+              "name": "oben",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, label, werte: { kennzahl: zahl }, n? }] — die übergeordneten Ebenen, fest oben (Land, Bezirk …)."
+            },
+            {
+              "kind": "field",
+              "name": "gruppen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, label, werte: { kennzahl: zahl }, n? }] — die Teilgruppen."
+            },
+            {
+              "kind": "field",
+              "name": "vergleich",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "null",
+              "description": "Id der Zeile aus `oben`, gegen die der Abstand gerechnet wird; ohne Angabe die erste."
+            },
+            {
+              "kind": "field",
+              "name": "sortierung",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"wert\"",
+              "description": "'wert' (Vorgabe) | 'abstand' | 'label' — sortiert werden nur die Teilgruppen."
+            },
+            {
+              "kind": "field",
+              "name": "richtung",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"ab\"",
+              "description": "'ab' | 'auf'"
+            },
+            {
+              "kind": "field",
+              "name": "schwelle",
+              "type": {
+                "text": "number"
+              },
+              "default": "5"
+            }
+          ],
+          "events": [
+            {
+              "name": "gruppe-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "sortiert",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "kennzahl-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-hervorhebung",
+              "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
+            },
+            {
+              "name": "--tba3-farbe-ueber",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-farbe-unter",
+              "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "TeilgruppenTabelleElement",
+          "declaration": {
+            "name": "TeilgruppenTabelleElement",
+            "module": "webcomponents/teilgruppen-tabelle.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-teilgruppen-tabelle",
+          "declaration": {
+            "name": "TeilgruppenTabelleElement",
+            "module": "webcomponents/teilgruppen-tabelle.js"
           }
         }
       ]
