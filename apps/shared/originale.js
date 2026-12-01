@@ -4,7 +4,7 @@
 // Konsortiums, aus denen er stammt. Der erste Eintrag ist das Original, die
 // übrigen zeigen dieselbe Komponente bei einer anderen Einrichtung.
 
-export const ORIGINALE_STAND = '2026-11-05';
+export const ORIGINALE_STAND = '2026-12-01';
 
 export const ORIGINALE = {
   "abweichung-je-lerngruppe": [
@@ -13,7 +13,7 @@ export const ORIGINALE = {
       "adresse": "https://zepf-rptu.github.io/TBA3/sl/#summary",
       "datei": "/beispiele/bilder/originale/abweichung-je-lerngruppe.jpg",
       "breite": 1200,
-      "hoehe": 245,
+      "hoehe": 373,
       "alt": {
         "de": "Abweichung der Klassen vom Schulwert in Prozentpunkten, ein Balken je Klasse um eine Nulllinie, für Deutsch Rechtschreibung",
         "en": "Deviation of classes from the school value in percentage points, one bar per class around a zero line, for German spelling"
@@ -23,7 +23,7 @@ export const ORIGINALE = {
   "arbeitsstand": [
     {
       "rueckmeldung": "zepf-ma3",
-      "adresse": "https://zepf-rptu.github.io/TBA3/ma/#class",
+      "adresse": "https://zepf-rptu.github.io/TBA3/ma/#group",
       "datei": "/beispiele/bilder/originale/arbeitsstand.jpg",
       "breite": 840,
       "hoehe": 902,
@@ -46,6 +46,19 @@ export const ORIGINALE = {
       }
     }
   ],
+  "aufgabenring": [
+    {
+      "rueckmeldung": "zepf-ma3",
+      "adresse": "https://zepf-rptu.github.io/TBA3/ma/#overview",
+      "datei": "/beispiele/bilder/originale/aufgabenring.jpg",
+      "breite": 1200,
+      "hoehe": 733,
+      "alt": {
+        "de": "Ein Ring je Leitidee, jedes Segment eine Teilaufgabe, die Füllung die Lösungsquote der Lerngruppe; in der Mitte die Lösungsquote des Rings",
+        "en": "One ring per key idea, each segment a sub-item, the fill the learning group’s solution rate; the ring’s solution rate in the centre"
+      }
+    }
+  ],
   "aufgabenvorschau": [
     {
       "rueckmeldung": "kt-d8-lernstand-barometer",
@@ -63,7 +76,7 @@ export const ORIGINALE = {
       "adresse": "https://zepf-rptu.github.io/TBA3/ma/#item",
       "datei": "/beispiele/bilder/originale/aufgabenvorschau-2.jpg",
       "breite": 1200,
-      "hoehe": 585,
+      "hoehe": 514,
       "alt": {
         "de": "Überlagerungsfenster zur Aufgabe 1.0 „Drei_Ziffern“ mit Domäne und Niveau; Aufgabentext, Bild und Audio sind noch Platzhalter",
         "en": "Overlay for item 1.0 “Drei_Ziffern” with domain and level; item text, image and audio are still placeholders"
@@ -97,10 +110,10 @@ export const ORIGINALE = {
     },
     {
       "rueckmeldung": "zepf-sl",
-      "adresse": "https://zepf-rptu.github.io/TBA3/sl/#overview",
+      "adresse": "https://zepf-rptu.github.io/TBA3/sl/#details",
       "datei": "/beispiele/bilder/originale/automatische-hinweise-2.jpg",
       "breite": 1200,
-      "hoehe": 166,
+      "hoehe": 179,
       "alt": {
         "de": "Hinweiskasten mit drei Reitern und einem aus den Daten erzeugten Satz zum Anteil ab Kompetenzstufe III",
         "en": "Notice box with three tabs and a sentence generated from the data on the share at level III and above"
@@ -158,10 +171,10 @@ export const ORIGINALE = {
     },
     {
       "rueckmeldung": "zepf-ma3",
-      "adresse": "https://zepf-rptu.github.io/TBA3/ma/#class",
+      "adresse": "https://zepf-rptu.github.io/TBA3/ma/#group",
       "datei": "/beispiele/bilder/originale/erklaertexte-2.jpg",
       "breite": 722,
-      "hoehe": 850,
+      "hoehe": 980,
       "alt": {
         "de": "Erste Karte des Rundgangs in der Klassenansicht: erklärt die Kompetenzstufenverteilung und wie man sie liest",
         "en": "First card of the class view tour: explains the competence-level distribution and how to read it"
@@ -187,7 +200,7 @@ export const ORIGINALE = {
       "adresse": "https://zepf-rptu.github.io/TBA3/ma/#overview",
       "datei": "/beispiele/bilder/originale/export-mit-auswahl.jpg",
       "breite": 1200,
-      "hoehe": 689,
+      "hoehe": 691,
       "alt": {
         "de": "Berichtsansicht mit zwei vorgemerkten Modulen auf einer Seitenvorschau und dem Knopf „Als PDF exportieren“",
         "en": "Report view with two marked modules on a page preview and the “export as PDF” button"
@@ -223,10 +236,10 @@ export const ORIGINALE = {
   "fragebogenskalen": [
     {
       "rueckmeldung": "zepf-sl",
-      "adresse": "https://zepf-rptu.github.io/TBA3/sl/#overview",
+      "adresse": "https://zepf-rptu.github.io/TBA3/sl/#details",
       "datei": "/beispiele/bilder/originale/fragebogenskalen.jpg",
       "breite": 1200,
-      "hoehe": 1100,
+      "hoehe": 1098,
       "alt": {
         "de": "Gestapelte Balken der Selbstwirksamkeit je Klasse und Schule in vier Bewertungsstufen",
         "en": "Stacked bars of self-efficacy per class and for the school in four rating bands"
@@ -252,7 +265,7 @@ export const ORIGINALE = {
       "adresse": "https://zepf-rptu.github.io/TBA3/ma/#help",
       "datei": "/beispiele/bilder/originale/glossar-mit-suche.jpg",
       "breite": 1200,
-      "hoehe": 748,
+      "hoehe": 711,
       "alt": {
         "de": "Glossar mit Suchfeld und aufklappbaren Begriffen, der erste Eintrag „Kompetenzstufe (primar)“ geöffnet",
         "en": "Glossary with a search field and expandable terms, the first entry “competence level (primary)” opened"
@@ -302,7 +315,7 @@ export const ORIGINALE = {
       "adresse": "https://zepf-rptu.github.io/TBA3/ma/#overview",
       "datei": "/beispiele/bilder/originale/kompetenzstufen-verteilung-2.jpg",
       "breite": 1200,
-      "hoehe": 735,
+      "hoehe": 733,
       "alt": {
         "de": "Gestapelte Säulen der Kompetenzstufen I bis V für Klasse 3a, Schulschnitt und Landesschnitt",
         "en": "Stacked columns of competence levels I to V for class 3a, school average and state average"
@@ -367,7 +380,7 @@ export const ORIGINALE = {
       "adresse": "https://zepf-rptu.github.io/TBA3/en/#student",
       "datei": "/beispiele/bilder/originale/netzdiagramm.jpg",
       "breite": 1200,
-      "hoehe": 704,
+      "hoehe": 697,
       "alt": {
         "de": "Netzdiagramm mit sechs Achsen (Hören und Lesen je global, detailliert, selektiv): eine Schülerin gegen Klasse, Schule und Land",
         "en": "Radar chart with six axes (listening and reading, each global, detailed, selective): one student against class, school and state"
@@ -377,10 +390,10 @@ export const ORIGINALE = {
   "personen-tabelle": [
     {
       "rueckmeldung": "zepf-ma3",
-      "adresse": "https://zepf-rptu.github.io/TBA3/ma/#class",
+      "adresse": "https://zepf-rptu.github.io/TBA3/ma/#group",
       "datei": "/beispiele/bilder/originale/personen-tabelle.jpg",
       "breite": 1200,
-      "hoehe": 641,
+      "hoehe": 639,
       "alt": {
         "de": "Klassentabelle der Mathematik-Rückmeldung mit einer Zeile je Schüler:in: Richtig-Anzahl, Verteilungsbalken und Kompetenzstufe",
         "en": "Class table of the mathematics report with one row per student: number correct, distribution bar and competence level"
@@ -555,7 +568,7 @@ export const ORIGINALE = {
     },
     {
       "rueckmeldung": "zepf-sl",
-      "adresse": "https://zepf-rptu.github.io/TBA3/sl/#welcome",
+      "adresse": "https://zepf-rptu.github.io/TBA3/sl/#matrix",
       "datei": "/beispiele/bilder/originale/vergleichsebenen-2.jpg",
       "breite": 1200,
       "hoehe": 773,
@@ -582,10 +595,10 @@ export const ORIGINALE = {
       "adresse": "https://zepf-rptu.github.io/TBA3/sl/#longitudinal",
       "datei": "/beispiele/bilder/originale/verlauf-ueber-messzeitpunkte-2.jpg",
       "breite": 1200,
-      "hoehe": 773,
+      "hoehe": 772,
       "alt": {
-        "de": "Linien über die Jahre 2022 bis 2026: Anteil der Schüler:innen je Bewertungsstufe der Unterrichtsqualität",
-        "en": "Lines across the years 2022 to 2026: share of students per rating band of teaching quality"
+        "de": "Anteile der Kompetenzstufen über die Jahrgänge als Linien — ein Vergleich aufeinanderfolgender Jahrgänge, keine wiederholte Messung derselben Gruppe",
+        "en": "Shares of the competence levels across year groups as lines — a comparison of successive year groups, not repeated measurement of the same group"
       }
     }
   ],

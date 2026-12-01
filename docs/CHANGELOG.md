@@ -25,6 +25,7 @@ Request.
 ### Changed
 - Katalog nach der Erhebung vom 1.12.2026: zepf auf TBA3 1.0, neue Zuordnungen bei kompetenztest.de, Technikangabe indibit; Klassenbericht Mathematik mit Homogenität statt Streubereich je Merkmal.
 - Erhebung der Demos neu (`docs/erhebung/rueckmeldungen.json`), Übersichtsbilder der zepf-Rückmeldungen nach TBA3 1.0.
+- Originale der zepf-Rückmeldungen nach TBA3 1.0 neu aufgenommen (15 Rezepte umgestellt, neu: Aufgabenring); `tools/originale-aufnehmen.mjs` braucht kein ImageMagick mehr (verkleinert sonst im Browser) und kann überlagernde Kopfzeilen ausblenden (`verstecke`).
 
 ### Fixed
 - `.gitattributes` erzwingt LF in Repository und Checkout; 14 mit CRLF eingecheckte Dateien auf LF umgestellt.

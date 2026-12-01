@@ -14,20 +14,20 @@
         "warte": 2000
       }
     ],
-    "auswahl": ".summary-row-card:has(#sl-summary-row-deutsch-rs)",
+    "auswahl": "#sl-summary-container .summary-row-card >> nth=0",
     "alt": {
       "de": "Abweichung der Klassen vom Schulwert in Prozentpunkten, ein Balken je Klasse um eine Nulllinie, für Deutsch Rechtschreibung",
       "en": "Deviation of classes from the school value in percentage points, one bar per class around a zero line, for German spelling"
     },
-    "notiz": "Ansicht Überblick (#summary), erste Zeile „Deutsch: Rechtschreibung“: Schulwert 78 % links, Landesschnitt und Klassen 8a–8c als Abweichung."
+    "notiz": "Ansicht Überblick (#summary), erste Zeile „Deutsch: Orthografie“: Schulwert links, Landesschnitt und Lerngruppen als Abweichung, gefärbt nach günstig/ungünstig, mit Kennzahl-Menü oben. Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "arbeitsstand",
     "rueckmeldung": "zepf-ma3",
-    "adresse": "https://zepf-rptu.github.io/TBA3/ma/#class",
+    "adresse": "https://zepf-rptu.github.io/TBA3/ma/#group",
     "schritte": [
       {
-        "warteAuf": "#ma-class-table-container .tabulator-row"
+        "warteAuf": "#ma-group-table .tabulator-row"
       },
       {
         "klick": ".header-module-subtitle"
@@ -36,15 +36,18 @@
         "klick": "[aria-label='Notizen öffnen']"
       },
       {
+        "warteAuf": ".notes-drawer-editor"
+      },
+      {
         "warte": 1200
       }
     ],
-    "auswahl": ".notes-drawer.visible",
+    "auswahl": ".notes-drawer",
     "alt": {
       "de": "Notizen-Schublade mit Seitenreitern, Formatierungsleiste und Knopf zum Verknüpfen mit einem Modul",
       "en": "Notes drawer with page tabs, formatting bar and a button to link a module"
     },
-    "notiz": "Klasse-Ansicht, Knopf „Notizen öffnen“; im frischen Browser leer (Notizen liegen im localStorage)."
+    "notiz": "Lerngruppe-Ansicht (#group), Knopf „Notizen öffnen“; im frischen Browser leer (Notizen liegen im localStorage). Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "aufgabenbrowser",
@@ -80,6 +83,28 @@
       "en": "“Support materials” page: pointer to the task browser with preview image and a “To the task browser” button"
     },
     "notiz": "Im Lernstand-Barometer nur eine Einstiegsseite; der Knopf führt extern zu aufgabenbrowser.de (dort Anmeldung). Der eigentliche Browser ist nicht Teil der Demo."
+  },
+  {
+    "baustein": "aufgabenring",
+    "rueckmeldung": "zepf-ma3",
+    "adresse": "https://zepf-rptu.github.io/TBA3/ma/#overview",
+    "schritte": [
+      {
+        "warteAuf": ".overview-item-ring-chart-container svg"
+      },
+      {
+        "klick": ".header-module-subtitle"
+      },
+      {
+        "warte": 2000
+      }
+    ],
+    "auswahl": ".overview-item-ring-chart-container",
+    "alt": {
+      "de": "Ein Ring je Leitidee, jedes Segment eine Teilaufgabe, die Füllung die Lösungsquote der Lerngruppe; in der Mitte die Lösungsquote des Rings",
+      "en": "One ring per key idea, each segment a sub-item, the fill the learning group’s solution rate; the ring’s solution rate in the centre"
+    },
+    "notiz": "Ansicht Übersicht, Karte „Aufgabenringe“ (itemRing), gruppierbar nach Leitidee, allgemeiner Kompetenz oder Anforderungsbereich. Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "aufgabenvorschau",
@@ -134,10 +159,10 @@
         "klick": ".header-module-subtitle"
       },
       {
-        "klick": ".tabulator-row:nth-child(1) .item-preview-trigger"
+        "klick": ".tabulator-row .item-preview-trigger"
       },
       {
-        "warteAuf": ".item-preview-overlay.visible .item-preview-overlay-content"
+        "warteAuf": ".item-preview-overlay-content"
       },
       {
         "warte": 1200
@@ -148,7 +173,7 @@
       "de": "Überlagerungsfenster zur Aufgabe 1.0 „Drei_Ziffern“ mit Domäne und Niveau; Aufgabentext, Bild und Audio sind noch Platzhalter",
       "en": "Overlay for item 1.0 “Drei_Ziffern” with domain and level; item text, image and audio are still placeholders"
     },
-    "notiz": "Ansicht Aufgaben, Augen-Symbol der ersten Zeile. Die Demo zeigt ausdrücklich nur einen Platzhalter statt der Aufgabe."
+    "notiz": "Ansicht Aufgaben, Augen-Symbol der ersten Zeile. Die Demo zeigt ausdrücklich nur einen Platzhalter statt der Aufgabe. Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "auszeichnungen",
@@ -213,10 +238,10 @@
   {
     "baustein": "automatische-hinweise",
     "rueckmeldung": "zepf-sl",
-    "adresse": "https://zepf-rptu.github.io/TBA3/sl/#overview",
+    "adresse": "https://zepf-rptu.github.io/TBA3/sl/#details",
     "schritte": [
       {
-        "warteAuf": ".overview-kasten-card li, .overview-kasten-card p"
+        "warteAuf": "#sl-details-container-subject-kasten .info-box-block-item"
       },
       {
         "klick": ".header-module-subtitle"
@@ -225,13 +250,13 @@
         "warte": 1500
       }
     ],
-    "auswahl": ".overview-kasten-card",
+    "auswahl": "#sl-details-container-subject-kasten",
     "zusatz": true,
     "alt": {
       "de": "Hinweiskasten mit drei Reitern und einem aus den Daten erzeugten Satz zum Anteil ab Kompetenzstufe III",
       "en": "Notice box with three tabs and a sentence generated from the data on the share at level III and above"
     },
-    "notiz": "Ansicht Übersicht, Karte „Hinweise“ (Reiter Allgemein/Lob/Warnung). Reichhaltiger ist der Kasten im Selbstwirksamkeit-Detailfenster."
+    "notiz": "Ansicht Details (#details, früher Übersicht), Karte „Hinweise“ mit Reitern Allgemein/Lob/Alarm; Sätze aus Vorlagen mit Platzhaltern (info-boxes.json). Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "bericht-ausgeben",
@@ -379,19 +404,19 @@
   {
     "baustein": "erklaertexte",
     "rueckmeldung": "zepf-ma3",
-    "adresse": "https://zepf-rptu.github.io/TBA3/ma/#class",
+    "adresse": "https://zepf-rptu.github.io/TBA3/ma/#group",
     "schritte": [
       {
-        "warteAuf": "#ma-class-table-container .tabulator-row"
+        "warteAuf": "#ma-group-table .tabulator-row"
       },
       {
         "klick": ".header-module-subtitle"
       },
       {
-        "klick": "[aria-label='Rundgang starten']"
+        "klick": "[aria-label='Rundgang']"
       },
       {
-        "warteAuf": ".tutorial-tour-overlay.is-ready .tutorial-tour-card"
+        "warteAuf": ".tutorial-tour-card"
       },
       {
         "warte": 1000
@@ -403,7 +428,7 @@
       "de": "Erste Karte des Rundgangs in der Klassenansicht: erklärt die Kompetenzstufenverteilung und wie man sie liest",
       "en": "First card of the class view tour: explains the competence-level distribution and how to read it"
     },
-    "notiz": "Klasse-Ansicht, Knopf „Rundgang starten“; nur die Tourkarte, ohne hervorgehobenes Modul."
+    "notiz": "Lerngruppe-Ansicht (#group), Knopf „Rundgang“; nur die Tourkarte. Die Schritte entstehen aus den Glossareinträgen (docs/tutorial-tour-system.md). Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "erwartung-gegen-ergebnis",
@@ -446,7 +471,7 @@
     "adresse": "https://zepf-rptu.github.io/TBA3/ma/#overview",
     "schritte": [
       {
-        "warteAuf": "#ma-overview-ksDistribution svg"
+        "warteAuf": "#ma-overview-competenceLevelDistribution svg"
       },
       {
         "klick": ".header-module-subtitle"
@@ -455,16 +480,16 @@
         "warte": 1000
       },
       {
-        "klick": ".overview-ks-chart-container [data-header-action-button='batch-select']"
+        "klick": ".overview-competence-level-chart-container [data-header-action-button='batch-select']"
       },
       {
-        "klick": ".overview-task-ring-chart-container [data-header-action-button='batch-select']"
+        "klick": ".overview-item-ring-chart-container [data-header-action-button='batch-select']"
       },
       {
-        "klick": "[data-batch-export-action='export']"
+        "text": "Bericht öffnen"
       },
       {
-        "warteAuf": "#ma-report-container"
+        "warteAuf": "#ma-report-container .report-pages"
       },
       {
         "warte": 2500
@@ -476,7 +501,7 @@
       "de": "Berichtsansicht mit zwei vorgemerkten Modulen auf einer Seitenvorschau und dem Knopf „Als PDF exportieren“",
       "en": "Report view with two marked modules on a page preview and the “export as PDF” button"
     },
-    "notiz": "Auf Übersicht zwei Module per Kästchen-Symbol vorgemerkt, dann „Bericht öffnen“; obere 700 px der Berichtsansicht."
+    "notiz": "Auf Übersicht zwei Karten vorgemerkt („Diese Karte für den Bericht vormerken“), dann „Bericht öffnen“ in der Leiste „Berichtsauswahl“; obere 700 px der Berichtsansicht. Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "filterleiste",
@@ -526,33 +551,30 @@
   {
     "baustein": "fragebogenskalen",
     "rueckmeldung": "zepf-sl",
-    "adresse": "https://zepf-rptu.github.io/TBA3/sl/#overview",
+    "adresse": "https://zepf-rptu.github.io/TBA3/sl/#details",
     "schritte": [
       {
-        "warteAuf": "#overview-module-preview-0 svg"
+        "warteAuf": "#sl-details-container-subject-preview-0 svg"
       },
       {
         "klick": ".header-module-subtitle"
       },
       {
-        "klick": "#overview-module-preview-0"
+        "text": "Selbstwirksamkeit"
       },
       {
-        "warteAuf": ".sl-detail-overlay.visible .overlay-panel--main svg"
-      },
-      {
-        "klick": ".sl-detail-overlay-kasten"
+        "warteAuf": ".sl-detail-overlay-charts svg"
       },
       {
         "warte": 2000
       }
     ],
-    "auswahl": ".sl-detail-overlay .overlay-panel--main",
+    "auswahl": ".sl-detail-overlay-charts",
     "alt": {
       "de": "Gestapelte Balken der Selbstwirksamkeit je Klasse und Schule in vier Bewertungsstufen",
       "en": "Stacked bars of self-efficacy per class and for the school in four rating bands"
     },
-    "notiz": "Ansicht Übersicht, Vorschaukarte „Selbstwirksamkeit“ öffnet ein Detailfenster; Ausschnitt ist dessen Hauptdiagramm mit Klassen- und Bewertungslegende."
+    "notiz": "Ansicht Details (#details), Vorschaukarte „Selbstwirksamkeit“ öffnet ein Detailfenster; Ausschnitt ist dessen Diagrammbereich mit Legende. Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "gefuehrter-ablauf",
@@ -591,25 +613,25 @@
     "adresse": "https://zepf-rptu.github.io/TBA3/ma/#help",
     "schritte": [
       {
-        "warteAuf": ".help-section-glossary .help-item"
+        "warteAuf": "#ma-help-container .help-item"
       },
       {
         "klick": ".header-module-subtitle"
       },
       {
-        "klick": ".help-item[data-id='KS'] .help-item-header"
+        "klick": ".help-item[data-id='kompetenzstufe'] .help-item-header"
       },
       {
         "warte": 800
       }
     ],
-    "auswahl": ".help-section-glossary",
+    "auswahl": "section.help-section:has(#helpGlossaryTitle)",
     "hoehe": 640,
     "alt": {
       "de": "Glossar mit Suchfeld und aufklappbaren Begriffen, der erste Eintrag „Kompetenzstufe (primar)“ geöffnet",
       "en": "Glossary with a search field and expandable terms, the first entry “competence level (primary)” opened"
     },
-    "notiz": "Ansicht Hilfe, Abschnitt „Glossar“; obere 640 px, ein Eintrag aufgeklappt."
+    "notiz": "Ansicht Hilfe, Abschnitt „Glossar“ mit Suche; obere 640 px, „Kompetenzstufe“ aufgeklappt. Die Texte stehen als Daten unter /gemeinsam/glossar-zepf.js. Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "gruppen-gegenueberstellung",
@@ -626,12 +648,12 @@
         "warte": 2000
       }
     ],
-    "auswahl": ".comparison-chart-card",
+    "auswahl": "#sl-comparison-container .sl-charts-row-card--chart",
     "alt": {
       "de": "Gespiegelte Kompetenzstufenverteilung: Mädchen links, Jungen rechts der Mittelachse, wie eine Bevölkerungspyramide",
       "en": "Mirrored competence-level distribution: girls left, boys right of the central axis, like a population pyramid"
     },
-    "notiz": "Ansicht Vergleich, Karte „Gegenüberstellung ausgewählter Gruppen“ mit Auswahlleiste (Fach, Ebene, Kategorie, Gruppe 1/2); Standard Geschlecht, Deutsch Rechtschreibung."
+    "notiz": "Ansicht Gruppenvergleich, Karte mit Auswahlleiste (Fach, Ebene, Kategorie, Gruppe 1/2); Standard weiblich/männlich. Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "kennzahl-mit-vergleich",
@@ -689,7 +711,7 @@
     "adresse": "https://zepf-rptu.github.io/TBA3/ma/#overview",
     "schritte": [
       {
-        "warteAuf": "#ma-overview-ksDistribution svg"
+        "warteAuf": "#ma-overview-competenceLevelDistribution svg"
       },
       {
         "klick": ".header-module-subtitle"
@@ -698,13 +720,13 @@
         "warte": 2000
       }
     ],
-    "auswahl": ".overview-ks-chart-container",
+    "auswahl": ".overview-competence-level-chart-container",
     "zusatz": true,
     "alt": {
       "de": "Gestapelte Säulen der Kompetenzstufen I bis V für Klasse 3a, Schulschnitt und Landesschnitt",
       "en": "Stacked columns of competence levels I to V for class 3a, school average and state average"
     },
-    "notiz": "Ansicht Übersicht, Karte „Kompetenzstufenverteilung im Vergleich“."
+    "notiz": "Ansicht Übersicht, Karte „Kompetenzstufenverteilung“; Vergleichswerte per ⌀ abschaltbar, liegend/stehend umschaltbar. Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "kontextmerkmal-ring",
@@ -805,7 +827,7 @@
     "adresse": "https://zepf-rptu.github.io/TBA3/en/#student",
     "schritte": [
       {
-        "warteAuf": "#student-spider-styleSpider svg"
+        "warteAuf": "#student-spider-svg svg"
       },
       {
         "klick": ".header-module-subtitle"
@@ -814,20 +836,20 @@
         "warte": 2000
       }
     ],
-    "auswahl": ".chart-section:has(#student-spider-styleSpider)",
+    "auswahl": "#en-student-container #student-spider",
     "alt": {
       "de": "Netzdiagramm mit sechs Achsen (Hören und Lesen je global, detailliert, selektiv): eine Schülerin gegen Klasse, Schule und Land",
       "en": "Radar chart with six axes (listening and reading, each global, detailed, selective): one student against class, school and state"
     },
-    "notiz": "Ansicht Schüler:in, Karte „Individuelle Lösungsquoten nach Stilen“ (styleSpiderChart), erste Person der Liste."
+    "notiz": "Ansicht Schüler:in, Netzdiagramm der Hör- und Lesestile (global, detailliert, selektiv), erste Person der Liste. Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "personen-tabelle",
     "rueckmeldung": "zepf-ma3",
-    "adresse": "https://zepf-rptu.github.io/TBA3/ma/#class",
+    "adresse": "https://zepf-rptu.github.io/TBA3/ma/#group",
     "schritte": [
       {
-        "warteAuf": "#ma-class-table-container .tabulator-row"
+        "warteAuf": "#ma-group-table .tabulator-row"
       },
       {
         "klick": ".header-module-subtitle"
@@ -836,13 +858,13 @@
         "warte": 1500
       }
     ],
-    "auswahl": "#ma-class-table-container",
+    "auswahl": "#ma-group-table",
     "hoehe": 640,
     "alt": {
       "de": "Klassentabelle der Mathematik-Rückmeldung mit einer Zeile je Schüler:in: Richtig-Anzahl, Verteilungsbalken und Kompetenzstufe",
       "en": "Class table of the mathematics report with one row per student: number correct, distribution bar and competence level"
     },
-    "notiz": "Ansicht Klasse, Karte „Klassenübersicht“ (Tabulator) mit Filterknöpfen Stärkste/Schwächste 5 und Schwellenwert; obere 640 px."
+    "notiz": "Ansicht Lerngruppe (#group), Tabelle mit Filterknöpfen Stärkste/Schwächste 5 und „Knapp an der Stufengrenze“; obere 640 px. Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "positionsskala-mit-zonen",
@@ -1225,10 +1247,10 @@
   {
     "baustein": "vergleichsebenen",
     "rueckmeldung": "zepf-sl",
-    "adresse": "https://zepf-rptu.github.io/TBA3/sl/#welcome",
+    "adresse": "https://zepf-rptu.github.io/TBA3/sl/#matrix",
     "schritte": [
       {
-        "warteAuf": "#sl-welcome-chart-svg svg"
+        "warteAuf": "#sl-matrix-chart svg"
       },
       {
         "klick": ".header-module-subtitle"
@@ -1237,13 +1259,13 @@
         "warte": 2000
       }
     ],
-    "auswahl": ".welcome-chart-card",
+    "auswahl": "#sl-matrix-container .sl-charts-row-card--chart",
     "zusatz": true,
     "alt": {
       "de": "Kompetenzstufenverteilung je Fach nebeneinander für Land, Schule und die Klassen 8a bis 8d, mit Legende",
       "en": "Competence-level distribution per subject side by side for state, school and classes 8a to 8d, with legend"
     },
-    "notiz": "Ansicht Willkommen (alternativ), Karte „Kompetenzstufenverteilung über alle Klassen und Fächer“; L/S/Klassen als Ebenen, Diagramm scrollt horizontal (letztes Fach angeschnitten)."
+    "notiz": "Ansicht „Gesamtbild (alt)“ (#matrix, früher Willkommen alternativ): Kompetenzstufenverteilung je Fach für Land, Schule und Lerngruppen. Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "verlauf-ueber-messzeitpunkte",
@@ -1273,22 +1295,25 @@
     "adresse": "https://zepf-rptu.github.io/TBA3/sl/#longitudinal",
     "schritte": [
       {
-        "warteAuf": "#sl-long-teaching-quality svg"
+        "warteAuf": "#sl-long-competence-level-distribution svg"
       },
       {
         "klick": ".header-module-subtitle"
       },
       {
-        "warte": 2000
+        "verstecke": "#sl-shared-header"
+      },
+      {
+        "warte": 2500
       }
     ],
-    "auswahl": ".longitudinal-chart-card:has(#sl-long-teaching-quality)",
+    "auswahl": "#sl-long-competence-level-distribution",
     "zusatz": true,
     "alt": {
-      "de": "Linien über die Jahre 2022 bis 2026: Anteil der Schüler:innen je Bewertungsstufe der Unterrichtsqualität",
-      "en": "Lines across the years 2022 to 2026: share of students per rating band of teaching quality"
+      "de": "Anteile der Kompetenzstufen über die Jahrgänge als Linien — ein Vergleich aufeinanderfolgender Jahrgänge, keine wiederholte Messung derselben Gruppe",
+      "en": "Shares of the competence levels across year groups as lines — a comparison of successive year groups, not repeated measurement of the same group"
     },
-    "notiz": "Ansicht Entwicklung, erste Karte „Unterrichtsqualität“ (Punkte & Linien). Die Karte „Kompetenzverteilung“ liegt weiter unten und wird beim Scrollen von der klebenden Kopfzeile verdeckt, daher diese. Kein Band, keine Vergleichslinie."
+    "notiz": "Ansicht Entwicklung, Karte „Kompetenzverteilung“ (TBA3 1.0: Linien oder gestapelte Flächen je Jahrgang). Die klebende Kopfzeile wird vor der Aufnahme ausgeblendet. Umgestellt auf TBA3 1.0 (Erhebung 1.12.2026)."
   },
   {
     "baustein": "zeugnissaetze",
