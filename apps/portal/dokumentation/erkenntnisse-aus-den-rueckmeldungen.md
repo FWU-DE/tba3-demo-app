@@ -203,6 +203,14 @@ Jeder Baustein, den dieser Abgleich neu aufgenommen hat, hat jetzt ein Element. 
 Empfehlungen nicht Teil der Schnittstelle sind; der Baustein rechnet nur den
 Fortschritt und meldet, was abgehakt wurde.
 
+Auch die acht älteren Einträge der Schicht Element ohne Element haben seither
+eines: Materialanbindung, Auszeichnungen, Einzelbericht, Geführter Ablauf,
+Gebietskarte, Fragebogenskalen, Aufgabenbrowser und Aufgabenvorschau. Wo die
+Daten nicht aus der Schnittstelle kommen (Ortsangaben, Fragebögen,
+Aufgabeninhalte) oder aus einem Entwurf (`/materials`), sagt das Element es
+sichtbar. Ohne Element bleiben nur die Rahmenbausteine, weil sie Eigenschaften
+der ganzen Anwendung sind.
+
 ## Quellen und Lizenzen
 
 | Einrichtung | Quelle | Lizenz |

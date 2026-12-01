@@ -178,7 +178,7 @@ Je Bereich eine Karte mit Ring, Kennzahl und aufklappbarem Detail. Die Zusammenf
 Schulen und Gebiete auf einer Karte, gekoppelt mit Tabelle und Suche. Für die Schulaufsicht ist die Lage im Bezirk selbst ein Merkmal — in einer Liste ist sie unsichtbar.
 
 - Daten: Schulen einer Ebene mit Ortsangabe
-- Web Component: noch keine — als Text oder eigenes HTML bauen
+- Web Component: `<tba3-gebietskarte>`
 - In: Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
 
 #### Lösungsquote nach Merkmal
@@ -270,7 +270,7 @@ Lernende nach Förderniveau gebündelt, von Hand nachjustierbar. Der Übergabepu
 Von einem Befund zu passendem Fördermaterial, ohne die Anwendung zu verlassen. Der Schritt, an dem sich entscheidet, ob eine Rückmeldung etwas verändert oder nur beschreibt.
 
 - Daten: Merkmal oder Fördergruppe als Suchanfrage
-- Web Component: noch keine — als Text oder eigenes HTML bauen
+- Web Component: `<tba3-materialanbindung>`
 - In: Messwiederholung Deutsch, Klasse 3; Klassenrückmeldung; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8; Schulleitung
 
 #### Lernpfade aus Aufgabenempfehlungen
@@ -286,7 +286,7 @@ Die Lehrkraft stellt aus empfohlenen Aufgaben Lernpfade zusammen, die Schüler:i
 Aufgaben suchen, ansehen, sammeln und zuweisen — die Aufgabe selbst statt nur ihrer Kennung. Erst damit lässt sich prüfen, ob eine auffällige Lösungshäufigkeit am Können oder an der Aufgabe lag.
 
 - Daten: Aufgabenkatalog mit Inhalt
-- Web Component: noch keine — als Text oder eigenes HTML bauen
+- Web Component: `<tba3-aufgabenbrowser>`
 - In: Lernstand-Barometer Deutsch, Klasse 8; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
 
 #### Einzelbericht
@@ -294,7 +294,7 @@ Aufgaben suchen, ansehen, sammeln und zuweisen — die Aufgabe selbst statt nur 
 Die Rückmeldung einer einzelnen Person: Was konnte ich schon, wo liegt der nächste Schritt — ohne Rangliste und ohne Note. Dieselben Daten wie die Gruppensicht, eine andere Verantwortung.
 
 - Daten: Ergebnisse einer Schüler:in
-- Web Component: noch keine — als Text oder eigenes HTML bauen
+- Web Component: `<tba3-einzelbericht>`
 - In: Messwiederholung Deutsch, Klasse 3; Lernstand-Barometer Deutsch, Klasse 8; Kompetenzstand Mathematik: Schülerbericht, Klasse 8; Klassenrückmeldung; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
 
 #### Geführter Ablauf
@@ -302,7 +302,7 @@ Die Rückmeldung einer einzelnen Person: Was konnte ich schon, wo liegt der näc
 Der Bericht als nummerierte Schrittfolge statt als Dashboard. Wer nicht täglich mit Testdaten umgeht, bekommt eine Reihenfolge — beim Kompetenzstand Mathematik sind es sieben Schritte.
 
 - Daten: Dieselben Daten, nur in fester Reihenfolge
-- Web Component: noch keine — als Text oder eigenes HTML bauen
+- Web Component: `<tba3-gefuehrter-ablauf>`
 - In: Kompetenzstand Mathematik: Schülerbericht, Klasse 8; Kompetenzstand Mathematik: Klassenbericht, Klasse 8
 
 #### Automatische Hinweise
@@ -318,7 +318,7 @@ Aus Verteilung, Vergleich und Entwicklung erzeugte Sätze, abhängig von den ges
 Regelbasierte Hervorhebungen — „deutlich über dem Bezirksdurchschnitt", „übertrifft strukturell vergleichbare Schulen". Wirkt nur, solange die Regel offenliegt; sonst ist es eine Rangliste mit freundlichem Namen.
 
 - Daten: Vergleichswerte plus eine offengelegte Regel
-- Web Component: noch keine — als Text oder eigenes HTML bauen
+- Web Component: `<tba3-auszeichnungen>`
 - In: Lernstand-Barometer Deutsch, Klasse 8; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
 
 #### Fragebogenskalen neben dem Testergebnis
@@ -326,7 +326,7 @@ Regelbasierte Hervorhebungen — „deutlich über dem Bezirksdurchschnitt", „
 Selbstwirksamkeit und Unterrichtsqualität aus dem Begleitfragebogen, je Klasse als Boxplot oder gestapelter Balken und im Verlauf. Stellt neben das Testergebnis, wie die Klasse ihren Unterricht und sich selbst sieht.
 
 - Daten: Fragebogendaten — nicht Teil der Schnittstelle
-- Web Component: noch keine — als Text oder eigenes HTML bauen
+- Web Component: `<tba3-fragebogenskalen>`
 - In: Schulleitung
 
 #### Standard-Erreichung
@@ -358,7 +358,7 @@ Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwis
 Die Aufgabe selbst in einem Überlagerungsfenster, aus der Tabelle heraus geöffnet. Ohne sie ist eine auffällige Lösungshäufigkeit eine Zahl, über die sich nicht entscheiden lässt, ob sie am Können lag oder an der Aufgabe.
 
 - Daten: Aufgabeninhalt, nicht nur Kennung und Statistik
-- Web Component: noch keine — als Text oder eigenes HTML bauen
+- Web Component: `<tba3-aufgabenvorschau>`
 - In: Lernstand-Barometer Deutsch, Klasse 8; Mathematik, Klasse 3; Englisch, Klasse 8
 
 ### Rahmen

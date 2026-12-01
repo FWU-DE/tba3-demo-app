@@ -201,6 +201,68 @@ export const TEXTE = {
   'lernpfade.erledigt': { de: 'erledigt', en: 'done' },
   'lernpfade.abhaken': { de: '{schritt} als erledigt markieren', en: 'Mark {schritt} as done' },
 
+  // ── Daten von außen ─────────────────────────────────────────────────────
+  'material.aussen': { de: 'Material aus dem Entwurf der Materialschnittstelle (/materials); die Auswahl ist ein Vorschlag, keine Auswertung.', en: 'Material from the draft material API (/materials); the selection is a suggestion, not an analysis.' },
+  'karte.aussen': { de: 'Die Ortsangaben kommen von außen; die TBA3-Schnittstelle enthält keine Geodaten.', en: 'Locations are supplied from outside; the TBA3 API contains no geodata.' },
+  'fragebogen.aussen': { de: 'Fragebogendaten kommen von außen; sie sind nicht Teil der TBA3-Schnittstelle.', en: 'Questionnaire data are supplied from outside; they are not part of the TBA3 API.' },
+  'browser.aussen': { de: 'Aufgabeninhalte kommen von außen; die TBA3-Schnittstelle liefert nur Kennung und Statistik.', en: 'Item content is supplied from outside; the TBA3 API only provides identifier and statistics.' },
+  'vorschau.aussen': { de: 'Aufgabeninhalt von außen; die TBA3-Schnittstelle liefert nur Kennung und Statistik.', en: 'Item content supplied from outside; the TBA3 API only provides identifier and statistics.' },
+
+  // ── Materialanbindung ───────────────────────────────────────────────────
+  'material.leer': { de: 'Kein passendes Material gefunden', en: 'No fitting material found' },
+  'material.passt': { de: 'passt zu: {gruende}', en: 'matches: {gruende}' },
+  'material.grund.fach': { de: 'Fach', en: 'subject' },
+  'material.grund.stufe': { de: 'Stufe', en: 'level' },
+  'material.grund.bereich': { de: 'Bereich', en: 'area' },
+  'material.weitere': { de: '{anzahl} weitere passende Materialien', en: '{anzahl} more fitting materials' },
+
+  // ── Auszeichnungen ──────────────────────────────────────────────────────
+  'auszeichnung.regel': { de: 'Regel', en: 'Rule' },
+  'auszeichnung.stand': { de: '{erfuellt} von {geprueft} Regeln erfüllt', en: '{erfuellt} of {geprueft} rules met' },
+
+  // ── Einzelbericht ───────────────────────────────────────────────────────
+  'einzel.titel': { de: 'Rückmeldung für {name}', en: 'Report for {name}' },
+  'einzel.titel-ohne': { de: 'Deine Rückmeldung', en: 'Your report' },
+  'einzel.grundsatz': { de: 'Was schon gelingt und was als Nächstes kommt — ohne Rangliste und ohne Note.', en: 'What already works and what comes next — no ranking, no mark.' },
+  'einzel.stufe': { de: 'Stufe {stufe}', en: 'Level {stufe}' },
+  'einzel.stufe-von': { de: 'Stufe {stufe} von {letzte}', en: 'Level {stufe} of {letzte}' },
+  'einzel.ohne-stufe': { de: 'keine Stufe', en: 'no level' },
+  'einzel.naechster': { de: 'Nächster Schritt', en: 'Next step' },
+  'einzel.leer': { de: 'Keine Ergebnisse', en: 'No results' },
+
+  // ── Geführter Ablauf ────────────────────────────────────────────────────
+  'ablauf.leer': { de: 'Keine Schritte', en: 'No steps' },
+  'ablauf.schritte': { de: 'Schritte', en: 'Steps' },
+  'ablauf.schritt': { de: 'Schritt {nr} von {gesamt}: {titel}', en: 'Step {nr} of {gesamt}: {titel}' },
+  'ablauf.zurueck': { de: 'Zurück', en: 'Back' },
+  'ablauf.weiter': { de: 'Weiter', en: 'Next' },
+
+  // ── Gebietskarte ────────────────────────────────────────────────────────
+  'karte.leer': { de: 'Keine Schulen mit Ortsangabe', en: 'No schools with a location' },
+  'karte.suche': { de: 'Schule suchen', en: 'Search school' },
+  'karte.aria': { de: 'Lage der Schulen', en: 'Location of the schools' },
+  'karte.legende': { de: 'Farbe: {kennzahl}, hell niedrig, dunkel hoch (in Dritteln der Spanne)', en: 'Colour: {kennzahl}, light low, dark high (in thirds of the range)' },
+  'karte.ohne-ort': { de: '{anzahl} Schulen ohne Ortsangabe fehlen auf der Karte', en: '{anzahl} schools without a location are missing from the map' },
+
+  // ── Fragebogenskalen ────────────────────────────────────────────────────
+  'fragebogen.leer': { de: 'Keine Fragebogendaten', en: 'No questionnaire data' },
+  'fragebogen.aria': { de: 'Verteilung der Antworten: {skala}', en: 'Distribution of answers: {skala}' },
+  'fragebogen.box': { de: '{gruppe}: Median {median}, mittlere Hälfte {q1} bis {q3}', en: '{gruppe}: median {median}, middle half {q1} to {q3}' },
+
+  // ── Aufgabenbrowser und -vorschau ───────────────────────────────────────
+  'browser.leer': { de: 'Keine Aufgaben', en: 'No items' },
+  'browser.suche': { de: 'Aufgaben durchsuchen', en: 'Search items' },
+  'browser.stufe': { de: 'Stufe', en: 'Level' },
+  'browser.alle-stufen': { de: 'Alle Stufen', en: 'All levels' },
+  'browser.ansehen': { de: 'Ansehen', en: 'View' },
+  'browser.sammeln': { de: 'Sammeln', en: 'Collect' },
+  'browser.gesammelt': { de: 'Gesammelt', en: 'Collected' },
+  'browser.geloest': { de: '{anteil} gelöst', en: '{anteil} solved' },
+  'browser.stand': { de: '{sichtbar} von {gesamt} Aufgaben, {gesammelt} gesammelt', en: '{sichtbar} of {gesamt} items, {gesammelt} collected' },
+  'vorschau.schliessen': { de: 'Schließen', en: 'Close' },
+  'vorschau.geloest': { de: 'gelöst', en: 'solved' },
+  'tabelle.median': { de: 'Median', en: 'Median' },
+
   // ── Als Tabelle anzeigen ────────────────────────────────────────────────
   'tabelle.zeigen': { de: 'Als Tabelle anzeigen', en: 'Show as table' },
   'tabelle.diagramm': { de: 'Als Diagramm anzeigen', en: 'Show as chart' },
@@ -378,6 +440,14 @@ export const TITEL_EN = {
   hinweise: 'Hints following disclosed rules',
   'teilgruppen-tabelle': 'Table of subgroups',
   lernpfade: 'Learning paths from item recommendations',
+  'materialanbindung': 'Material link-up',
+  'auszeichnungen': 'Awards following disclosed rules',
+  'einzelbericht': 'Individual report',
+  'gefuehrter-ablauf': 'Guided sequence',
+  'gebietskarte': 'Area map',
+  'fragebogenskalen': 'Questionnaire scales next to the test result',
+  'aufgabenbrowser': 'Item browser',
+  'aufgabenvorschau': 'Item preview',
 };
 
 /** Endpunkte, die kein Pfad sind, sondern ein Satz — nur die brauchen eine Übersetzung. */
@@ -387,6 +457,14 @@ export const ENDPUNKT_EN = {
   glossar: 'none — kept independent of data',
   hinweise: 'key figures from /competence-levels or /aggregations, rules supplied from outside',
   lernpfade: 'item catalogue and recommendations, not part of the API',
+  'materialanbindung': '/materials (draft), query from subject, level and area',
+  'auszeichnungen': 'key figures from /aggregations or /competence-levels, rules supplied from outside',
+  'einzelbericht': '/groups/{id}/items per student, levels from /competence-levels',
+  'gefuehrter-ablauf': 'no data of its own, arranges other blocks into steps',
+  'gebietskarte': 'values per school from the API, locations supplied from outside (not in the API)',
+  'fragebogenskalen': 'questionnaire data supplied from outside (not part of the API)',
+  'aufgabenbrowser': 'item catalogue with content supplied from outside, solution frequency from /items',
+  'aufgabenvorschau': 'item content supplied from outside, solution frequency from /items',
 };
 
 /** Platzhalter füllen: `{n}` → werte.n. Ein unbekannter bleibt sichtbar stehen. */

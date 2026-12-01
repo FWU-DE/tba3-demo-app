@@ -340,6 +340,75 @@ export const DEMODATEN = [
         ] },
       ],
     },
+    materialanbindung: {
+      titel: text('Fördermaterial zum Befund', 'Support material for the finding'),
+      befund: text('6 Kinder der 3b auf Stufe I im Leseverstehen', '6 children of 3b at level I in reading'),
+      anfrage: { fach: 'Deutsch', stufe: 'I', bereich: 'Lesen' },
+      materialien: [
+        { id: 'm1', titel: text('Lesespur: Der verlorene Schlüssel', 'Reading trail: the lost key'), art: text('Arbeitsblatt', 'Worksheet'), fach: 'Deutsch', stufen: ['I', 'II'], bereiche: ['Lesen'] },
+        { id: 'm2', titel: text('Hörspiel mit Fragen', 'Radio play with questions'), art: text('Audio', 'Audio'), fach: 'Deutsch', stufen: ['I'], bereiche: ['Zuhören'] },
+        { id: 'm3', titel: text('Rechenstrategien sichern', 'Securing calculation strategies'), art: text('Übung', 'Exercise'), fach: 'Mathematik', stufen: ['I', 'II'], bereiche: ['Zahl'] },
+        { id: 'm4', titel: text('Brüche mit Bildern', 'Fractions with pictures'), art: text('Video', 'Video'), fach: 'Mathematik', stufen: ['II', 'III'], bereiche: ['Zahl'] },
+      ],
+    },
+    auszeichnungen: {
+      titel: text('Was besonders gelungen ist', 'What went particularly well'),
+      kennzahlen: { regel: 64, schule: 58, optimal: 18 },
+      regeln: [
+        { id: 'regel', kennzahl: 'regel', bezug: 'schule', vergleich: '>=', wert: 5, text: text('{abstand} Prozentpunkte mehr ab Regelstandard als die Schule', '{abstand} percentage points more at or above the regular standard than the school') },
+        { id: 'optimal', kennzahl: 'optimal', vergleich: '>=', wert: 15, text: text('{optimal} % erreichen den Optimalstandard', '{optimal} % reach the optimal standard') },
+      ],
+    },
+    einzelbericht: {
+      name: 'Anna',
+      bereiche: [
+        { id: 'le', label: text('Lesen', 'Reading'), stufe: 'III', gekonnt: [text('Informationen im Text finden', 'Finding information in a text')], naechsterSchritt: text('Aus mehreren Stellen einen Schluss ziehen', 'Drawing a conclusion from several passages') },
+        { id: 'zh', label: text('Zuhören', 'Listening'), stufe: 'II', gekonnt: [text('Einzelheiten aus einem Hörtext wiedergeben', 'Recalling details from a listening text')], naechsterSchritt: text('Den Kern einer Geschichte nacherzählen', 'Retelling the core of a story') },
+      ],
+    },
+    'gefuehrter-ablauf': {
+      titel: text('Der Bericht in Schritten', 'The report in steps'),
+      schritte: [
+        { id: 'ueberblick', titel: text('Überblick', 'Overview'), text: text('Wo steht die Lerngruppe insgesamt?', 'Where does the group stand overall?') },
+        { id: 'stufen', titel: text('Kompetenzstufen', 'Competence levels'), text: text('Wie verteilen sich die Kinder auf die Stufen?', 'How are the children spread across the levels?') },
+        { id: 'aufgaben', titel: text('Auffällige Aufgaben', 'Striking items'), text: text('Welche Aufgaben fielen leichter oder schwerer als erwartet?', 'Which items were easier or harder than expected?') },
+        { id: 'foerdern', titel: text('Fördern', 'Support'), text: text('Wer braucht was als Nächstes?', 'Who needs what next?') },
+      ],
+    },
+    gebietskarte: {
+      titel: text('Schulen im Bezirk', 'Schools in the district'),
+      kennzahl: text('Mindeststandard erreicht (%)', 'Minimum standard reached (%)'),
+      schulen: [
+        { id: 'gs1', name: 'Grundschule am Park', lat: 52.552, lon: 13.401, wert: 85 },
+        { id: 'gs2', name: 'Grundschule Süd', lat: 52.448, lon: 13.382, wert: 69 },
+        { id: 'gs3', name: 'Lindenschule', lat: 52.511, lon: 13.455, wert: 77 },
+        { id: 'gs4', name: 'Schule am See', lat: 52.493, lon: 13.322, wert: 61 },
+        { id: 'gs5', name: 'Grundschule Mitte', lat: 52.520, lon: 13.405, wert: 72 },
+      ],
+    },
+    fragebogenskalen: {
+      titel: text('Begleitfragebogen (Beispielwerte)', 'Accompanying questionnaire (sample values)'),
+      antworten: { min: 1, max: 4, unten: text('trifft nicht zu', 'does not apply'), oben: text('trifft zu', 'applies') },
+      skalen: [{ id: 'sw', label: text('Selbstwirksamkeit', 'Self-efficacy') }, { id: 'uq', label: text('Unterrichtsqualität', 'Teaching quality') }],
+      gruppen: [
+        { id: '3a', label: '3a', werte: { sw: { min: 1.6, q1: 2.6, median: 3.1, q3: 3.5, max: 4 }, uq: { min: 2, q1: 2.9, median: 3.3, q3: 3.7, max: 4 } } },
+        { id: '3b', label: '3b', werte: { sw: { min: 1.2, q1: 2.2, median: 2.7, q3: 3.2, max: 3.9 }, uq: { min: 1.8, q1: 2.7, median: 3.1, q3: 3.5, max: 4 } } },
+      ],
+    },
+    aufgabenbrowser: {
+      titel: text('Aufgaben der Erhebung', 'Items of the assessment'),
+      aufgaben: [
+        { id: 'LE-026', titel: 'Geheimsache', stufe: 'II', bereich: text('Lesen', 'Reading'), loesungshaeufigkeit: 41, text: text('Lies den Brief von Tim und kreuze an.', 'Read Tim’s letter and tick the answer.') },
+        { id: 'LE-027', titel: 'Ausflug', stufe: 'IV', bereich: text('Lesen', 'Reading'), loesungshaeufigkeit: 88 },
+        { id: 'ZH-011', titel: 'Das kranke Kaninchen', stufe: 'I', bereich: text('Zuhören', 'Listening'), loesungshaeufigkeit: 72 },
+        { id: 'ZH-014', titel: 'Am Bahnhof', stufe: 'III', bereich: text('Zuhören', 'Listening'), loesungshaeufigkeit: 55 },
+      ],
+    },
+    aufgabenvorschau: {
+      offen: true,
+      eingebettet: true,
+      aufgabe: { id: 'LE-026', titel: 'Geheimsache', text: text('Lies den Brief von Tim. Was will Tim seiner Freundin sagen? Kreuze an.', 'Read Tim’s letter. What does Tim want to tell his friend? Tick the answer.'), stufe: 'II', loesungshaeufigkeit: 41, erwartet: 63 },
+    },
     hinweise: {
       titel: text('Hinweise zur 3b', 'Hints on 3b'),
       kennzahlen: { unterMindest: 41, schuleUnterMindest: 17, abRegel: 41, zuhoerenUnter: 50 },
@@ -693,6 +762,75 @@ export const DEMODATEN = [
           { id: 'b', titel: 'Hundejahre', art: text('Aufgabe', 'Item') },
         ] },
       ],
+    },
+    materialanbindung: {
+      titel: text('Fördermaterial zum Befund', 'Support material for the finding'),
+      befund: text('9 Jugendliche der 8b auf Stufe I in Zahl', '9 students of 8b at level I in number'),
+      anfrage: { fach: 'Mathematik', stufe: 'I', bereich: 'Zahl' },
+      materialien: [
+        { id: 'm1', titel: text('Lesespur: Der verlorene Schlüssel', 'Reading trail: the lost key'), art: text('Arbeitsblatt', 'Worksheet'), fach: 'Deutsch', stufen: ['I', 'II'], bereiche: ['Lesen'] },
+        { id: 'm2', titel: text('Hörspiel mit Fragen', 'Radio play with questions'), art: text('Audio', 'Audio'), fach: 'Deutsch', stufen: ['I'], bereiche: ['Zuhören'] },
+        { id: 'm3', titel: text('Rechenstrategien sichern', 'Securing calculation strategies'), art: text('Übung', 'Exercise'), fach: 'Mathematik', stufen: ['I', 'II'], bereiche: ['Zahl'] },
+        { id: 'm4', titel: text('Brüche mit Bildern', 'Fractions with pictures'), art: text('Video', 'Video'), fach: 'Mathematik', stufen: ['II', 'III'], bereiche: ['Zahl'] },
+      ],
+    },
+    auszeichnungen: {
+      titel: text('Was besonders gelungen ist', 'What went particularly well'),
+      kennzahlen: { regel: 49, schule: 47, optimal: 16 },
+      regeln: [
+        { id: 'regel', kennzahl: 'regel', bezug: 'schule', vergleich: '>=', wert: 5, text: text('{abstand} Prozentpunkte mehr ab Regelstandard als die Schule', '{abstand} percentage points more at or above the regular standard than the school') },
+        { id: 'optimal', kennzahl: 'optimal', vergleich: '>=', wert: 15, text: text('{optimal} % erreichen den Optimalstandard', '{optimal} % reach the optimal standard') },
+      ],
+    },
+    einzelbericht: {
+      name: 'Code 8b-14',
+      bereiche: [
+        { id: 'zahl', label: text('Zahl', 'Number'), stufe: 'II', gekonnt: [text('Mit natürlichen Zahlen sicher rechnen', 'Calculating confidently with natural numbers')], naechsterSchritt: text('Brüche vergleichen und ordnen', 'Comparing and ordering fractions') },
+        { id: 'raum', label: text('Raum und Form', 'Space and shape'), stufe: 'III', gekonnt: [text('Körper und ihre Netze zuordnen', 'Matching solids and their nets')], naechsterSchritt: text('Flächen zusammengesetzter Figuren berechnen', 'Calculating areas of composite shapes') },
+        { id: 'daten', label: text('Daten und Zufall', 'Data and chance'), stufe: 'IV' },
+      ],
+    },
+    'gefuehrter-ablauf': {
+      titel: text('Der Bericht in Schritten', 'The report in steps'),
+      schritte: [
+        { id: 'ueberblick', titel: text('Überblick', 'Overview'), text: text('Wo steht die Lerngruppe insgesamt?', 'Where does the group stand overall?') },
+        { id: 'stufen', titel: text('Kompetenzstufen', 'Competence levels'), text: text('Wie verteilen sich die Kinder auf die Stufen?', 'How are the children spread across the levels?') },
+        { id: 'aufgaben', titel: text('Auffällige Aufgaben', 'Striking items'), text: text('Welche Aufgaben fielen leichter oder schwerer als erwartet?', 'Which items were easier or harder than expected?') },
+        { id: 'foerdern', titel: text('Fördern', 'Support'), text: text('Wer braucht was als Nächstes?', 'Who needs what next?') },
+      ],
+    },
+    gebietskarte: {
+      titel: text('Schulen im Bezirk', 'Schools in the district'),
+      kennzahl: text('Mindeststandard erreicht (%)', 'Minimum standard reached (%)'),
+      schulen: [
+        { id: 'ss1', name: 'Gesamtschule Nord', lat: 53.58, lon: 10.02, wert: 52 },
+        { id: 'ss2', name: 'Stadtteilschule Ost', lat: 53.56, lon: 10.10, wert: 44 },
+        { id: 'ss3', name: 'Gymnasium am Wall', lat: 53.55, lon: 9.99, wert: 71 },
+        { id: 'ss4', name: 'Stadtteilschule West', lat: 53.57, lon: 9.90, wert: 48 },
+      ],
+    },
+    fragebogenskalen: {
+      titel: text('Begleitfragebogen (Beispielwerte)', 'Accompanying questionnaire (sample values)'),
+      antworten: { min: 1, max: 4, unten: text('trifft nicht zu', 'does not apply'), oben: text('trifft zu', 'applies') },
+      skalen: [{ id: 'sw', label: text('Selbstwirksamkeit', 'Self-efficacy') }, { id: 'uq', label: text('Unterrichtsqualität', 'Teaching quality') }],
+      gruppen: [
+        { id: '8a', label: '8a', werte: { sw: { min: 1.4, q1: 2.3, median: 2.8, q3: 3.2, max: 3.9 }, uq: { min: 1.6, q1: 2.4, median: 2.9, q3: 3.3, max: 3.8 } } },
+        { id: '8b', label: '8b', werte: { sw: { min: 1, q1: 1.9, median: 2.4, q3: 2.9, max: 3.6 }, uq: { min: 1.5, q1: 2.5, median: 3, q3: 3.4, max: 4 } } },
+      ],
+    },
+    aufgabenbrowser: {
+      titel: text('Aufgaben der Erhebung', 'Items of the assessment'),
+      aufgaben: [
+        { id: 'MA-201', titel: 'Drei_Ziffern', stufe: 'II', bereich: text('Zahl', 'Number'), loesungshaeufigkeit: 64 },
+        { id: 'MA-212', titel: 'Hundejahre', stufe: 'II', bereich: text('Zahl', 'Number'), loesungshaeufigkeit: 38 },
+        { id: 'MA-230', titel: 'Würfelnetz', stufe: 'III', bereich: text('Raum und Form', 'Space and shape'), loesungshaeufigkeit: 57 },
+        { id: 'MA-245', titel: 'Umfrage', stufe: 'IV', bereich: text('Daten und Zufall', 'Data and chance'), loesungshaeufigkeit: 33 },
+      ],
+    },
+    aufgabenvorschau: {
+      offen: true,
+      eingebettet: true,
+      aufgabe: { id: 'MA-212', titel: 'Hundejahre', text: text('Ein Hundejahr entspricht etwa sieben Menschenjahren. Wie alt ist ein Hund, der 35 Menschenjahre alt wäre?', 'One dog year equals about seven human years. How old is a dog that would be 35 in human years?'), stufe: 'II', loesungshaeufigkeit: 38, erwartet: 61 },
     },
     hinweise: {
       titel: text('Hinweise zur 8b', 'Hints on 8b'),

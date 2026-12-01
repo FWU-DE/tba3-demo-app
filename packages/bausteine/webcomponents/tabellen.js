@@ -135,6 +135,19 @@ export const TABELLEN = {
       zeilen: (Array.isArray(z.stufen) ? z.stufen : []).map((s) => [text(s), anteil(z.links, s), anteil(z.rechts, s)]),
     };
   },
+  fragebogenskalen: (z, t) => {
+    const gruppen = liste(z.gruppen);
+    const zeilen = [];
+    for (const s of liste(z.skalen)) {
+      for (const g of gruppen) {
+        const k = g.werte?.[s.id];
+        if (!k || zahl(k.median) === null) continue;
+        const komma = (w) => (zahl(w) === null ? '–' : String(w).replace('.', ','));
+        zeilen.push([text(s.label), text(g.label), komma(k.median), komma(k.q1), komma(k.q3)]);
+      }
+    }
+    return { kopf: [t('tabelle.bereich'), t('tabelle.gruppe'), t('tabelle.median'), 'Q1', 'Q3'], zeilen };
+  },
   netzdiagramm: (z, t) => {
     const reihen = liste(z.reihen);
     return {

@@ -194,7 +194,7 @@ One card per area, with a ring, a key figure and a detail that opens up. The sum
 
 Schools and areas on a map, coupled with a table and a search. For school supervision, the location within the district is itself a characteristic — in a list it is invisible.
 
-*Data:* Schools of a level with location data · *Library:* none yet · *Named by:* ISQ Berlin
+*Data:* Schools of a level with location data · *Library:* `<tba3-gebietskarte>` · *Named by:* ISQ Berlin
 
 ### Solution rate by characteristic
 
@@ -300,7 +300,7 @@ Learners bundled by support level, adjustable by hand. The hand-over point outwa
 
 From a finding to fitting support material without leaving the application. The step that decides whether a report changes anything or merely describes.
 
-*Data:* A characteristic or support group as a query · *Library:* none yet · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
+*Data:* A characteristic or support group as a query · *Library:* `<tba3-materialanbindung>` · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
 
 ![March 2026 measurement point with the “flight training” support material opened for the text/eagle group: reading tandem, reading pass, sorting text sections, reading pilot, reader’s theatre and more](/beispiele/bilder/originale/materialanbindung.jpg "Original: kompetenztest.de (FSU Jena), Repeated measurement, German, grade 3")
 
@@ -314,7 +314,7 @@ The teacher assembles learning paths from recommended items, which students work
 
 Search, view, collect and assign items — the item itself rather than only its identifier. Only then can one check whether a striking solution frequency was about ability or about the item.
 
-*Data:* An item catalogue with content · *Library:* none yet · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin
+*Data:* An item catalogue with content · *Library:* `<tba3-aufgabenbrowser>` · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin
 
 ![“Support materials” page: pointer to the task browser with preview image and a “To the task browser” button](/beispiele/bilder/originale/aufgabenbrowser.jpg "Original: kompetenztest.de (FSU Jena), Learning status barometer, German, grade 8")
 
@@ -322,7 +322,7 @@ Search, view, collect and assign items — the item itself rather than only its 
 
 One person’s own report: what I could already do, where the next step lies — no ranking, no mark. The same data as the group view, a different responsibility.
 
-*Data:* One student’s results · *Library:* none yet · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin
+*Data:* One student’s results · *Library:* `<tba3-einzelbericht>` · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin
 
 ![Student report, step “What we noticed”: bar of 60 % solved correctly against 40 % incorrectly and a personal interpretation](/beispiele/bilder/originale/einzelbericht.jpg "Original: kompetenztest.de (FSU Jena), Competence status, mathematics: student report, grade 8")
 
@@ -330,7 +330,7 @@ One person’s own report: what I could already do, where the next step lies —
 
 The report as a numbered sequence rather than a dashboard. Whoever does not handle test data daily is given an order — in the mathematics report it is seven steps.
 
-*Data:* The same data, only in a fixed order · *Library:* none yet · *Named by:* kompetenztest.de (FSU Jena)
+*Data:* The same data, only in a fixed order · *Library:* `<tba3-gefuehrter-ablauf>` · *Named by:* kompetenztest.de (FSU Jena)
 
 ![Footer of the class report with back and next buttons and seven dots for the steps, the second active](/beispiele/bilder/originale/gefuehrter-ablauf.jpg "Original: kompetenztest.de (FSU Jena), Competence status, mathematics: class report, grade 8")
 
@@ -346,7 +346,7 @@ Sentences generated from distribution, comparison and development, depending on 
 
 Rule-based highlights — “clearly above the district average”, “outperforms structurally comparable schools”. It works only as long as the rule is visible; otherwise it is a ranking with a friendly name.
 
-*Data:* Comparison values plus a disclosed rule · *Library:* none yet · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin
+*Data:* Comparison values plus a disclosed rule · *Library:* `<tba3-auszeichnungen>` · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin
 
 ![Subject department view: per item and class a coloured cell “Excellent”, “Good”, “Okay”, “Not good” relative to the fair comparison value](/beispiele/bilder/originale/auszeichnungen.jpg "Original: kompetenztest.de (FSU Jena), Learning status barometer, German, grade 8")
 
@@ -354,7 +354,7 @@ Rule-based highlights — “clearly above the district average”, “outperfor
 
 Self-efficacy and teaching quality from the accompanying questionnaire, per class as a box plot or stacked bar and over time. Puts how the class sees its teaching and itself next to the test result.
 
-*Data:* Questionnaire data — not part of the API · *Library:* none yet · *Found at:* zepf (RPTU)
+*Data:* Questionnaire data — not part of the API · *Library:* `<tba3-fragebogenskalen>` · *Found at:* zepf (RPTU)
 
 ![Stacked bars of self-efficacy per class and for the school in four rating bands](/beispiele/bilder/originale/fragebogenskalen.jpg "Original: zepf (RPTU), School leadership")
 
@@ -392,7 +392,7 @@ What the student thinks she can do, next to what the test measures. The gap betw
 
 The item itself in an overlay, opened from the table. Without it a striking solution frequency is a number about which one cannot decide whether it was about ability or about the item.
 
-*Data:* Item content, not only identifier and statistics · *Library:* none yet · *Found at:* kompetenztest.de (FSU Jena), zepf (RPTU)
+*Data:* Item content, not only identifier and statistics · *Library:* `<tba3-aufgabenvorschau>` · *Found at:* kompetenztest.de (FSU Jena), zepf (RPTU)
 
 ![Expanded item 1.1 “PE lesson”: class mean and fair comparison value, correct solution, item characteristics and preview images of stimulus and item](/beispiele/bilder/originale/aufgabenvorschau.jpg "Original: kompetenztest.de (FSU Jena), Learning status barometer, German, grade 8")
 
@@ -494,8 +494,8 @@ quarter of what was built.
 Distribution across competence levels, Solution frequency per item, Progress across measurement points, Table per person, Comparison levels, Strengths and development needs, Support groups, Material link-up, Individual report, Automatic insights, Explanatory texts. This is the reliable core of a
 report — anyone building a new one starts here.
 
-**What is not yet a building block in `@tba3/bausteine`** (17 entries):
-Area map, Material link-up, Item browser, Individual report, Guided sequence, Awards, Questionnaire scales next to the test result, Role views, Filter bar, Working state, Export the report, Explanatory texts, Bilingualism, Accessibility, Item preview, Names versus codes, Export with a selection. Some of these are not
+**What is not yet a building block in `@tba3/bausteine`** (9 entries):
+Role views, Filter bar, Working state, Export the report, Explanatory texts, Bilingualism, Accessibility, Names versus codes, Export with a selection. Some of these are not
 visualisations but frames, and do not belong in a visualisation library either.
 The rest is a list of open work.
 

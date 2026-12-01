@@ -94,6 +94,14 @@ Test fehl.
 | `<tba3-gruppen-pyramide>` | Zwei Lerngruppen gespiegelt, je Kompetenzstufe | `/groups/{id}/competence-levels` | `stufe-gewaehlt` |
 | `<tba3-netzdiagramm>` | Profil einer Person über Teilbereiche oder Leitideen | `/groups/{id}/items?type=students` | `reihe-gewaehlt` |
 | `<tba3-lernpfade>` | Lernpfade aus empfohlenen Aufgaben mit Fortschritt; in der Schülersicht Schritte abhaken | Aufgabenkatalog und Empfehlungen, nicht Teil der Schnittstelle | `schritt-erledigt`, `pfad-gewaehlt` |
+| `<tba3-materialanbindung>` | Vom Befund zu passendem Fördermaterial, geordnet nach Fach, Stufe und Bereich; mit Hinweis auf den Entwurf | `/materials` (Entwurf) | `material-gewaehlt` |
+| `<tba3-auszeichnungen>` | Abzeichen nur nach offengelegter Regel, mit Regel und Zahl der geprüften Regeln | Kennzahlen aus `/aggregations` oder `/competence-levels` | `auszeichnung-gewaehlt` |
+| `<tba3-einzelbericht>` | Rückmeldung einer Person: Stufe je Bereich, was schon gelingt, nächster Schritt; ohne Rangliste und Note | `/groups/{id}/items` je Schüler:in | `bereich-gewaehlt` |
+| `<tba3-gefuehrter-ablauf>` | Der Bericht als nummerierte Schritte mit Zurück und Weiter; Inhalt je Schritt als Slot | keine eigenen Daten | `schritt-gewechselt` |
+| `<tba3-gebietskarte>` | Schulen als Punkte nach ihrer Lage, gefärbt nach Wert, mit Liste und Suche; ohne Kartenkacheln | Werte je Schule aus der Schnittstelle, Ortsangaben von außen | `schule-gewaehlt` |
+| `<tba3-fragebogenskalen>` | Boxplots je Skala und Gruppe auf der Antwortskala | Fragebogendaten von außen, nicht Teil der Schnittstelle | `skala-gewaehlt` |
+| `<tba3-aufgabenbrowser>` | Aufgaben suchen, nach Stufe filtern, ansehen und sammeln | Aufgabenkatalog von außen, Lösungshäufigkeit aus `/items` | `aufgabe-gewaehlt`, `sammlung-geaendert` |
+| `<tba3-aufgabenvorschau>` | Die Aufgabe selbst im Überlagerungsfenster (oder eingebettet), mit Lösungshäufigkeit und Erwartung | Aufgabeninhalt von außen, Zahlen aus `/items` | `geschlossen` |
 | `<tba3-hinweise>` | Hinweise aus Regeln über Kennzahlen, mit Priorität, Zahlen im Satz, Impuls und sichtbarer Regel | Kennzahlen aus `/competence-levels` oder `/aggregations` | `hinweis-gewaehlt` |
 | `<tba3-teilgruppen-tabelle>` | Schulen oder Klassen als sortierbare Tabelle, übergeordnete Ebenen fest oben, Kennzahl-Menü, Abstand zum Vergleich | `/schools/{id}/competence-levels?type=group` | `gruppe-gewaehlt`, `sortiert`, `kennzahl-gewaehlt` |
 | `<tba3-aufgabenring>` | Ein Ring je Leitidee, ein Segment je Teilaufgabe, gefärbt nach Abstand zur Erwartung; auffällige Teilaufgaben darunter | `/groups/{id}/items` | `aufgabe-gewaehlt`, `ring-gewaehlt` |

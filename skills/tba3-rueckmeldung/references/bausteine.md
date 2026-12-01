@@ -920,3 +920,240 @@ Beispiel:
   ]
 }
 ```
+
+## `<tba3-materialanbindung>` — Materialanbindung
+
+- Daten aus: `/materials (Entwurf), Anfrage aus Fach, Stufe und Bereich`
+- Ereignisse: `material-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "befund": "",
+  "anfrage": {},
+  "materialien": [],
+  "hoechstens": 6
+}
+```
+
+Beispiel (Listen gekürzt — `materialien`: 3 von 4):
+
+```json
+{
+  "titel": "Fördermaterial zum Befund",
+  "befund": "6 Kinder der 3b auf Stufe I im Leseverstehen",
+  "anfrage": {"fach":"Deutsch","stufe":"I","bereich":"Lesen"},
+  "materialien": [
+    {"id":"m1","titel":"Lesespur: Der verlorene Schlüssel","art":"Arbeitsblatt","fach":"Deutsch","stufen":["I","II"],"bereiche":["Lesen"]},
+    {"id":"m2","titel":"Hörspiel mit Fragen","art":"Audio","fach":"Deutsch","stufen":["I"],"bereiche":["Zuhören"]},
+    {"id":"m3","titel":"Rechenstrategien sichern","art":"Übung","fach":"Mathematik","stufen":["I","II"],"bereiche":["Zahl"]}
+  ]
+}
+```
+
+## `<tba3-auszeichnungen>` — Auszeichnungen nach offengelegter Regel
+
+- Daten aus: `Kennzahlen aus /aggregations oder /competence-levels, Regeln von außen`
+- Ereignisse: `auszeichnung-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "kennzahlen": {},
+  "regeln": []
+}
+```
+
+Beispiel:
+
+```json
+{
+  "titel": "Was besonders gelungen ist",
+  "kennzahlen": {"regel":64,"schule":58,"optimal":18},
+  "regeln": [
+    {"id":"regel","kennzahl":"regel","bezug":"schule","vergleich":">=","wert":5,"text":"{abstand} Prozentpunkte mehr ab Regelstandard als die Schule"},
+    {"id":"optimal","kennzahl":"optimal","vergleich":">=","wert":15,"text":"{optimal} % erreichen den Optimalstandard"}
+  ]
+}
+```
+
+## `<tba3-einzelbericht>` — Einzelbericht
+
+- Daten aus: `/groups/{id}/items je Schüler:in, Stufen aus /competence-levels`
+- Ereignisse: `bereich-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "name": "",
+  "stufen": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+  ],
+  "bereiche": []
+}
+```
+
+Beispiel:
+
+```json
+{
+  "name": "Anna",
+  "bereiche": [
+    {"id":"le","label":"Lesen","stufe":"III","gekonnt":["Informationen im Text finden"],"naechsterSchritt":"Aus mehreren Stellen einen Schluss ziehen"},
+    {"id":"zh","label":"Zuhören","stufe":"II","gekonnt":["Einzelheiten aus einem Hörtext wiedergeben"],"naechsterSchritt":"Den Kern einer Geschichte nacherzählen"}
+  ]
+}
+```
+
+## `<tba3-gefuehrter-ablauf>` — Geführter Ablauf
+
+- Daten aus: `keine eigenen Daten, ordnet andere Bausteine in Schritte`
+- Ereignisse: `schritt-gewechselt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "schritte": [],
+  "aktiv": 0
+}
+```
+
+Beispiel (Listen gekürzt — `schritte`: 3 von 4):
+
+```json
+{
+  "titel": "Der Bericht in Schritten",
+  "schritte": [
+    {"id":"ueberblick","titel":"Überblick","text":"Wo steht die Lerngruppe insgesamt?"},
+    {"id":"stufen","titel":"Kompetenzstufen","text":"Wie verteilen sich die Kinder auf die Stufen?"},
+    {"id":"aufgaben","titel":"Auffällige Aufgaben","text":"Welche Aufgaben fielen leichter oder schwerer als erwartet?"}
+  ]
+}
+```
+
+## `<tba3-gebietskarte>` — Gebietskarte
+
+- Daten aus: `Werte je Schule aus /schools/{id}/…, Ortsangaben von außen (nicht in der Schnittstelle)`
+- Ereignisse: `schule-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "schulen": [],
+  "kennzahl": "",
+  "richtung": "hoeher-besser"
+}
+```
+
+Beispiel (Listen gekürzt — `schulen`: 3 von 5):
+
+```json
+{
+  "titel": "Schulen im Bezirk",
+  "kennzahl": "Mindeststandard erreicht (%)",
+  "schulen": [
+    {"id":"gs1","name":"Grundschule am Park","lat":52.552,"lon":13.401,"wert":85},
+    {"id":"gs2","name":"Grundschule Süd","lat":52.448,"lon":13.382,"wert":69},
+    {"id":"gs3","name":"Lindenschule","lat":52.511,"lon":13.455,"wert":77}
+  ]
+}
+```
+
+## `<tba3-fragebogenskalen>` — Fragebogenskalen neben dem Testergebnis
+
+- Daten aus: `Fragebogendaten von außen (nicht Teil der Schnittstelle)`
+- Ereignisse: `skala-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "antworten": {"min":1,"max":4,"unten":"","oben":""},
+  "skalen": [],
+  "gruppen": []
+}
+```
+
+Beispiel:
+
+```json
+{
+  "titel": "Begleitfragebogen (Beispielwerte)",
+  "antworten": {"min":1,"max":4,"unten":"trifft nicht zu","oben":"trifft zu"},
+  "skalen": [
+    {"id":"sw","label":"Selbstwirksamkeit"},
+    {"id":"uq","label":"Unterrichtsqualität"}
+  ],
+  "gruppen": [
+    {"id":"3a","label":"3a","werte":{"sw":{"min":1.6,"q1":2.6,"median":3.1,"q3":3.5,"max":4},"uq":{"min":2,"q1":2.9,"median":3.3,"q3":3.7,"max":4}}},
+    {"id":"3b","label":"3b","werte":{"sw":{"min":1.2,"q1":2.2,"median":2.7,"q3":3.2,"max":3.9},"uq":{"min":1.8,"q1":2.7,"median":3.1,"q3":3.5,"max":4}}}
+  ]
+}
+```
+
+## `<tba3-aufgabenbrowser>` — Aufgabenbrowser
+
+- Daten aus: `Aufgabenkatalog mit Inhalt von außen, Lösungshäufigkeit aus /items`
+- Ereignisse: `aufgabe-gewaehlt`, `sammlung-geaendert`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "aufgaben": [],
+  "sammlung": []
+}
+```
+
+Beispiel (Listen gekürzt — `aufgaben`: 3 von 4):
+
+```json
+{
+  "titel": "Aufgaben der Erhebung",
+  "aufgaben": [
+    {"id":"LE-026","titel":"Geheimsache","stufe":"II","bereich":"Lesen","loesungshaeufigkeit":41,"text":"Lies den Brief von Tim und kreuze an."},
+    {"id":"LE-027","titel":"Ausflug","stufe":"IV","bereich":"Lesen","loesungshaeufigkeit":88},
+    {"id":"ZH-011","titel":"Das kranke Kaninchen","stufe":"I","bereich":"Zuhören","loesungshaeufigkeit":72}
+  ]
+}
+```
+
+## `<tba3-aufgabenvorschau>` — Aufgabenvorschau
+
+- Daten aus: `Aufgabeninhalt von außen, Lösungshäufigkeit aus /items`
+- Ereignisse: `geschlossen`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "aufgabe": null,
+  "offen": false,
+  "eingebettet": false
+}
+```
+
+Beispiel:
+
+```json
+{
+  "offen": true,
+  "eingebettet": true,
+  "aufgabe": {"id":"LE-026","titel":"Geheimsache","text":"Lies den Brief von Tim. Was will Tim seiner Freundin sagen? Kreuze an.","stufe":"II","loesungshaeufigkeit":41,"erwartet":63}
+}
+```

@@ -96,6 +96,14 @@ export const {
   Hinweise,
   TeilgruppenTabelle,
   Lernpfade,
+  Materialanbindung,
+  Auszeichnungen,
+  Einzelbericht,
+  GefuehrterAblauf,
+  Gebietskarte,
+  Fragebogenskalen,
+  Aufgabenbrowser,
+  Aufgabenvorschau,
 } = gebaut;
 
 /** Alle Komponenten, nach Namen. */

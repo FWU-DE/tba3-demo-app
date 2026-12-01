@@ -235,6 +235,53 @@ const DATEN = {
       ] },
     ],
   },
+  materialanbindung: {
+    titel: 'Fördermaterial',
+    befund: '6 Kinder auf Stufe I im Leseverstehen',
+    anfrage: { fach: 'Deutsch', stufe: 'I', bereich: 'Lesen' },
+    materialien: [
+      { id: 'm1', titel: 'Lesespur', fach: 'Deutsch', stufen: ['I', 'II'], bereiche: ['Lesen'], link: 'https://example.org/lesespur' },
+      { id: 'm2', titel: 'Bruchrechnen', fach: 'Mathematik', stufen: ['I'] },
+    ],
+  },
+  auszeichnungen: {
+    titel: 'Besonders gelungen',
+    kennzahlen: { regel: 71, schule: 58 },
+    regeln: [{ id: 'r', kennzahl: 'regel', bezug: 'schule', vergleich: '>=', wert: 10, text: '{abstand} Punkte über der Schule' }],
+  },
+  einzelbericht: {
+    name: 'Anna',
+    bereiche: [{ id: 'le', label: 'Lesen', stufe: 'III', gekonnt: ['Informationen finden'], naechsterSchritt: 'Schlüsse ziehen' }],
+  },
+  'gefuehrter-ablauf': {
+    titel: 'Bericht in Schritten',
+    schritte: [{ id: 'a', titel: 'Überblick', text: 'Wo steht die Klasse?' }, { id: 'b', titel: 'Aufgaben' }],
+  },
+  gebietskarte: {
+    titel: 'Schulen im Bezirk',
+    kennzahl: 'Mindeststandard erreicht',
+    schulen: [
+      { id: 's1', name: 'Grundschule Nord', lat: 52.55, lon: 13.40, wert: 85 },
+      { id: 's2', name: 'Grundschule Süd', lat: 52.45, lon: 13.38, wert: 69 },
+    ],
+  },
+  fragebogenskalen: {
+    titel: 'Begleitfragebogen',
+    skalen: [{ id: 'sw', label: 'Selbstwirksamkeit' }],
+    gruppen: [{ id: '3a', label: '3a', werte: { sw: { min: 1.5, q1: 2.5, median: 3, q3: 3.4, max: 4 } } }],
+  },
+  aufgabenbrowser: {
+    titel: 'Aufgaben',
+    aufgaben: [
+      { id: 'LE-026', titel: 'Geheimsache', stufe: 'II', bereich: 'Lesen', loesungshaeufigkeit: 41 },
+      { id: 'LE-027', titel: 'Ausflug', stufe: 'IV', bereich: 'Lesen', loesungshaeufigkeit: 88 },
+    ],
+  },
+  aufgabenvorschau: {
+    offen: true,
+    eingebettet: true,
+    aufgabe: { id: 'LE-026', titel: 'Geheimsache', text: 'Lies den Text.', stufe: 'II', loesungshaeufigkeit: 41, erwartet: 63 },
+  },
   hinweise: {
     titel: 'Hinweise zur Klasse',
     kennzahlen: { unterMindest: 41, schuleUnterMindest: 17, abRegel: 41 },
