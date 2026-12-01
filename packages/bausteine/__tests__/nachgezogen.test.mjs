@@ -180,3 +180,89 @@ describe('Abweichung je Lerngruppe: Kennzahl-Menü (zepf 1.0)', () => {
     expect(abweichung({ kennzahlen: [null] }).kennzahlen).toEqual([]);
   });
 });
+
+describe('Aufgaben-Heatmap: Färbung nach Aufgabenmerkmal und Sortierung (Klassenbericht Mathematik)', () => {
+  const eingabe = {
+    skala: 'zustand',
+    zeilen: [{ id: 'b', label: 'Ben' }, { id: 'a', label: 'Ada' }],
+    spalten: [{ id: '1', merkmal: 'Zahl' }, { id: '2', merkmal: 'Raum' }],
+    werte: [
+      { zeile: 'b', spalte: '1', wert: 0 }, { zeile: 'b', spalte: '2', wert: 100 },
+      { zeile: 'a', spalte: '1', wert: 100 }, { zeile: 'a', spalte: '2', wert: 100 },
+    ],
+  };
+
+  it('sortiert nach Ergebnis und nach Name, mit neuer Lage', () => {
+    const nachErgebnis = raster({ ...eingabe, sortierung: 'ergebnis' });
+    expect(nachErgebnis.zeilen.map((z) => z.id)).toEqual(['a', 'b']);
+    expect(nachErgebnis.zeilen[0].zellen[0].y).toBeLessThan(nachErgebnis.zeilen[1].zellen[0].y);
+    expect(raster({ ...eingabe, sortierung: 'label' }).zeilen.map((z) => z.label)).toEqual(['Ada', 'Ben']);
+    expect(raster(eingabe).zeilen.map((z) => z.id)).toEqual(['b', 'a']);
+  });
+
+  it('färbt richtige Zellen nach dem Merkmal ihrer Spalte und legt eine Legende an', () => {
+    const g = raster({ ...eingabe, nachMerkmal: true });
+    const ada = g.zeilen.find((z) => z.id === 'a').zellen;
+    expect(ada[0].farbe).not.toBe(ada[1].farbe);
+    expect(g.merkmale.map((m) => m.label)).toEqual(['Zahl', 'Raum']);
+    const ben = g.zeilen.find((z) => z.id === 'b').zellen;
+    expect(ben[0].zustand).toBe('falsch');
+    expect(ben[0].farbe).toContain('farbe-unter');
+  });
+});
+
+describe('Streudiagramm: zwei Lösungsquoten mit Schwellen (zepf, Englisch)', () => {
+  it('legt Lesen waagerecht gegen Hören senkrecht, mit Schwellen auf beiden Achsen', async () => {
+    const { geometrie } = await import('../kern/streudiagramm.js');
+    const g = geometrie({
+      xSkala: 'prozent', xTitel: 'Lesen (%)', yTitel: 'Hören (%)',
+      punkte: [{ id: 'a', name: 'Ada', x: 0, y: 0 }, { id: 'b', name: 'Ben', x: 100, y: 100 }],
+      schwellenX: [{ wert: 50, label: 'B1' }, { wert: null }], schwellenY: [{ wert: 50, label: 'B1' }],
+    });
+    const [a, b] = [g.punkte.find((p) => p.id === 'a'), g.punkte.find((p) => p.id === 'b')];
+    expect(a.x).toBe(g.feld.x);
+    expect(b.x).toBe(g.feld.x + g.feld.breite);
+    expect(g.stufen).toEqual([]);
+    expect(g.xTeilstriche).toHaveLength(5);
+    expect(g.schwellenX).toEqual([{ wert: 50, label: 'B1', x: g.feld.x + g.feld.breite / 2 }]);
+    expect(g.schwellenY).toHaveLength(1);
+  });
+
+  it('bleibt ohne Angabe beim Stufen-Modus', async () => {
+    const { geometrie } = await import('../kern/streudiagramm.js');
+    const g = geometrie({ punkte: [{ id: 'a', x: 3, y: 60 }] });
+    expect(g.xSkala).toBe('stufen');
+    expect(g.stufen).toHaveLength(5);
+    expect(g.schwellenX).toEqual([]);
+  });
+});
+
+describe('Aufgabenring je Leitidee (zepf, Mathematik)', () => {
+  it('zeichnet einen Ring je Leitidee mit einem Segment je Aufgabe und dem Mittel in der Mitte', async () => {
+    const { ringe } = await import('../kern/aufgabenring.js');
+    const g = ringe({
+      ringe: [
+        { id: 'zo', label: 'Zahl', aufgaben: [{ label: '1', wert: 80 }, { label: '2', wert: 70 }, { label: '3', wert: 30 }] },
+        { id: 'leer', label: 'Leer', aufgaben: [] },
+        null,
+      ],
+    });
+    expect(g.ringe).toHaveLength(1);
+    const [zahl] = g.ringe;
+    expect(zahl.segmente).toHaveLength(3);
+    expect(zahl.mittel).toBe(60);
+    expect(zahl.segmente.every((s) => s.pfad.startsWith('M '))).toBe(true);
+    // 30 % liegt mehr als 20 Punkte unter dem Mittel von 60 %.
+    expect(zahl.auffaellig.map((a) => a.label)).toEqual(['3']);
+  });
+
+  it('färbt nach Abstand zur Erwartung und begrenzt die Liste', async () => {
+    const { ringe, ausschlag } = await import('../kern/aufgabenring.js');
+    expect(ausschlag({ wert: 70, erwartet: 50 })).toBe(1);
+    expect(ausschlag({ wert: 70 })).toBeNull();
+    // Mittel 40 %: die acht mit 10 % liegen 30 Punkte darunter, gezeigt werden drei.
+    const viele = Array.from({ length: 12 }, (_, i) => ({ label: String(i), wert: i < 8 ? 10 : 100 }));
+    expect(ringe({ ringe: [{ label: 'X', aufgaben: viele }], hoechstens: 3 }).ringe[0].auffaellig).toHaveLength(3);
+    expect(ringe({}).leer).toBe(true);
+  });
+});

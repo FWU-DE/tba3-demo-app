@@ -136,7 +136,7 @@ Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung
 
 Ein Ring je Leitidee (oder allgemeiner Kompetenz, Anforderungsbereich), jedes Segment eine Teilaufgabe, die Füllung die Lösungsquote der Gruppe gegen den Pilotierungswert. Zeigt in einem Blick, in welchem Bereich die Gruppe hängt — und welche einzelnen Aufgaben darin auffallen.
 
-*Daten:* Aufgaben je Ebene, mit Leitidee und Pilotierungswert · *Bibliothek:* noch keiner · *Gefunden bei:* zepf (RPTU)
+*Daten:* Aufgaben je Ebene, mit Leitidee und Pilotierungswert · *Bibliothek:* `<tba3-aufgabenring>` · *Gefunden bei:* zepf (RPTU)
 
 ### Tabelle je Person
 
@@ -492,8 +492,8 @@ vollständig eine Projektzusammenfassung sein kann. Wer nur die Berichte liest,
 Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Verlauf über Messzeitpunkte, Tabelle je Person, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Einzelbericht, Automatische Hinweise, Erklärtexte. Das ist der belastbare Kern einer
 Rückmeldung — wer eine neue baut, fängt hier an.
 
-**Was noch kein Baustein in `@tba3/bausteine` ist** (21 Einträge):
-Aufgabenring je Leitidee, Gebietskarte, Tabelle der Teilgruppen, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Geführter Ablauf, Automatische Hinweise, Auszeichnungen, Fragebogenskalen neben dem Testergebnis, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit, Aufgabenvorschau, Namen gegen Codes, Export mit Auswahl. Ein Teil davon ist keine
+**Was noch kein Baustein in `@tba3/bausteine` ist** (20 Einträge):
+Gebietskarte, Tabelle der Teilgruppen, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Geführter Ablauf, Automatische Hinweise, Auszeichnungen, Fragebogenskalen neben dem Testergebnis, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit, Aufgabenvorschau, Namen gegen Codes, Export mit Auswahl. Ein Teil davon ist keine
 Visualisierung, sondern ein Rahmen und gehört auch nicht in eine
 Visualisierungsbibliothek. Der Rest ist eine Liste offener Arbeit.
 

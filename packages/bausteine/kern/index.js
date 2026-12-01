@@ -184,5 +184,8 @@ export {
 export { NAME as GRUPPEN_PYRAMIDE, STANDARD as gruppenPyramideStandard, pyramide } from './gruppen-pyramide.js';
 export { NAME as NETZDIAGRAMM, STANDARD as netzdiagrammStandard, netz } from './netzdiagramm.js';
 export {
+  NAME as AUFGABENRING, STANDARD as aufgabenringStandard, bogen as aufgabenringBogen, ringe as aufgabenringe,
+} from './aufgabenring.js';
+export {
   NAME as HOMOGENITAET, STANDARD as homogenitaetStandard, lage as homogenitaetLage, homogenitaet,
 } from './homogenitaet.js';

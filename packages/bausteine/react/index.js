@@ -105,6 +105,7 @@ export const {
   GruppenPyramide,
   Netzdiagramm,
   Homogenitaet,
+  Aufgabenring,
 } = gebaut;
 
 /** Alle Komponenten, nach Namen. */

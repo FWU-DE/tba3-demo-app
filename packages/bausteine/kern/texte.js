@@ -117,6 +117,7 @@ export const TEXTE = {
   'heatmap.falsch': { de: 'falsch', en: 'wrong' },
   'heatmap.unbearbeitet': { de: 'nicht bearbeitet', en: 'not attempted' },
   'heatmap.waehlen': { de: '{zeile} auswählen', en: 'Select {zeile}' },
+  'heatmap.richtig-nach': { de: 'Richtig gelöst, nach Merkmal:', en: 'Solved correctly, by attribute:' },
 
   // ── Kennzahl-Kachel ─────────────────────────────────────────────────────
   'kachel.ohne-wert': { de: 'kein Wert', en: 'no value' },
@@ -193,6 +194,15 @@ export const TEXTE = {
     en: 'A radar chart needs at least three sub-competences.',
   },
   'netz.aria': { de: 'Netzdiagramm', en: 'Radar chart' },
+
+  // ── Aufgabenring je Leitidee ────────────────────────────────────────────
+  'ring.aria': { de: 'Aufgabenringe je Leitidee', en: 'Item rings per key idea' },
+  'ring.leer': { de: 'Keine Aufgaben', en: 'No items' },
+  'ring.aufgabe': { de: '{ring}, Aufgabe {aufgabe}: {wert} %', en: '{ring}, item {aufgabe}: {wert} %' },
+  'ring.erwartet': { de: ' (erwartet {soll} %)', en: ' (expected {soll} %)' },
+  'ring.auffaellig': { de: 'auffällig', en: 'notable' },
+  'ring.liste': { de: 'Auffällige Teilaufgaben', en: 'Notable sub-items' },
+  'ring.zeile': { de: 'Aufgabe {aufgabe}: {wert} %', en: 'Item {aufgabe}: {wert} %' },
 
   // ── Homogenität der Lerngruppe ──────────────────────────────────────────
   'homogenitaet.aria': { de: 'Homogenität der Lerngruppe', en: 'Homogeneity of the learning group' },
@@ -310,6 +320,7 @@ export const TITEL_EN = {
   'gruppen-pyramide': 'Two groups mirrored',
   netzdiagramm: 'Radar chart of sub-competences',
   homogenitaet: 'Homogeneity of the learning group',
+  aufgabenring: 'Item ring per key idea',
 };
 
 /** Endpunkte, die kein Pfad sind, sondern ein Satz — nur die brauchen eine Übersetzung. */

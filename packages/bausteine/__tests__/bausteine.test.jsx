@@ -225,6 +225,13 @@ const DATEN = {
       { id: 'klasse', label: '8a', werte: { zo: 58, gm: 52, rf: 61, ms: 49, dh: 57 } },
     ],
   },
+  aufgabenring: {
+    titel: 'Aufgaben je Leitidee',
+    ringe: [
+      { id: 'zo', label: 'Zahl', aufgaben: [{ id: '1.1', label: '1.1', wert: 82, erwartet: 75 }, { id: '1.2', label: '1.2', wert: 31, erwartet: 60 }, { id: '1.3', label: '1.3', wert: 70, erwartet: 66 }] },
+      { id: 'rf', label: 'Raum und Form', aufgaben: [{ id: '2.1', label: '2.1', wert: 55, erwartet: 58 }, { id: '2.2', label: '2.2', wert: 64 }] },
+    ],
+  },
   homogenitaet: {
     titel: 'Wie unterschiedlich sind die Ergebnisse?',
     gruppen: [

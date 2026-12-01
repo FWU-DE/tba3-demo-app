@@ -111,6 +111,16 @@ function aufbauen(wurzel, zustand, el, t) {
     ]),
   );
 
+  const merkmalLegende = g.merkmale.length
+    ? h('div', { class: 'skala' }, [
+        h('span', { text: t('heatmap.richtig-nach') }),
+        ...g.merkmale.map((mk) => h('span', { class: 'verlauf' }, [
+          h('i', { style: `background:${mk.farbe};width:14px;height:14px;border-radius:3px` }),
+          h('span', { text: ` ${mk.label}` }),
+        ])),
+      ])
+    : null;
+
   const skala = g.skala === 'zustand' ? h('div', { class: 'skala' }, ZUSTAENDE.map((z) =>
     h('span', { class: 'verlauf' }, [
       h('i', { style: `background:${zustandFarbe(z)};width:14px;height:14px;border-radius:3px` }),
@@ -139,6 +149,8 @@ function aufbauen(wurzel, zustand, el, t) {
     ]),
     skala,
   );
+  // Element.append schriebe ein null als Text „null“ hinein.
+  if (merkmalLegende) wurzel.append(merkmalLegende);
 }
 
 export const BAUPLAN = {

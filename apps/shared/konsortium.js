@@ -727,13 +727,9 @@ export const BAUSTEINE = [
       en: 'One ring per key idea (or general competence, requirement area), each segment one sub-item, the fill the group’s solution rate against the pilot value. Shows at a glance in which area the group struggles — and which single items stand out in it.',
     },
     daten: { de: 'Aufgaben je Ebene, mit Leitidee und Pilotierungswert', en: 'Items per level, with key idea and pilot value' },
-    element: null,
+    element: 'aufgabenring',
     quelle: null,
     reiter: null,
-    offen: {
-      de: 'Noch kein Baustein: die Gruppierung nach Leitidee steht in den Aufgabenparametern (competences), ein Ring je Gruppe wäre aus /items baubar. Vorbild: zepf, packages/modules/src/ma/modules/charts/itemRing (MIT), Erhebung 1.12.2026.',
-      en: 'No building block yet: the grouping by key idea is in the item parameters (competences), one ring per group could be built from /items. Model: zepf, packages/modules/src/ma/modules/charts/itemRing (MIT), survey of 1 Dec 2026.',
-    },
     beleg: 'artefakt',
   },
   {

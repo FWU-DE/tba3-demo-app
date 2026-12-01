@@ -225,6 +225,14 @@ export const NUR_BAUSTEIN = [
     },
   },
   {
+    baustein: 'aufgabenring',
+    anzeige: { de: 'Aufgabenring je Leitidee', en: 'Item ring per key idea' },
+    grund: {
+      de: 'Aufgaben gruppiert nach Leitidee als Ringe — die Schau ordnet Aufgaben als Tabelle. Aus der Mathematik-Rückmeldung des zepf, TBA3 1.0 (Erhebung 1.12.2026).',
+      en: 'Items grouped by key idea as rings — the catalogue lists items as a table. From the zepf mathematics report, TBA3 1.0 (survey of 1 Dec 2026).',
+    },
+  },
+  {
     baustein: 'homogenitaet',
     anzeige: { de: 'Homogenität der Lerngruppe', en: 'Homogeneity of the learning group' },
     grund: {

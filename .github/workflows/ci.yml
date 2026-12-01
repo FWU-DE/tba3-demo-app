@@ -68,6 +68,7 @@ jobs:
           pruefe /gemeinsam/konsortium.js 200
           pruefe /gemeinsam/originale.js 200
           pruefe /gemeinsam/konsortium.json 200
+          pruefe /gemeinsam/glossar-zepf.js 200
           pruefe /sitemap.xml 200
           pruefe /robots.txt 200
           pruefe /llms.txt 200
@@ -76,6 +77,7 @@ jobs:
           pruefe /skill/tba3-rueckmeldung/SKILL.md 200
           pruefe /skill/tba3-rueckmeldung/references/bausteine.md 200
           pruefe /skill/tba3-rueckmeldung/references/katalog.md 200
+          pruefe /skill/tba3-rueckmeldung/references/glossar.md 200
           pruefe /groups/3a-deutsch/competence-levels 200
           pruefe /materials 200
           pruefe /groups/gibtsnicht/items 404

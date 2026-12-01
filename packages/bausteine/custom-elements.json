@@ -1197,6 +1197,33 @@
               },
               "default": "null",
               "description": "Waagerechte Marke, etwa der Klassenmittelwert."
+            },
+            {
+              "kind": "field",
+              "name": "xSkala",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"stufen\"",
+              "description": "'stufen' (Kompetenzstufe waagerecht) oder 'prozent' (zweite Lösungsquote waagerecht)."
+            },
+            {
+              "kind": "field",
+              "name": "schwellenX",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ wert, label? }] — senkrechte Schwellen auf der X-Achse (nur bei 'prozent'), etwa GER-Niveaus."
+            },
+            {
+              "kind": "field",
+              "name": "schwellenY",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ wert, label? }] — waagerechte Schwellen auf der Y-Achse."
             }
           ],
           "events": [
@@ -1243,6 +1270,10 @@
             {
               "name": "--tba3-farbe-text-gedaempft",
               "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-text-invers",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
             },
             {
               "name": "--tba3-farbe-marke",
@@ -1727,6 +1758,24 @@
               },
               "default": "[]",
               "description": "Ids der ausgewählten Zeilen."
+            },
+            {
+              "kind": "field",
+              "name": "sortierung",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "null",
+              "description": "Reihenfolge der Zeilen: null (wie geliefert), 'ergebnis' (beste zuerst: meiste richtige bzw. höchster Mittelwert) oder 'label' (alphabetisch) — wie die Sortierung der Antwortmatrix im Klassenbericht Mathematik."
+            },
+            {
+              "kind": "field",
+              "name": "nachMerkmal",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Antwortmatrix: richtige Zellen nach dem Merkmal ihrer Spalte färben (`spalten[].merkmal`, etwa Kompetenzstufe, Leitidee oder Anforderungsbereich)."
             }
           ],
           "events": [
@@ -1775,6 +1824,46 @@
             {
               "name": "--tba3-farbe-fokus",
               "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-stufe-1",
+              "description": "Vorgabe hell: #cf3f3f, dunkel: #f07070"
+            },
+            {
+              "name": "--tba3-stufe-2",
+              "description": "Vorgabe hell: #e8833a, dunkel: #f0a15e"
+            },
+            {
+              "name": "--tba3-stufe-3",
+              "description": "Vorgabe hell: #d9b23a, dunkel: #e8c65e"
+            },
+            {
+              "name": "--tba3-stufe-4",
+              "description": "Vorgabe hell: #4a9e5c, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-stufe-5",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #4da86a"
+            },
+            {
+              "name": "--tba3-stufe-1-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-2-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-3-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-4-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-stufe-5-text",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
             },
             {
               "name": "--tba3-farbe-ueber",
@@ -3556,6 +3645,140 @@
           "declaration": {
             "name": "HomogenitaetElement",
             "module": "webcomponents/homogenitaet.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/aufgabenring.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "AufgabenringElement",
+          "tagName": "tba3-aufgabenring",
+          "customElement": true,
+          "summary": "Aufgabenring je Leitidee",
+          "description": "Aufgabenring je Leitidee — Ein Ring je Leitidee (oder allgemeiner Kompetenz, Anforderungsbereich), jedes Segment eine Teilaufgabe, die Füllung die Lösungsquote der Gruppe gegen den Pilotierungswert. Zeigt in einem Blick, in welchem Bereich die Gruppe hängt — und welche einzelnen Aufgaben darin auffallen. — Daten aus: /groups/{id}/items",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "ringe",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id?, label, aufgaben: [{ id?, label, wert, erwartet? }] }] — wert und erwartet in Prozent."
+            },
+            {
+              "kind": "field",
+              "name": "schwelle",
+              "type": {
+                "text": "number"
+              },
+              "default": "20",
+              "description": "Ab wie vielen Punkten unter dem Mittel des Rings eine Teilaufgabe auffällt."
+            },
+            {
+              "kind": "field",
+              "name": "hoechstens",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "Höchstens so viele auffällige Teilaufgaben je Ring."
+            },
+            {
+              "kind": "field",
+              "name": "spanne",
+              "type": {
+                "text": "number"
+              },
+              "default": "20",
+              "description": "Ab welcher Abweichung von der Erwartung die Farbe voll ausschlägt."
+            }
+          ],
+          "events": [
+            {
+              "name": "aufgabe-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "ring-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-unter",
+              "description": "Vorgabe hell: #c2402d, dunkel: #f07a68"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AufgabenringElement",
+          "declaration": {
+            "name": "AufgabenringElement",
+            "module": "webcomponents/aufgabenring.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-aufgabenring",
+          "declaration": {
+            "name": "AufgabenringElement",
+            "module": "webcomponents/aufgabenring.js"
           }
         }
       ]

@@ -171,7 +171,8 @@ eine Lehrkraft nach einer Rückmeldung für einen Elternabend oder Elternbrief,
 - **Was Eltern tun können**, passend zu den Bereichen (Lesen, Zuhören …), und
   Material mit `audience: "parents"` aus `/materials` zum Mitnehmen.
 - **Einfache Sprache**, keine Fachbegriffe ohne Erklärung, keine
-  Aufgabennummern ohne Titel.
+  Aufgabennummern ohne Titel. Erklärungen für Fachbegriffe stehen in
+  [references/glossar.md](references/glossar.md).
 
 ## Datenschutz
 

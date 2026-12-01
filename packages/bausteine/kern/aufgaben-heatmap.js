@@ -39,7 +39,25 @@ export const STANDARD = {
   auswaehlbar: false,
   /** Ids der ausgewählten Zeilen. */
   auswahl: [],
+  /**
+   * Reihenfolge der Zeilen: null (wie geliefert), 'ergebnis' (beste zuerst:
+   * meiste richtige bzw. höchster Mittelwert) oder 'label' (alphabetisch) —
+   * wie die Sortierung der Antwortmatrix im Klassenbericht Mathematik.
+   */
+  sortierung: null,
+  /**
+   * Antwortmatrix: richtige Zellen nach dem Merkmal ihrer Spalte färben
+   * (`spalten[].merkmal`, etwa Kompetenzstufe, Leitidee oder Anforderungsbereich).
+   */
+  nachMerkmal: false,
 };
+
+/** Merkmale der Spalten in fester Reihenfolge, je mit einer Stufenfarbe des Themas. */
+export function merkmalFarben(spalten = []) {
+  const namen = [...new Set((Array.isArray(spalten) ? spalten : [])
+    .map((s) => s?.merkmal).filter((m) => m !== undefined && m !== null && m !== '').map(String))];
+  return new Map(namen.map((name, i) => [name, `var(--tba3-_stufe-${(i % 5) + 1})`]));
+}
 
 /**
  * Der Zustand einer Zelle in der Antwortmatrix: angegeben, oder aus dem Wert
@@ -86,7 +104,8 @@ export function farbe(wert) {
 }
 
 export function raster(props = {}) {
-  const { zeilen, spalten, werte, skala, spanne, auswahl } = { ...STANDARD, ...props };
+  const { zeilen, spalten, werte, skala, spanne, auswahl, sortierung, nachMerkmal } = { ...STANDARD, ...props };
+  const farbeJeMerkmal = merkmalFarben(spalten);
   const gewaehlt = new Set(Array.isArray(auswahl) ? auswahl : []);
   const zeilenListe = Array.isArray(zeilen) ? zeilen : [];
   const spaltenListe = Array.isArray(spalten) ? spalten : [];
@@ -115,7 +134,12 @@ export function raster(props = {}) {
           erwartet: eintrag?.erwartet ?? null,
           zustand,
           ausschlag: aus,
-          farbe: skala === 'zustand' ? zustandFarbe(zustand) : farbe(aus),
+          merkmal: spalte.merkmal ?? null,
+          farbe: skala === 'zustand'
+            ? (nachMerkmal && zustand === 'richtig' && farbeJeMerkmal.has(String(spalte.merkmal))
+              ? farbeJeMerkmal.get(String(spalte.merkmal))
+              : zustandFarbe(zustand))
+            : farbe(aus),
           leer: skala === 'zustand' ? zustand === null : eintrag === null,
           x: m.zeilenkopf + si * m.zelle,
           y: m.spaltenkopf + zi * m.zelle,
@@ -123,6 +147,16 @@ export function raster(props = {}) {
       }),
     };
   });
+
+  // Sortieren, dann die Lage neu vergeben — die Zeile zieht ihre Zellen mit.
+  const ergebnis = (zeile) => {
+    if (skala === 'zustand') return zeile.zellen.filter((z) => z.zustand === 'richtig').length;
+    const w = zeile.zellen.map((z) => z.wert).filter(Number.isFinite);
+    return w.length ? w.reduce((a, b) => a + b, 0) / w.length : -Infinity;
+  };
+  if (sortierung === 'ergebnis') zellen.sort((a, b) => ergebnis(b) - ergebnis(a));
+  if (sortierung === 'label') zellen.sort((a, b) => String(a.label).localeCompare(String(b.label), 'de'));
+  zellen.forEach((zeile, zi) => zeile.zellen.forEach((z) => { z.y = m.spaltenkopf + zi * m.zelle; }));
 
   return {
     breite: m.zeilenkopf + spaltenListe.length * m.zelle,
@@ -138,6 +172,9 @@ export function raster(props = {}) {
     })),
     zeilen: zellen,
     skala,
+    merkmale: nachMerkmal && skala === 'zustand'
+      ? [...farbeJeMerkmal].map(([label, f]) => ({ label, farbe: f }))
+      : [],
   };
 }
 

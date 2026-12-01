@@ -136,7 +136,7 @@ Items or characteristics against people or learning groups, coloured by deviatio
 
 One ring per key idea (or general competence, requirement area), each segment one sub-item, the fill the group’s solution rate against the pilot value. Shows at a glance in which area the group struggles — and which single items stand out in it.
 
-*Data:* Items per level, with key idea and pilot value · *Library:* none yet · *Found at:* zepf (RPTU)
+*Data:* Items per level, with key idea and pilot value · *Library:* `<tba3-aufgabenring>` · *Found at:* zepf (RPTU)
 
 ### Table per person
 
@@ -492,8 +492,8 @@ quarter of what was built.
 Distribution across competence levels, Solution frequency per item, Progress across measurement points, Table per person, Comparison levels, Strengths and development needs, Support groups, Material link-up, Individual report, Automatic insights, Explanatory texts. This is the reliable core of a
 report — anyone building a new one starts here.
 
-**What is not yet a building block in `@tba3/bausteine`** (21 entries):
-Item ring per key idea, Area map, Table of subgroups, Material link-up, Learning paths from item recommendations, Item browser, Individual report, Guided sequence, Automatic insights, Awards, Questionnaire scales next to the test result, Role views, Filter bar, Working state, Export the report, Explanatory texts, Bilingualism, Accessibility, Item preview, Names versus codes, Export with a selection. Some of these are not
+**What is not yet a building block in `@tba3/bausteine`** (20 entries):
+Area map, Table of subgroups, Material link-up, Learning paths from item recommendations, Item browser, Individual report, Guided sequence, Automatic insights, Awards, Questionnaire scales next to the test result, Role views, Filter bar, Working state, Export the report, Explanatory texts, Bilingualism, Accessibility, Item preview, Names versus codes, Export with a selection. Some of these are not
 visualisations but frames, and do not belong in a visualisation library either.
 The rest is a list of open work.
 

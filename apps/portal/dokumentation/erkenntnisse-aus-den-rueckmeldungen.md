@@ -150,6 +150,9 @@ gewünscht.
 
 - **Glossar im Text.** Bei zepf sind Fachbegriffe im Fließtext anklickbar und
   öffnen ihre Erklärung. Jeder Begriff hat Synonyme.
+- **Das Glossar als Daten.** Die 57 Begriffe der zepf-Rückmeldungen stehen als
+  Daten für den Baustein `<tba3-glossar>` unter `/gemeinsam/glossar-zepf.js`
+  (MIT, © zepf), und der Skill erklärt Fachbegriffe damit.
 - **Die Tour aus dem Glossar.** Die Schritte der geführten Tour entstehen aus
   den Glossareinträgen; ein neuer Schritt braucht keine Programmänderung (zepf,
   `docs/tutorial-tour-system.md`).
@@ -177,6 +180,9 @@ zurückblieben. Mit dieser Erhebung nachgezogen:
 | Aufgaben-Heatmap | Zeilen per Kästchen auswählen, etwa Kinder für eine Fördergruppe (`auswaehlbar`, Ereignis `auswahl-geaendert`) |
 | Abweichung je Lerngruppe | Färbung nach günstig und ungünstig (`richtung: 'niedriger-besser'`), in Worten vorgelesen; Kennzahl-Menü (`kennzahlen`) |
 | Lernverlauf als Figuren | Zonen je Messzeitpunkt (`zonen` am Zeitpunkt), wie die Zonen je Klassenstufe der Messwiederholung |
+| Aufgaben-Heatmap | Sortierung nach Ergebnis oder Name (`sortierung`), richtige Zellen nach Aufgabenmerkmal gefärbt (`nachMerkmal`) |
+| Punktwolke | Zwei Lösungsquoten gegeneinander, etwa Lesen gegen Hören, mit Schwellen auf beiden Achsen (`xSkala: 'prozent'`) |
+| Aufgabenring je Leitidee | neu: ein Ring je Leitidee, ein Segment je Teilaufgabe, auffällige Teilaufgaben darunter |
 | Homogenität der Lerngruppe | neu: eine Marke je Gruppe aus der Standardabweichung, wie im Klassenbericht Mathematik |
 
 Noch offen:
@@ -184,18 +190,16 @@ Noch offen:
 | Baustein | Was das Original zusätzlich kann |
 |---|---|
 | Selbsteinschätzung | Vereinbarte Lernziele im Ausdruck |
-| Aufgaben-Heatmap | Färbung nach Aufgabenmerkmal, Sortierung |
 | Lernverlauf als Figuren | Klick zur Einzelansicht |
-| Punktwolke | Lesen gegen Hören mit GER-Schwellen, Auswahl als Tabellenfilter |
+| Punktwolke | Auswahl per Rahmen als Tabellenfilter |
 | Kompetenzstufen-Leiste | Umschalter auf Differenz in Prozentpunkten, Vergleich abschaltbar |
 
-Neue Bausteine, die sich aus der Schnittstelle bauen ließen (der Aufgabenring,
-die Tabelle der Teilgruppen und die Lernpfade stehen seit dieser Erhebung im
-Katalog, noch ohne eigenes Element):
+Neue Bausteine, die sich aus der Schnittstelle bauen ließen (die Tabelle der
+Teilgruppen und die Lernpfade stehen seit dieser Erhebung im Katalog, noch ohne
+eigenes Element):
 
 - **Hinweise** nach offengelegten Regeln (alle vier Einrichtungen haben welche,
   keine ist als Baustein nachnutzbar).
-- **Aufgabenring je Leitidee** (zepf, Mathematik).
 - **Tabelle der Teilgruppen** einer Schule oder eines Bezirks (indibit).
 - **„Als Tabelle anzeigen“** zu jedem Diagramm, wie bei zepf durchgängig.
 

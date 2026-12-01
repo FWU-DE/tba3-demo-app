@@ -246,7 +246,10 @@ Eigenschaften mit Vorgabe:
     "IV",
     "V"
   ],
-  "mittelwert": null
+  "mittelwert": null,
+  "xSkala": "stufen",
+  "schwellenX": [],
+  "schwellenY": []
 }
 ```
 
@@ -353,7 +356,9 @@ Eigenschaften mit Vorgabe:
   "spanne": 20,
   "skala": "abweichung",
   "auswaehlbar": false,
-  "auswahl": []
+  "auswahl": [],
+  "sortierung": null,
+  "nachMerkmal": false
 }
 ```
 
@@ -783,6 +788,35 @@ Beispiel (Listen gekürzt — `gruppen`: 3 von 4):
     {"id":"3a","label":"3a Deutsch","streuung":13.8,"n":25},
     {"id":"3b","label":"3b Deutsch","streuung":21.5,"n":24},
     {"id":"3c","label":"3c Deutsch","streuung":9.6,"n":26}
+  ]
+}
+```
+
+## `<tba3-aufgabenring>` — Aufgabenring je Leitidee
+
+- Daten aus: `/groups/{id}/items`
+- Ereignisse: `aufgabe-gewaehlt`, `ring-gewaehlt`
+
+Eigenschaften mit Vorgabe:
+
+```json
+{
+  "titel": "",
+  "ringe": [],
+  "schwelle": 20,
+  "hoechstens": 5,
+  "spanne": 20
+}
+```
+
+Beispiel:
+
+```json
+{
+  "titel": "Aufgaben je Leitidee",
+  "ringe": [
+    {"id":"le","label":"Lesen","aufgaben":[{"id":"1.1","label":"1.1","wert":84,"erwartet":63},{"id":"1.2","label":"1.2","wert":64,"erwartet":75},{"id":"1.5","label":"1.5","wert":32,"erwartet":51},{"id":"2.5","label":"2.5","wert":77,"erwartet":59},{"id":"3.3","label":"3.3","wert":68,"erwartet":39},{"id":"3.4","label":"3.4","wert":32,"erwartet":31}]},
+    {"id":"ho","label":"Zuhören","aufgaben":[{"id":"1.1","label":"1.1","wert":68,"erwartet":84},{"id":"2.7","label":"2.7","wert":41,"erwartet":61},{"id":"3.1","label":"3.1","wert":64,"erwartet":59},{"id":"3.8","label":"3.8","wert":64,"erwartet":38}]}
   ]
 }
 ```

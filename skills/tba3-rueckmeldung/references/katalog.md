@@ -130,7 +130,7 @@ Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung
 Ein Ring je Leitidee (oder allgemeiner Kompetenz, Anforderungsbereich), jedes Segment eine Teilaufgabe, die Füllung die Lösungsquote der Gruppe gegen den Pilotierungswert. Zeigt in einem Blick, in welchem Bereich die Gruppe hängt — und welche einzelnen Aufgaben darin auffallen.
 
 - Daten: Aufgaben je Ebene, mit Leitidee und Pilotierungswert
-- Web Component: noch keine — als Text oder eigenes HTML bauen
+- Web Component: `<tba3-aufgabenring>`
 - In: Mathematik, Klasse 3
 
 #### Tabelle je Person

@@ -40,6 +40,7 @@ import { BAUPLAN as ABWEICHUNG, AbweichungJeGruppeElement } from './abweichung-j
 import { BAUPLAN as PYRAMIDE, GruppenPyramideElement } from './gruppen-pyramide.js';
 import { BAUPLAN as NETZ, NetzdiagrammElement } from './netzdiagramm.js';
 import { BAUPLAN as HOMOGEN, HomogenitaetElement } from './homogenitaet.js';
+import { BAUPLAN as RINGE, AufgabenringElement } from './aufgabenring.js';
 import { elementKlasse, spracheVon } from './baustein-element.js';
 
 export const PRAEFIX = 'tba3-';
@@ -58,7 +59,7 @@ export const BAUPLAENE = [
   RING, ERREICHUNG, SAETZE,
   FIGUREN, SELBST, GLOSSAR,
   GRADIENT, ABWEICHUNG, PYRAMIDE, NETZ,
-  HOMOGEN,
+  HOMOGEN, RINGE,
 ];
 
 /** Elementklassen, nach Elementnamen. */
@@ -86,6 +87,7 @@ export const ELEMENTE = {
   [`${PRAEFIX}${PYRAMIDE.name}`]: GruppenPyramideElement,
   [`${PRAEFIX}${NETZ.name}`]: NetzdiagrammElement,
   [`${PRAEFIX}${HOMOGEN.name}`]: HomogenitaetElement,
+  [`${PRAEFIX}${RINGE.name}`]: AufgabenringElement,
 };
 
 /**

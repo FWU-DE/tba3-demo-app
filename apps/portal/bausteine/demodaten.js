@@ -326,6 +326,20 @@ export const DEMODATEN = [
         { id: 'land', label: text('Land', 'State'), werte: { sz: 60, sc: 57, le: 62, sp: 55 } },
       ],
     },
+    aufgabenring: {
+      titel: text('Aufgaben je Leitidee', 'Items per key idea'),
+      ringe: [
+        { id: 'le', label: 'Lesen', aufgaben: [
+          { id: '1.1', label: '1.1', wert: 84, erwartet: 63 }, { id: '1.2', label: '1.2', wert: 64, erwartet: 75 },
+          { id: '1.5', label: '1.5', wert: 32, erwartet: 51 }, { id: '2.5', label: '2.5', wert: 77, erwartet: 59 },
+          { id: '3.3', label: '3.3', wert: 68, erwartet: 39 }, { id: '3.4', label: '3.4', wert: 32, erwartet: 31 },
+        ] },
+        { id: 'ho', label: text('Zuhören', 'Listening'), aufgaben: [
+          { id: '1.1', label: '1.1', wert: 68, erwartet: 84 }, { id: '2.7', label: '2.7', wert: 41, erwartet: 61 },
+          { id: '3.1', label: '3.1', wert: 64, erwartet: 59 }, { id: '3.8', label: '3.8', wert: 64, erwartet: 38 },
+        ] },
+      ],
+    },
     homogenitaet: {
       titel: text('Wie unterschiedlich sind die Ergebnisse?', 'How varied are the results?'),
       gruppen: [
@@ -629,6 +643,24 @@ export const DEMODATEN = [
         { id: 'person', label: 'Ben', werte: { zo: 68, gm: 41, rf: 77, fz: 52, dz: 60 } },
         { id: 'klasse', label: '8b', werte: { zo: 59, gm: 50, rf: 62, fz: 48, dz: 56 } },
         { id: 'land', label: text('Land', 'State'), werte: { zo: 57, gm: 53, rf: 58, fz: 51, dz: 55 } },
+      ],
+    },
+    aufgabenring: {
+      titel: text('Aufgaben je Leitidee', 'Items per key idea'),
+      ringe: [
+        { id: 'zo', label: 'Zahl und Operation', aufgaben: [
+          { id: '1', label: '1', wert: 48, erwartet: 77 }, { id: '2', label: '2', wert: 48, erwartet: 65 },
+          { id: '3', label: '3', wert: 69, erwartet: 48 }, { id: '14', label: '14', wert: 56, erwartet: 25 },
+        ] },
+        { id: 'rf', label: 'Raum und Form', aufgaben: [
+          { id: '19', label: '19', wert: 69, erwartet: 67 }, { id: '20', label: '20', wert: 81, erwartet: 57 },
+          { id: '21', label: '21', wert: 48, erwartet: 51 }, { id: '23', label: '23', wert: 29, erwartet: 27 },
+          { id: '30', label: '30', wert: 52, erwartet: 54 },
+        ] },
+        { id: 'dz', label: 'Daten und Zufall', aufgaben: [
+          { id: '11', label: '11', wert: 73, erwartet: 74 }, { id: '12', label: '12', wert: 23, erwartet: 38 },
+          { id: '13', label: '13', wert: 17, erwartet: 21 },
+        ] },
       ],
     },
     homogenitaet: {

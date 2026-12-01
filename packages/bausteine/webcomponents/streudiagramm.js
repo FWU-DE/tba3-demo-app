@@ -41,6 +41,7 @@ const STIL = `
 .raster { stroke: var(--tba3-_farbe-linie); stroke-dasharray: 3 3; opacity: 0.6; }
 .achsenschrift { font-size: 11px; fill: var(--tba3-_farbe-text-gedaempft); }
 .mittelwert { stroke: var(--tba3-_farbe-marke); stroke-dasharray: 5 4; }
+.schwelle { stroke: var(--tba3-_farbe-text-gedaempft); stroke-dasharray: 2 4; }
 
 .leer {
   padding: calc(var(--tba3-_abstand) * 3); text-align: center;
@@ -68,10 +69,10 @@ function aufbauen(wurzel, zustand, el, t) {
     hinweis.replaceChildren(
       h('div', { class: 'name', text: punkt.name }),
       h('dl', {}, [
-        h('dt', { text: t('streu.quote') }),
+        h('dt', { text: g.xSkala === 'prozent' ? g.yTitel : t('streu.quote') }),
         h('dd', { text: `${Math.round(punkt.wertY ?? 0)} %` }),
-        h('dt', { text: t('streu.stufe') }),
-        h('dd', { text: String(punkt.wertX ?? '—') }),
+        h('dt', { text: g.xSkala === 'prozent' ? g.xTitel : t('streu.stufe') }),
+        h('dd', { text: g.xSkala === 'prozent' ? `${Math.round(punkt.wertX ?? 0)} %` : String(punkt.wertX ?? '—') }),
         ...punkt.details.flatMap((d) => [
           h('dt', { text: d.label ?? d.domain ?? '' }),
           h('dd', { text: `${Math.round(d.wert ?? d.pct ?? 0)} %` }),
@@ -103,6 +104,24 @@ function aufbauen(wurzel, zustand, el, t) {
         class: 'achsenschrift', x: g.feld.x - 8, y: strich.y + 4, 'text-anchor': 'end',
         text: `${strich.pct}`,
       }),
+    );
+  }
+
+  for (const strich of g.xTeilstriche) {
+    svg.append(s('text', {
+      class: 'achsenschrift', x: strich.x, y: g.feld.y + g.feld.hoehe + 18, 'text-anchor': 'middle', text: `${strich.pct}`,
+    }));
+  }
+  for (const sw of g.schwellenX) {
+    svg.append(
+      s('line', { class: 'schwelle', x1: sw.x, x2: sw.x, y1: g.feld.y, y2: g.feld.y + g.feld.hoehe }),
+      s('text', { class: 'achsenschrift', x: sw.x + 3, y: g.feld.y + 10, text: sw.label }),
+    );
+  }
+  for (const sw of g.schwellenY) {
+    svg.append(
+      s('line', { class: 'schwelle', x1: g.feld.x, x2: g.feld.x + g.feld.breite, y1: sw.y, y2: sw.y }),
+      s('text', { class: 'achsenschrift', x: g.feld.x + g.feld.breite - 3, y: sw.y - 3, 'text-anchor': 'end', text: sw.label }),
     );
   }
 
@@ -147,10 +166,10 @@ function aufbauen(wurzel, zustand, el, t) {
       role: 'button',
       'aria-label': t('streu.punkt', { name: punkt.name, wert: Math.round(punkt.wertY ?? 0) }),
     }, [
-      s('circle', { cx: punkt.x, cy: punkt.y, r: g.radius, fill: STUFENFARBE(punkt.wertX) }),
+      s('circle', { cx: punkt.x, cy: punkt.y, r: g.radius, fill: g.xSkala === 'prozent' ? 'var(--tba3-_farbe-marke)' : STUFENFARBE(punkt.wertX) }),
       s('text', {
         class: 'initialen', x: punkt.x, y: punkt.y + 3.5, 'text-anchor': 'middle',
-        fill: STUFENSCHRIFT(punkt.wertX), text: punkt.initialen,
+        fill: g.xSkala === 'prozent' ? 'var(--tba3-_farbe-text-invers)' : STUFENSCHRIFT(punkt.wertX), text: punkt.initialen,
       }),
     ]);
 

@@ -93,6 +93,7 @@ Test fehl.
 | `<tba3-abweichung-je-gruppe>` | Ein Balken je Lerngruppe um den Wert der Schule | `/groups/{id}/competence-levels` | `gruppe-gewaehlt` |
 | `<tba3-gruppen-pyramide>` | Zwei Lerngruppen gespiegelt, je Kompetenzstufe | `/groups/{id}/competence-levels` | `stufe-gewaehlt` |
 | `<tba3-netzdiagramm>` | Profil einer Person über Teilbereiche oder Leitideen | `/groups/{id}/items?type=students` | `reihe-gewaehlt` |
+| `<tba3-aufgabenring>` | Ein Ring je Leitidee, ein Segment je Teilaufgabe, gefärbt nach Abstand zur Erwartung; auffällige Teilaufgaben darunter | `/groups/{id}/items` | `aufgabe-gewaehlt`, `ring-gewaehlt` |
 | `<tba3-homogenitaet>` | Eine Marke je Gruppe zwischen „eher homogen“ und „eher heterogen“, aus der Standardabweichung | `/groups/{id}/aggregations` | `gruppe-gewaehlt` |
 
 Die letzten drei stammen **nicht aus der Schau**, sondern aus den Rückmeldungen
