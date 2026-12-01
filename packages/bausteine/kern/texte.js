@@ -223,7 +223,7 @@ export const TEXTE = {
   // ── Einzelbericht ───────────────────────────────────────────────────────
   'einzel.titel': { de: 'Rückmeldung für {name}', en: 'Report for {name}' },
   'einzel.titel-ohne': { de: 'Deine Rückmeldung', en: 'Your report' },
-  'einzel.grundsatz': { de: 'Was schon gelingt und was als Nächstes kommt — ohne Rangliste und ohne Note.', en: 'What already works and what comes next — no ranking, no mark.' },
+  'einzel.grundsatz': { de: 'Was schon gelingt und was als Nächstes kommt, ohne Rangliste und ohne Note.', en: 'What already works and what comes next, without ranking or marks.' },
   'einzel.stufe': { de: 'Stufe {stufe}', en: 'Level {stufe}' },
   'einzel.stufe-von': { de: 'Stufe {stufe} von {letzte}', en: 'Level {stufe} of {letzte}' },
   'einzel.ohne-stufe': { de: 'keine Stufe', en: 'no level' },
@@ -454,7 +454,7 @@ export const TITEL_EN = {
 export const ENDPUNKT_EN = {
   'lernverlauf-figuren': 'several assessments per student',
   selbsteinschaetzung: 'collected self-assessment, not part of the API',
-  glossar: 'none — kept independent of data',
+  glossar: 'none, kept independent of data',
   hinweise: 'key figures from /competence-levels or /aggregations, rules supplied from outside',
   lernpfade: 'item catalogue and recommendations, not part of the API',
   'materialanbindung': '/materials (draft), query from subject, level and area',

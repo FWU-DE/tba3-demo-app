@@ -1,12 +1,12 @@
 # TBA3
 
-Alles zur TBA3-Auswertungsschnittstelle an einem Ort: die Demoanwendung, die
-Komponentenbibliothek, die API-Referenz — und künftig die vollständigen
-Rückmeldungsbeispiele. Ein Repository, ein Deployment, eine URL.
+Dieses Repository bündelt die Demoanwendung, die Komponentenbibliothek und die
+API-Referenz zur TBA3-Auswertungsschnittstelle, künftig auch die vollständigen
+Rückmeldungsbeispiele. Alles wird gemeinsam unter einer URL ausgeliefert.
 
 | Pfad | Bereich | Stack |
 |---|---|---|
-| `/` | Portal — Einstieg und Wegweiser | statisches HTML |
+| `/` | Portal: Einstieg und Wegweiser | statisches HTML |
 | `/demo` | Demoanwendung: Filter, Kompetenzstufen, Schülerdetails, Export | React 19 + Recharts + Tailwind |
 | `/katalog` | Komponentenbibliothek: die Visualisierungen einzeln, mit Einsatzzweck und Quelltext | Vue 3 + PrimeVue |
 | `/schnittstelle` | API-Referenz (Auswertung und Materialien-Entwurf), ausprobierbar | Swagger UI |
@@ -50,15 +50,15 @@ npm run lint           # ESLint über die Demoanwendung
 ```
 
 Beide Dev-Server leiten `/groups`, `/schools` und `/states` an
-`http://localhost:8000` weiter — dort antwortet `npm run mock`. Ein Python-Setup
-ist dafür nicht mehr nötig. `npm run preview` beantwortet dieselben Pfade direkt.
+`http://localhost:8000` weiter, wo `npm run mock` antwortet. Ein Python-Setup
+ist dafür nicht nötig. `npm run preview` beantwortet dieselben Pfade direkt.
 
 ## Schnittstelle
 
 Spezifikation, Konzeptdokumentation und Mock-Server leben in
 [indibit-eu/tba3](https://github.com/indibit-eu/tba3). Die Spezifikation liegt hier
-als Kopie unter `apps/portal/schnittstelle/tba3-spec.yml` — die Referenz hängt damit
-an nichts Externem. Auf neuen Stand bringen:
+als Kopie unter `apps/portal/schnittstelle/tba3-spec.yml`, damit die Referenz nicht
+von externen Quellen abhängt. Auf neuen Stand bringen:
 
 ```bash
 npm run spec:update     # holt tba3-spec.yml, danach git diff prüfen und mit committen
@@ -78,12 +78,12 @@ zusammengesetzt; die mitgelieferten Beispiele werden dabei zu Mock-Antworten, so
 das Skript aus dessen Branch.
 
 In der Referenz fragt „Try it out“ über den eigenen Host ab; `/groups`, `/schools`
-und `/states` werden von dort zum Backend weitergereicht, deshalb ohne CORS-Umwege
-und mit denselben Demodaten wie in den übrigen Bereichen.
+und `/states` werden von dort zum Backend weitergereicht. Das vermeidet CORS-Probleme,
+und die Referenz nutzt dieselben Demodaten wie die übrigen Bereiche.
 
 ## Beispieldaten
 
-Alle Bereiche werden vom **eigenen Mock** bedient — im Deployment durch die
+Alle Bereiche werden vom **eigenen Mock** bedient: im Deployment durch die
 Vercel-Funktion in `api/`, lokal durch `npm run mock` bzw. die Vorschau, im
 Docker-Image durch `tools/mock-server.mjs`. Alle drei nutzen dieselben Daten
 und dieselbe Logik (`tools/mock.mjs`).
@@ -102,19 +102,19 @@ oder `ersatz` geliefert wurde. Gegen das echte Backend testen:
 
 ## Deployment
 
-**Vercel** — ein Projekt, Root des Repositories. `vercel.json` legt Build-Kommando,
+**Vercel:** ein Projekt, Root des Repositories. `vercel.json` legt Build-Kommando,
 Ausgabeverzeichnis und die Rewrites fest (API-Proxy, Spezifikation, SPA-Fallback
 je Bereich).
 
-**Docker** — `Dockerfile` baut dieselbe Site und liefert sie über nginx aus,
+**Docker:** `Dockerfile` baut dieselbe Site und liefert sie über nginx aus,
 zusammen mit dem MCP-Server und einem lokalen Mock-API-Server. Der MCP-Server
 wird zusätzlich als eigenes Image gebaut (`FWU-DE/tba3-demo-app-mcp`).
 
 ## Weitere Dokumentation
 
-- [`apps/demo/README.md`](apps/demo/README.md) — Demoanwendung im Detail
-- [`apps/katalog/AGENTS.md`](apps/katalog/AGENTS.md) — Komponentenbibliothek
-- [`apps/beispiele/README.md`](apps/beispiele/README.md) — wie die Beispiele eingehängt werden
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) — der Weg einer Änderung: Ticket, Branch, Commit, PR
-- [`CLAUDE.md`](CLAUDE.md) — Konventionen und Task-Workflow
-- [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md) — die Checkliste für jeden PR
+- [`apps/demo/README.md`](apps/demo/README.md): Demoanwendung im Detail
+- [`apps/katalog/AGENTS.md`](apps/katalog/AGENTS.md): Komponentenbibliothek
+- [`apps/beispiele/README.md`](apps/beispiele/README.md): wie die Beispiele eingehängt werden
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): Ablauf einer Änderung (Ticket, Branch, Commit, PR)
+- [`CLAUDE.md`](CLAUDE.md): Konventionen und Task-Workflow
+- [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md): Checkliste für jeden PR

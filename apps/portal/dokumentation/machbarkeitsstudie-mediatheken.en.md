@@ -21,7 +21,7 @@ from 14 October 2026.
   reports name their competences only as codes without a reference system.
   And the media library cannot be searched by key idea or educational
   standard, because its materials are not indexed that way.
-- **MEM can carry one side of the bridge, not both.** The ontology server
+- **MEM can close only one of the two gaps.** The ontology server
   holds the KMK educational standards with stable addresses and resolves, for
   example, the mathematics key ideas L1 to L5. But the link to the material is
   missing there just as it is in the media library.
@@ -155,8 +155,8 @@ worksheet"), the route is convenient. For the actual question after the report
 ("what helps a group that is at level II in *measuring*?") it offers nothing
 they would not also have in a second browser window.
 
-For the report itself to trigger the search, both sides would have to speak
-the same language. Today they do not, on either side.
+For the report itself to trigger the search, both sides would have to use
+the same terms. Today neither side does.
 
 ### Gap 1: the reports name their competences only as codes
 
@@ -169,13 +169,13 @@ filled as follows:
 |---|---|
 | `domain` (sub-area) | two-letter codes (`le`, `ho`, `zo`, `gm`, `ms` …), `id` always `null` |
 | `competences[].name` | codes such as `3.3.b`, `1.09m`, `L4`, `K2` |
-| `competences[].description` | not filled in a single entry |
+| `competences[].description` | filled in no entry |
 | `competences[].id` | always `null` |
 | `competenceLevel.id` | always `null` |
 
-So the key idea is there, just as `L4`. The problem is that such a code only
-means something together with its reference system. Looking it up makes this
-obvious. In MEM, the notation `3.3` is carried by 39 different standards from
+So the key idea is there, but only as `L4`. The problem is that such a code only
+means something together with its reference system. Looking it up shows
+this. In MEM, the notation `3.3` is carried by 39 different standards from
 38 competence catalogues, from "Texte erschließen" (German, primary) to
 "Wirkung von Katalysatoren" (chemistry). Even the mathematics key ideas are
 not unambiguous. The 2004 educational standards count them as L1 to L5
@@ -275,7 +275,7 @@ Report               MEM                          Media library
 2. **The material has to be indexed with the same concepts.** MEM does not
    help here. The ontology describes curricula and standards but does not link
    them to media. As long as MUNDO materials carry no educational standards,
-   even the best address finds nothing. This is the expensive part: an
+   even an unambiguous address finds nothing. This is the expensive part: an
    editorial or machine-assisted re-indexing of the collection.
 3. **In MEM there is no path from a standard to a state curriculum.** No
    curriculum of the five states refers to an educational standard there. If
@@ -290,8 +290,8 @@ can offer the teacher the labels of the standards below it as search
 suggestions. That turns the empty search form into a pre-filled one. For this
 to work, the application has to know the version (fixed per test), and MUNDO
 has to accept a search term at launch. The search becomes more accurate only
-as far as full-text search reaches. It remains an aid for phrasing the search,
-not an assignment.
+as far as full-text search reaches. It helps with phrasing the search
+but assigns no material.
 
 ## What follows
 
@@ -301,7 +301,7 @@ not an assignment.
   must also work in the public deployment.
 - **"Matching material for the report" should not be promised** as long as
   both gaps are open. A button that looks like a recommendation and opens an
-  empty search form disappoints the first time.
+  empty search form raises an expectation it does not meet.
 - **The cheapest lever is on the report side:** fill `competences[].id` with
   the IQB address. It costs little, the field already exists, and every later
   connection to a media library, to MEM or to the materials draft benefits.

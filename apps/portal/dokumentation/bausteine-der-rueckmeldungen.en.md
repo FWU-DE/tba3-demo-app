@@ -1,22 +1,22 @@
 # Building blocks of the reports
 
-Eleven reports, four institutions, five technologies — and again and again the
-same displays under different names. This document extracts what can be reused:
-not the code, but the **design**. Which display answers which subject question,
-and where does it get its data?
+Eleven reports from four institutions, built with five technologies, often show
+the same displays under different names. This document records what can be
+reused: which display answers which subject question and where it gets its
+data. The code itself matters little for that.
 
 The basis is the progress report of the steering group's closing meeting on 15 September 2026,
 in which the four developing institutions brought their results together. The
 reports are built with Vue 3 and Quasar, Vue 3 and Pinia, React 19 and
 Material-UI, Angular 21 and ECharts, and vanilla JavaScript with Tabulator and
-D3. That is exactly why no technology appears here: what five implementations
-have in common is the statement, not the framework.
+D3. This document therefore names no technology: what the five implementations
+share is what their displays say.
 
 > **Every assignment names its evidence.** “Named by” means the institution
 > described the building block itself. “Found at” means it was found in the
-> running demo or the open source code — the progress reports are summaries and
-> by no means name everything that was built. Whatever has neither does not
-> appear here.
+> running demo or the open source code. The progress reports are summaries and
+> do not name everything that was built. Whatever has neither kind of evidence
+> is left out.
 
 The survey at the artefact ran on 15 September 2026: all ten demos opened in the
 browser, plus shallow clones of the four open repositories and a read through
@@ -56,11 +56,11 @@ What is provisional about these links:
 
 ## Display blocks
 
-Pure display, no data fetching of their own. Whatever is handed in gets drawn — interchangeable and with no knowledge of where the numbers came from.
+Display only, no data fetching of their own. A display block draws the data it is given, does not know where the numbers come from and is therefore interchangeable.
 
 ### Distribution across competence levels
 
-How does a group spread across the competence levels? Stacked, with the minimum standard marked and a colour scale that carries the order of the levels rather than blurring it.
+How is a group distributed across the competence levels? Shown stacked, with the minimum standard marked and a colour scale that keeps the order of the levels recognisable.
 
 *Data:* Competence levels per level · *Library:* `<tba3-kompetenzstufen-leiste>` · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
 
@@ -70,7 +70,7 @@ How does a group spread across the competence levels? Stacked, with the minimum 
 
 ### Solution frequency per item
 
-Which items stand out? The group’s solution frequency against the reference range, sortable — the deviation is the information, not the absolute value.
+Which items stand out? The group’s solution frequency against the reference range, sortable. What matters is the deviation, not the absolute value.
 
 *Data:* Items per level · *Library:* `<tba3-aufgaben-tabelle>` · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
 
@@ -80,9 +80,9 @@ Which items stand out? The group’s solution frequency against the reference ra
 
 ### Expectation against result
 
-The same question as a picture: actual against expected solution rate per item. Whatever falls well below the diagonal was harder here than elsewhere.
+The same question as a chart: actual against expected solution rate per item. Items well below the diagonal were harder for the group than elsewhere.
 
-*Data:* Items per level, with a reference value · *Library:* `<tba3-erwartet-tatsaechlich>` · *Named by:* no progress report — the building block comes from the library
+*Data:* Items per level, with a reference value · *Library:* `<tba3-erwartet-tatsaechlich>` · *Named by:* no progress report; the building block comes from the library
 
 ![Item list of the subject report: per item the class mean next to the fair comparison value as two bars](/beispiele/bilder/originale/erwartung-gegen-ergebnis.jpg "Original: kompetenztest.de (FSU Jena), Learning status barometer, German, grade 8")
 
@@ -90,15 +90,15 @@ The same question as a picture: actual against expected solution rate per item. 
 
 ### Mean with uncertainty
 
-One value per reference group on a shared scale, with an uncertainty range. Small cohorts should not produce overconfident statements — the range says how far the point can be trusted.
+One value per reference group on a shared scale, with an uncertainty range. Small cohorts should not produce overconfident statements; the range shows how reliable the point is.
 
-*Data:* Aggregations per level · *Library:* `<tba3-mittelwert-vergleich>` · *Named by:* no progress report — the building block comes from the library
+*Data:* Aggregations per level · *Library:* `<tba3-mittelwert-vergleich>` · *Named by:* no progress report; the building block comes from the library
 
 ![Rebuilt as <tba3-mittelwert-vergleich>](/dokumentation/bilder/baustein-mittelwert-vergleich-en.png "Rebuild: <tba3-mittelwert-vergleich>, with sample data")
 
 ### Spread per characteristic
 
-Where does the middle range lie per sub-domain — and where within it does a single student stand? Shows spread rather than only the mean.
+Where does the middle range lie per sub-domain, and where within it does a single student stand? Shows the spread, not only the mean.
 
 *Data:* Aggregations per sub-domain · *Library:* `<tba3-perzentilbaender>` · *Named by:* ISQ Berlin
 
@@ -108,13 +108,13 @@ Where does the middle range lie per sub-domain — and where within it does a si
 
 ### Homogeneity of the learning group
 
-How varied are the results in the class? One marker on a line from “rather homogeneous” to “rather heterogeneous”, from the standard deviation — not a judgement, but a hint at how much teaching has to differentiate.
+How varied are the results in the class? One marker on a line from “rather homogeneous” to “rather heterogeneous”, calculated from the standard deviation. The marker is not a judgement; it indicates how much teaching has to differentiate.
 
 *Data:* Standard deviation per group (aggregations) · *Library:* `<tba3-homogenitaet>` · *Found at:* kompetenztest.de (FSU Jena)
 
 ### Progress across measurement points
 
-Several measurements as a line, with a band and a comparison line. The only block that can show a development rather than a state.
+Several measurements as a line, with a band and a comparison line. It is the only block that shows a development and not only a state.
 
 *Data:* Several measurements of the same group · *Library:* `<tba3-lernstands-verlauf>` · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin, zepf (RPTU)
 
@@ -124,7 +124,7 @@ Several measurements as a line, with a band and a comparison line. The only bloc
 
 ### Profile heat map
 
-Items or characteristics against people or learning groups, coloured by deviation — or as an answer matrix with the states correct, wrong and not attempted. The pattern is the statement: a row that is cool throughout concerns everyone; a cool column concerns one person.
+Items or characteristics against people or learning groups, coloured by deviation, or as an answer matrix with the states correct, wrong and not attempted. The pattern carries the information: a row that is cool throughout concerns everyone, a cool column concerns one person.
 
 *Data:* Items per student · *Library:* `<tba3-aufgaben-heatmap>` · *Named by:* kompetenztest.de (FSU Jena), indibit
 
@@ -134,7 +134,7 @@ Items or characteristics against people or learning groups, coloured by deviatio
 
 ### Item ring per key idea
 
-One ring per key idea (or general competence, requirement area), each segment one sub-item, the fill the group’s solution rate against the pilot value. Shows at a glance in which area the group struggles — and which single items stand out in it.
+One ring per key idea (or general competence, requirement area), each segment one sub-item, the fill the group’s solution rate against the pilot value. Shows at a glance in which area the group struggles and which single items stand out in it.
 
 *Data:* Items per level, with key idea and pilot value · *Library:* `<tba3-aufgabenring>` · *Found at:* zepf (RPTU)
 
@@ -142,7 +142,7 @@ One ring per key idea (or general competence, requirement area), each segment on
 
 ### Table per person
 
-Solution shares per student and sub-domain, sortable and selectable. The table is the most honest display: it compresses nothing and hides nothing.
+Solution shares per student and sub-domain, sortable and selectable. The table neither aggregates nor omits anything.
 
 *Data:* Items per student · *Library:* `<tba3-schueler-tabelle>` · *Named by:* kompetenztest.de (FSU Jena), indibit, zepf (RPTU)
 
@@ -152,7 +152,7 @@ Solution shares per student and sub-domain, sortable and selectable. The table i
 
 ### Scatter plot
 
-Students as points in two dimensions. Shows clusters and outliers that a table or a bar chart swallows.
+Students as points in two dimensions. Shows clusters and outliers that are hard to see in a table or bar chart.
 
 *Data:* Items per student · *Library:* `<tba3-streudiagramm>` · *Named by:* zepf (RPTU)
 
@@ -162,7 +162,7 @@ Students as points in two dimensions. Shows clusters and outliers that a table o
 
 ### Position scale with zones
 
-Every student as their own marker on a continuous point scale, the competence levels as zones beneath. Makes visible how close someone is to the next level — the level alone does not say that.
+Every student as their own marker on a continuous point scale, the competence levels as zones beneath. Shows how close someone is to the next level, which the level alone does not show.
 
 *Data:* Point values per student · *Library:* `<tba3-bista-verteilung>` · *Named by:* kompetenztest.de (FSU Jena)
 
@@ -172,7 +172,7 @@ Every student as their own marker on a continuous point scale, the competence le
 
 ### Key figure with comparison
 
-One number, one reference value, a small trend. The entry point of every overview — and the place where it is easiest to lie when the reference value is missing.
+A number with a reference value and a small trend, usually the entry point of an overview. Without the reference value such a number is easily misleading.
 
 *Data:* Competence levels or aggregations per level · *Library:* `<tba3-kennzahl-kachel>` · *Named by:* kompetenztest.de (FSU Jena), indibit
 
@@ -182,7 +182,7 @@ One number, one reference value, a small trend. The entry point of every overvie
 
 ### Overview cards
 
-One card per area, with a ring, a key figure and a detail that opens up. The summary you can unfold, rather than the summary you have to believe.
+One card per area, with a ring, a key figure and an expandable detail. Readers who want to check the summary can expand the details.
 
 *Data:* Competence levels per domain · *Library:* `<tba3-uebersichtskarten>` · *Named by:* kompetenztest.de (FSU Jena), indibit
 
@@ -192,7 +192,7 @@ One card per area, with a ring, a key figure and a detail that opens up. The sum
 
 ### Area map
 
-Schools and areas on a map, coupled with a table and a search. For school supervision, the location within the district is itself a characteristic — in a list it is invisible.
+Schools and areas on a map, coupled with a table and a search. For school supervision, the location within the district is itself a characteristic, which a list does not show.
 
 *Data:* Schools of a level with location data · *Library:* `<tba3-gebietskarte>` · *Named by:* ISQ Berlin
 
@@ -208,7 +208,7 @@ How does the result relate to a background characteristic? The solution rate per
 
 ### Deviation per learning group
 
-How far is each class above or below the school value? One bar per class around a zero line. For school leadership, the quickest answer to where a conversation is worthwhile. Coloured by favourable and unfavourable, not by direction: for the share below the minimum standard a bar going up is unfavourable.
+How far is each class above or below the school value? One bar per class around a zero line. School leadership can quickly see which classes a conversation would be worthwhile with. Coloured by favourable and unfavourable, not by direction: for the share below the minimum standard a bar going up is unfavourable.
 
 *Data:* Competence levels or solution rates per learning group and school · *Library:* `<tba3-abweichung-je-gruppe>` · *Found at:* zepf (RPTU)
 
@@ -218,13 +218,13 @@ How far is each class above or below the school value? One bar per class around 
 
 ### Table of subgroups
 
-The schools of a district or the classes of a school as a sortable table, the parent level as a fixed row on top, with a switchable metric (minimum standard reached, upper range, distribution) and distance to the comparison. The working list of school supervision.
+The schools of a district or the classes of a school as a sortable table, the parent level as a fixed row on top, with a switchable metric (minimum standard reached, upper range, distribution) and distance to the comparison. School supervision uses it as a working list.
 
 *Data:* Competence levels or aggregations per school or learning group · *Library:* `<tba3-teilgruppen-tabelle>` · *Found at:* indibit
 
 ### Two groups mirrored
 
-Two groups to the left and right of a central axis, by competence level or score — like a population pyramid. Makes differences in the shape of the distribution visible, not just in the mean.
+Two groups to the left and right of a central axis, by competence level or score, similar to a population pyramid. Shows differences in the shape of the distribution, not only in the mean.
 
 *Data:* Competence levels of two learning groups · *Library:* `<tba3-gruppen-pyramide>` · *Found at:* zepf (RPTU)
 
@@ -234,7 +234,7 @@ Two groups to the left and right of a central axis, by competence level or score
 
 ### Radar chart of sub-competences
 
-Several sub-competences, one per axis, a person against the class and comparison groups. The profile is the message — whether it is round or dents in one place.
+Several sub-competences, one per axis, a person against the class and comparison groups. It shows whether the profile is even or dips in one place.
 
 *Data:* Results per sub-competence and person · *Library:* `<tba3-netzdiagramm>` · *Found at:* zepf (RPTU)
 
@@ -244,7 +244,7 @@ Several sub-competences, one per axis, a person against the class and comparison
 
 ### Context characteristic as a ring
 
-One categorical characteristic of the group — socio-economic status, participation rate, gender, language at home — as a ring with a legend, the centre carrying the total or the median category. Results cannot be placed without the composition of the group; hence this ring appears four times side by side in the school report.
+One categorical characteristic of the group (socio-economic status, participation rate, gender, language at home) as a ring with a legend; the centre shows the total or the median category. Results cannot be interpreted without the composition of the group, so the school report shows four such rings side by side.
 
 *Data:* Covariates per student · *Library:* `<tba3-kontextmerkmal-ring>` · *Found at:* indibit
 
@@ -254,7 +254,7 @@ One categorical characteristic of the group — socio-economic status, participa
 
 ### Learning progress as figures
 
-Every student as their own figure on a plane of measurement point and ability, the competence levels as named zones rather than numbers. In the repeated measurement they are birds: flight height is the score, the species is the training group (Silbenmöwe, Wortfink, Textadler, by score thresholds at the last measurement), one flock per measurement point — a display a third-grader can read about herself.
+Every student as their own figure on a plane of measurement point and ability, the competence levels as named zones rather than numbers. In the repeated measurement they are birds: flight height is the score, the species is the training group (Silbenmöwe, Wortfink, Textadler, by score thresholds at the last measurement), one flock per measurement point. A third-grader can read this display about herself.
 
 *Data:* Several measurements per student · *Library:* `<tba3-lernverlauf-figuren>` · *Found at:* kompetenztest.de (FSU Jena)
 
@@ -264,11 +264,11 @@ Every student as their own figure on a plane of measurement point and ability, t
 
 ## Report elements
 
-Groupings that make sense in the subject — the actual report format. An element answers a question someone in the staff room really asks, and can be reused on its own.
+Groupings that make sense for the subject, i.e. the actual report format. An element answers a question from the teaching staff and can be reused on its own.
 
 ### Comparison levels
 
-The same figure side by side at several reference levels: class, school, fair comparison with structurally similar schools, district, state. Without a reference level a result is not a statement.
+The same figure side by side at several reference levels: class, school, fair comparison with structurally similar schools, district, state. Without a reference level a result cannot be interpreted.
 
 *Data:* The same resource at several levels · *Library:* `<tba3-kompetenzstufen-leiste>` · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
 
@@ -278,7 +278,7 @@ The same figure side by side at several reference levels: class, school, fair co
 
 ### Strengths and development needs
 
-Characteristics ordered by their distance from the expectation — read from the top they are strengths, from the bottom development needs. One calculation, two ends, and no ranking of people.
+Characteristics ordered by their distance from the expectation: strengths at the top, development needs at the bottom. Both come from the same calculation; people are not ranked.
 
 *Data:* Items or characteristics against a reference value · *Library:* `<tba3-aufgaben-tabelle>` · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin
 
@@ -288,7 +288,7 @@ Characteristics ordered by their distance from the expectation — read from the
 
 ### Support groups
 
-Learners bundled by support level, adjustable by hand. The hand-over point outwards: what gets passed on is not a result value but a group with a clear need.
+Learners bundled by support level, adjustable by hand. This is where the report passes something on: a group with a clear need, not a single result value.
 
 *Data:* Results per student plus a rule · *Library:* `<tba3-schueler-tabelle>` · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin
 
@@ -298,7 +298,7 @@ Learners bundled by support level, adjustable by hand. The hand-over point outwa
 
 ### Material link-up
 
-From a finding to fitting support material without leaving the application. The step that decides whether a report changes anything or merely describes.
+From a finding to fitting support material without leaving the application. With this step a report goes beyond description.
 
 *Data:* A characteristic or support group as a query · *Library:* `<tba3-materialanbindung>` · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
 
@@ -306,13 +306,13 @@ From a finding to fitting support material without leaving the application. The 
 
 ### Learning paths from item recommendations
 
-The teacher assembles learning paths from recommended items, which students work through and tick off. Closes the gap between finding and teaching: what a report recommends ends up as a task with the children.
+The teacher assembles learning paths from recommended items, which students work through and tick off. This way, what a report recommends reaches the children as tasks.
 
-*Data:* Item catalogue and recommendations — not part of the API (the material draft touches on it) · *Library:* `<tba3-lernpfade>` · *Found at:* ISQ Berlin
+*Data:* Item catalogue and recommendations; not part of the API (the material draft touches on it) · *Library:* `<tba3-lernpfade>` · *Found at:* ISQ Berlin
 
 ### Item browser
 
-Search, view, collect and assign items — the item itself rather than only its identifier. Only then can one check whether a striking solution frequency was about ability or about the item.
+Search, view, collect and assign items, showing the item itself and not only its identifier. This makes it possible to check whether a striking solution frequency was due to ability or to the item.
 
 *Data:* An item catalogue with content · *Library:* `<tba3-aufgabenbrowser>` · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin
 
@@ -320,7 +320,7 @@ Search, view, collect and assign items — the item itself rather than only its 
 
 ### Individual report
 
-One person’s own report: what I could already do, where the next step lies — no ranking, no mark. The same data as the group view, a different responsibility.
+One person’s own report: what could I already do, where is the next step? No ranking and no mark. The data are the same as in the group view; the responsibility is different.
 
 *Data:* One student’s results · *Library:* `<tba3-einzelbericht>` · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin
 
@@ -328,15 +328,15 @@ One person’s own report: what I could already do, where the next step lies —
 
 ### Guided sequence
 
-The report as a numbered sequence rather than a dashboard. Whoever does not handle test data daily is given an order — in the mathematics report it is seven steps.
+The report as a numbered sequence rather than a dashboard. Readers who do not work with test data every day are given an order; in the mathematics report it has seven steps.
 
-*Data:* The same data, only in a fixed order · *Library:* `<tba3-gefuehrter-ablauf>` · *Named by:* kompetenztest.de (FSU Jena)
+*Data:* The same data in a fixed order · *Library:* `<tba3-gefuehrter-ablauf>` · *Named by:* kompetenztest.de (FSU Jena)
 
 ![Footer of the class report with back and next buttons and seven dots for the steps, the second active](/beispiele/bilder/originale/gefuehrter-ablauf.jpg "Original: kompetenztest.de (FSU Jena), Competence status, mathematics: class report, grade 8")
 
 ### Automatic insights
 
-Sentences generated from distribution, comparison and development, depending on the filters set. It saves the reader the reading — and the chance to read it differently. Hence a sentence must name its calculation.
+Sentences generated from distribution, comparison and development, depending on the filters set. They save the reader the work of reading the data, but also take away the chance to read it differently. Each sentence should therefore state how it was calculated.
 
 *Data:* The filters set and their results · *Library:* `<tba3-hinweise>` · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
 
@@ -344,7 +344,7 @@ Sentences generated from distribution, comparison and development, depending on 
 
 ### Awards
 
-Rule-based highlights — “clearly above the district average”, “outperforms structurally comparable schools”. It works only as long as the rule is visible; otherwise it is a ranking with a friendly name.
+Rule-based highlights such as “clearly above the district average” or “outperforms structurally comparable schools”. They are only comprehensible when the rule is disclosed; otherwise they act as a ranking.
 
 *Data:* Comparison values plus a disclosed rule · *Library:* `<tba3-auszeichnungen>` · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin
 
@@ -354,13 +354,13 @@ Rule-based highlights — “clearly above the district average”, “outperfor
 
 Self-efficacy and teaching quality from the accompanying questionnaire, per class as a box plot or stacked bar and over time. Puts how the class sees its teaching and itself next to the test result.
 
-*Data:* Questionnaire data — not part of the API · *Library:* `<tba3-fragebogenskalen>` · *Found at:* zepf (RPTU)
+*Data:* Questionnaire data, not part of the API · *Library:* `<tba3-fragebogenskalen>` · *Found at:* zepf (RPTU)
 
 ![Stacked bars of self-efficacy per class and for the school in four rating bands](/beispiele/bilder/originale/fragebogenskalen.jpg "Original: zepf (RPTU), School leadership")
 
 ### Standard attainment
 
-One percentage as a headline — how many reach the minimum standard — with a bar per subject or domain beneath it. The number everyone asks for first, with its breakdown right next to it so it does not stand alone.
+One percentage as a headline (how many reach the minimum standard), with a bar per subject or domain beneath it. The figure people ask for first is shown together with its breakdown.
 
 *Data:* Competence levels per domain · *Library:* `<tba3-standard-erreichung>` · *Found at:* indibit
 
@@ -370,7 +370,7 @@ One percentage as a headline — how many reach the minimum standard — with a 
 
 ### Report card sentences
 
-Sentences formulated from the results, to adopt and adapt. The step a teacher takes after the report anyway — and the only block here whose output is text rather than a picture.
+Sentences formulated from the results, to adopt and adapt. Teachers take this step after the report anyway. It is the only block here whose output is text rather than a chart.
 
 *Data:* Competence levels per student or group · *Library:* `<tba3-zeugnissaetze>` · *Found at:* kompetenztest.de (FSU Jena)
 
@@ -380,7 +380,7 @@ Sentences formulated from the results, to adopt and adapt. The step a teacher ta
 
 ### Self-assessment against result
 
-What the student thinks she can do, next to what the test measures. The gap between the two is often the more interesting finding than the result alone — and it appears in no report that knows only results. In the original on five steps against the competence level; one step apart counts as matching.
+What the student thinks she can do, next to what the test measures. The gap between the two is often more informative for teaching than the result alone; a report that contains only test results does not show it. In the original the self-assessment uses five steps and is compared with the competence level; one step apart counts as matching.
 
 *Data:* Collected self-assessment, not part of the API · *Library:* `<tba3-selbsteinschaetzung>` · *Found at:* kompetenztest.de (FSU Jena)
 
@@ -390,7 +390,7 @@ What the student thinks she can do, next to what the test measures. The gap betw
 
 ### Item preview
 
-The item itself in an overlay, opened from the table. Without it a striking solution frequency is a number about which one cannot decide whether it was about ability or about the item.
+The item itself in an overlay, opened from the table. Without it, one cannot tell whether a striking solution frequency was due to ability or to the item.
 
 *Data:* Item content, not only identifier and statistics · *Library:* `<tba3-aufgabenvorschau>` · *Found at:* kompetenztest.de (FSU Jena), zepf (RPTU)
 
@@ -398,11 +398,11 @@ The item itself in an overlay, opened from the table. Without it a striking solu
 
 ## Frame
 
-What every report needs regardless of subject and year: who may see what, how selections are made, how something is kept and recalled, and how the whole stays understandable and operable.
+What every report needs regardless of subject and year: who may see what, how selections are made, how something is kept and recalled, and how the application stays understandable and usable.
 
 ### Role views
 
-Cascading views of the same data: supervision sees the district, leadership the school, the teacher the class and individual students, the student their own results. One library, four compositions.
+Cascading views of the same data: supervision sees the district, leadership the school, the teacher the class and individual students, the student their own results. All four views are composed from the same library.
 
 *Data:* The level and permissions of the signed-in person · *Library:* none yet · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin
 
@@ -410,7 +410,7 @@ Cascading views of the same data: supervision sees the district, leadership the 
 
 ### Filter bar
 
-Level, subject, year, data type. The selection belongs in the address bar, otherwise a view cannot be shared and the back button does the wrong thing.
+Selection by level, subject, year and data type. The selection should be kept in the address bar so that a view can be shared as a link and the back button works as expected.
 
 *Data:* The vocabulary of the API · *Library:* none yet · *Named by:* indibit, ISQ Berlin
 
@@ -418,7 +418,7 @@ Level, subject, year, data type. The selection belongs in the address bar, other
 
 ### Working state
 
-Saving and recalling the filters set, notes and comments. A report is rarely read in one sitting; without a working state every meeting starts over.
+Saving and recalling the filters set, notes and comments. A report is rarely worked through in one sitting; without a saved working state every meeting starts from scratch.
 
 *Data:* The signed-in person’s profile · *Library:* none yet · *Named by:* ISQ Berlin, zepf (RPTU)
 
@@ -426,7 +426,7 @@ Saving and recalling the filters set, notes and comments. A report is rarely rea
 
 ### Export the report
 
-A version that leaves the device — bound to the filters set and, where sensible, editable before export. In a meeting there is paper on the table, not a dashboard.
+A version that leaves the device, bound to the filters set and, where sensible, editable before export. Meetings usually work with paper, not with a dashboard.
 
 *Data:* The current state of the view · *Library:* none yet · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin
 
@@ -434,37 +434,37 @@ A version that leaves the device — bound to the filters set and, where sensibl
 
 ### Explanatory texts
 
-Tooltips, a glossary, onboarding tours per role. Kept independent of the data — at zepf in separate JSON files — so the text can change without touching the analysis.
+Tooltips, a glossary, onboarding tours per role. Kept independent of the data (at zepf in separate JSON files) so the text can change without touching the analysis.
 
-*Data:* None — deliberately kept separate · *Library:* none yet · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin, zepf (RPTU)
+*Data:* None; deliberately kept separate from the data · *Library:* none yet · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin, zepf (RPTU)
 
 ![Side panel “Results in detail – help & operation” with a read-aloud button and numbered explanations of views, options, characteristics and sorting](/beispiele/bilder/originale/erklaertexte.jpg "Original: kompetenztest.de (FSU Jena), Competence status, mathematics: class report, grade 8")
 
 ### Bilingualism
 
-German and English in the same application. The choice belongs to the reader and holds across all views; sample data stays untranslated because in operation it comes from the API.
+German and English in the same application. The reader chooses the language, and the choice applies to all views; sample data stays untranslated because in operation it comes from the API.
 
-*Data:* None — labels, not results · *Library:* none yet · *Named by:* ISQ Berlin
+*Data:* None; labels only, no results · *Library:* none yet · *Named by:* ISQ Berlin
 
 ### Accessibility
 
-Contrast, keyboard operation, meaning not carried by colour alone. Made checkable rather than aspired to: indibit runs WCAG 2.1 AA as a fixed process step (95/100), while ISQ states it is aimed at and not formally verified.
+Contrast, keyboard operation, meaning not carried by colour alone. The status differs: indibit checks WCAG 2.1 AA as a fixed process step (95/100), while ISQ states accessibility as a goal that is not formally verified.
 
-*Data:* None — a property of every display · *Library:* none yet · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin
+*Data:* None; a property of every display · *Library:* none yet · *Named by:* kompetenztest.de (FSU Jena), ISQ Berlin
 
 ### Names versus codes
 
-A switch that replaces names with codes and leaves the results standing. Anyone discussing a report on a projector or in a screen share needs exactly this — and needs it as one action, not as preparation.
+A switch that replaces names with codes and leaves the results standing. Anyone discussing a report on a projector or in a screen share needs this as a single action, without preparation.
 
-*Data:* None — a display decision · *Library:* none yet · *Found at:* kompetenztest.de (FSU Jena)
+*Data:* None; a display decision · *Library:* none yet · *Found at:* kompetenztest.de (FSU Jena)
 
 ![“Names / Codes” toggle set to “Codes”, the birds carry three-letter codes instead of names](/beispiele/bilder/originale/pseudonymisierung.jpg "Original: kompetenztest.de (FSU Jena), Repeated measurement, German, grade 3")
 
 ### Glossary with search
 
-The technical terms in one place, searchable, reachable from every view. “Competence level”, “fair comparison”, “solution frequency” are not self-explanatory to readers, and a tooltip only answers the question asked at that exact spot.
+The technical terms in one place, searchable, reachable from every view. “Competence level”, “fair comparison”, “solution frequency” are not self-explanatory to readers; a tooltip explains a term only where it appears.
 
-*Data:* None — kept independent of the data · *Library:* `<tba3-glossar>` · *Found at:* zepf (RPTU)
+*Data:* None; independent of the data · *Library:* `<tba3-glossar>` · *Found at:* zepf (RPTU)
 
 ![Glossary with a search field and expandable terms, the first entry “competence level (primary)” opened](/beispiele/bilder/originale/glossar-mit-suche.jpg "Original: zepf (RPTU), Mathematics, grade 3")
 
@@ -472,7 +472,7 @@ The technical terms in one place, searchable, reachable from every view. “Comp
 
 ### Export with a selection
 
-Choosing what goes in before exporting. A report containing everything does not get read; the selection is the difference between an output and a template for the meeting.
+Choosing what goes in before exporting. A report containing everything is rarely read; the selection turns the output into a usable template for the meeting.
 
 *Data:* The current state of the view plus a selection · *Library:* none yet · *Found at:* zepf (RPTU)
 
@@ -486,21 +486,20 @@ demos and their source code.
 
 **What only the survey at the artefact revealed:**
 Homogeneity of the learning group, Item ring per key idea, Solution rate by characteristic, Deviation per learning group, Table of subgroups, Two groups mirrored, Radar chart of sub-competences, Learning paths from item recommendations, Questionnaire scales next to the test result, Context characteristic as a ring, Learning progress as figures, Standard attainment, Report card sentences, Self-assessment against result, Item preview, Names versus codes, Glossary with search, Export with a selection. None of these appears in a
-progress report — which says nothing about their value, but a lot about how
-complete a project summary can be. Anyone who only reads the reports misses a
-quarter of what was built.
+progress report. Reading only the reports therefore misses part of what was
+built.
 
 **What at least three of the four institutions built independently:**
-Distribution across competence levels, Solution frequency per item, Progress across measurement points, Table per person, Comparison levels, Strengths and development needs, Support groups, Material link-up, Individual report, Automatic insights, Explanatory texts. This is the reliable core of a
-report — anyone building a new one starts here.
+Distribution across competence levels, Solution frequency per item, Progress across measurement points, Table per person, Comparison levels, Strengths and development needs, Support groups, Material link-up, Individual report, Automatic insights, Explanatory texts. These building blocks are a good
+starting point for a new report.
 
 **What is not yet a building block in `@tba3/bausteine`** (9 entries):
-Role views, Filter bar, Working state, Export the report, Explanatory texts, Bilingualism, Accessibility, Names versus codes, Export with a selection. Some of these are not
-visualisations but frames, and do not belong in a visualisation library either.
-The rest is a list of open work.
+Role views, Filter bar, Working state, Export the report, Explanatory texts, Bilingualism, Accessibility, Names versus codes, Export with a selection. These are properties of the
+whole application rather than single displays, so they do not belong in a
+library of displays. The insights from the reports describe them in the section
+“What applies to the whole application”.
 
 **What the library contains without any progress report naming it**
 (2 entries): Expectation against result, Mean with uncertainty.
-This is no criticism of the reports — they describe what the groups asked for,
-not everything on screen. But it is the part of the catalogue that lacks
-evidence, and that should be visible.
+The reports describe what the groups asked for, not every display. These
+entries therefore lack evidence from the reports.

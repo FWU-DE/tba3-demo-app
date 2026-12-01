@@ -84,7 +84,7 @@ export async function manifest() {
       plan.titel,
       katalog ? katalog.zweck.de : null,
       `Daten aus: ${plan.endpunkt}`,
-    ].filter(Boolean).join(' — ');
+    ].filter(Boolean).join('. ').replace(/([.?!])\. /g, '$1 ');
     modules.push({
       kind: 'javascript-module',
       path: pfad,

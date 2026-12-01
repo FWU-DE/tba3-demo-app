@@ -43,8 +43,8 @@ export const TEXTE = {
 
   index: {
     ausDenRueckmeldungen: {
-      de: 'Aus den Rückmeldungen des Konsortiums — gefunden bei {traeger}, nicht hier erfunden.',
-      en: 'From the reports of the consortium — found at {traeger}, not invented here.',
+      de: 'Aus den Rückmeldungen des Konsortiums, übernommen von {traeger}.',
+      en: 'From the reports of the consortium, taken from {traeger}.',
     },
     ueberschrift: { de: 'Komponentenkatalog', en: 'Component catalogue' },
     zielgruppe: { de: 'Ohne Technikkenntnisse', en: 'No technical background needed' },
@@ -201,8 +201,8 @@ export const TEXTE = {
       clustern: { de: 'Clustern', en: 'Cluster' },
       alleAlsGruppen: { de: 'Alle als Gruppen →', en: 'All as groups →' },
       gruppenExportHinweis: {
-        de: 'Gruppen-Export — in der Demo nicht umgesetzt',
-        en: 'Group export — not implemented in the demo',
+        de: 'Gruppen-Export (in der Demo nicht umgesetzt)',
+        en: 'Group export (not implemented in the demo)',
       },
       rohwert: { de: 'Rohwert (gesamt)', en: 'Raw score (overall)' },
     },
@@ -234,8 +234,8 @@ export const TEXTE = {
     kontext: {
       titel: { de: 'Kontextmerkmal als Ring', en: 'Context characteristic as a ring' },
       zweck: {
-        de: 'Wer ist diese Gruppe? Eine Lösungsquote von 62 % heißt etwas anderes, wenn die Hälfte der Klasse nicht mitgeschrieben hat. Aus der Schulrückmeldung von indibit, wo vier dieser Ringe nebeneinander stehen.',
-        en: 'Who is this group? A solution rate of 62 % means something different if half the class did not sit the test. From indibit’s school report, where four of these rings stand side by side.',
+        de: 'Zeigt, wie sich die Gruppe zusammensetzt. Eine Lösungsquote von 62 % ist anders zu lesen, wenn die Hälfte der Klasse nicht mitgeschrieben hat. Aus der Schulrückmeldung von indibit, wo vier dieser Ringe nebeneinander stehen.',
+        en: 'Shows how the group is composed. A solution rate of 62 % reads differently if half the class did not sit the test. From indibit’s school report, where four of these rings stand side by side.',
       },
       geschlecht: { de: 'Geschlecht', en: 'Gender' },
       sprache: { de: 'Sprache zuhause', en: 'Language at home' },
@@ -262,16 +262,16 @@ export const TEXTE = {
       },
       endpunkte: { gruppe: { de: 'Kovariaten je Schüler:in', en: 'Covariates per student' } },
       hinweis: {
-        de: 'Gezählt wird je Schüler:in einmal — die Antwort führt einen Eintrag je Domäne, sonst zählte jede Person doppelt.',
-        en: 'Counted once per student — the response carries one entry per domain, otherwise every person would count twice.',
+        de: 'Jede Schüler:in wird einmal gezählt. Die Antwort führt einen Eintrag je Domäne, sonst zählte jede Person doppelt.',
+        en: 'Each student is counted once. The response carries one entry per domain; otherwise every person would count twice.',
       },
     },
 
     standard: {
       titel: { de: 'Standard-Erreichung', en: 'Standard attainment' },
       zweck: {
-        de: 'Die eine Zahl, nach der zuerst gefragt wird, mit ihrer Aufschlüsselung daneben. 80 % über alle Fächer, davon ein Fach bei 55 %, ist kein Ergebnis von 80 % — es ist ein Problem in einem Fach.',
-        en: 'The number everyone asks for first, with its breakdown next to it. 80 % across all subjects with one at 55 % is not a result of 80 % — it is a problem in one subject.',
+        de: 'Die Zahl, nach der meist zuerst gefragt wird, mit ihrer Aufschlüsselung daneben. Liegen alle Fächer zusammen bei 80 % und ein Fach bei 55 %, verdeckt die Gesamtzahl das Problem in diesem Fach.',
+        en: 'The figure usually asked for first, with its breakdown next to it. If all subjects together are at 80 % and one subject is at 55 %, the overall figure hides the problem in that subject.',
       },
       label: { de: 'Mindeststandard erreicht', en: 'Minimum standard reached' },
       bewertung: {
@@ -289,16 +289,16 @@ export const TEXTE = {
       },
       endpunkte: { gruppe: { de: 'Kompetenzstufen je Domäne', en: 'Competence levels per domain' } },
       hinweis: {
-        de: 'Stufe I gilt als unter dem Mindeststandard, alle übrigen als darüber — so ist die Stufe definiert, nicht so ist es gewählt.',
-        en: 'Level I counts as below the minimum standard, all others as at or above — that is how the level is defined, not a choice made here.',
+        de: 'Stufe I gilt als unter dem Mindeststandard, alle übrigen als darüber . Das folgt aus der Definition der Stufe.',
+        en: 'Level I counts as below the minimum standard, all others as at or above . This follows from the definition of the level.',
       },
     },
 
     saetze: {
       titel: { de: 'Zeugnissätze', en: 'Report card sentences' },
       zweck: {
-        de: 'Der einzige Baustein, dessen Ausgabe Text ist. Aus der Messwiederholung des kompetenztest.de, wo „Zeugnissätze" ein eigener Reiter neben Grafik und Tabelle ist — der Schritt, den eine Lehrkraft nach der Rückmeldung ohnehin tut.',
-        en: 'The only block whose output is text. From kompetenztest.de’s repeated measurement, where “report card sentences” is a tab of its own next to chart and table — the step a teacher takes after the report anyway.',
+        de: 'Der einzige Baustein, der Text ausgibt. Aus der Messwiederholung des kompetenztest.de, wo „Zeugnissätze" ein eigener Reiter neben Grafik und Tabelle ist. Solche Sätze schreiben Lehrkräfte nach der Rückmeldung ohnehin.',
+        en: 'The only block that outputs text. From kompetenztest.de’s repeated measurement, where “report card sentences” is a tab of its own next to chart and table. Teachers write such sentences after the report anyway.',
       },
       vorschlaege: { de: 'Vorschläge für das Zeugnis', en: 'Suggestions for the report card' },
       vorgabeLeer: {
@@ -322,14 +322,14 @@ export const TEXTE = {
       grundlageUnter: { de: '{unterAnteil} % auf Stufe I im Bereich {domaene}', en: '{unterAnteil} % at level I in {domaene}' },
       props: {
         titel: { de: 'Überschrift über der Liste.', en: 'Heading above the list.' },
-        saetze: { de: 'Die Vorlagen. Der Baustein formuliert nicht selbst — wie über eine Lerngruppe geschrieben wird, gehört nicht in eine Visualisierungsbibliothek.', en: 'The templates. The block does not formulate on its own — how one writes about a class does not belong in a visualisation library.' },
+        saetze: { de: 'Die Vorlagen. Der Baustein formuliert nicht selbst, denn wie über eine Lerngruppe geschrieben wird, gehört nicht in eine Visualisierungsbibliothek.', en: 'The templates. The block does not formulate on its own, because how one writes about a class does not belong in a visualisation library.' },
         werte: { de: 'Die Werte für die Platzhalter.', en: 'The values for the placeholders.' },
         leerHinweis: { de: 'Was dasteht, wenn keine Vorlage zutrifft.', en: 'What stands there when no template applies.' },
       },
       endpunkte: { gruppe: { de: 'Kompetenzstufen der Gruppe', en: 'Competence levels of the group' } },
       hinweis: {
-        de: 'Gewählt wird die Domäne mit dem größten Anteil unter Mindeststandard — über die wird im Zeugnis am ehesten etwas zu sagen sein.',
-        en: 'The domain with the largest share below the minimum standard is chosen — that is the one most likely to warrant a sentence.',
+        de: 'Gewählt wird die Domäne mit dem größten Anteil unter Mindeststandard, weil dazu im Zeugnis am ehesten etwas zu sagen ist.',
+        en: 'The domain with the largest share below the minimum standard is chosen, because it is the most likely to warrant a sentence.',
       },
     },
 
@@ -339,8 +339,8 @@ export const TEXTE = {
       keineDaten: { de: 'Keine Daten.', en: 'No data.' },
       gesamt: { de: 'Gesamt', en: 'Overall' },
       mockHinweis: {
-        de: '{fehler} — Läuft der Mock-Server auf localhost:8000?',
-        en: '{fehler} — is the mock server running on localhost:8000?',
+        de: '{fehler}. Läuft der Mock-Server auf localhost:8000?',
+        en: '{fehler}. Is the mock server running on localhost:8000?',
       },
       neu: { de: 'Neu', en: 'New' },
       schule: { de: 'Schule', en: 'School' },
@@ -358,12 +358,12 @@ export const TEXTE = {
 
     stufen: {
       titel: {
-        de: 'Kompetenzstufenverteilung — Klasse · Schule · Fairer Vergleich · Bundesland',
-        en: 'Competence level distribution — class · school · fair comparison · state',
+        de: 'Kompetenzstufenverteilung: Klasse · Schule · Fairer Vergleich · Bundesland',
+        en: 'Competence level distribution: class · school · fair comparison · state',
       },
       beschreibung: {
-        de: 'Horizontale Stapelbalken für jede Ebene: Anteile der Schüler*innen in den Kompetenzstufen I–V. Mit optionalem <strong>Fairen Vergleich</strong> (⚖ Standorttyp) — Referenz zu Schulen mit ähnlicher sozialer Zusammensetzung.',
-        en: 'Horizontal stacked bars for every level: the share of students in competence levels I–V. With an optional <strong>fair comparison</strong> (⚖ site type) — a reference to schools with a similar social composition.',
+        de: 'Horizontale Stapelbalken für jede Ebene: Anteile der Schüler*innen in den Kompetenzstufen I–V. Mit optionalem <strong>Fairen Vergleich</strong> (⚖ Standorttyp) als Referenz: Schulen mit ähnlicher sozialer Zusammensetzung.',
+        en: 'Horizontal stacked bars for every level: the share of students in competence levels I–V. With an optional <strong>fair comparison</strong> (⚖ site type) as a reference: schools with a similar social composition.',
       },
       fairerVergleich: { de: 'Fairer Vergleich', en: 'Fair comparison' },
       fairHinweis: {
@@ -398,8 +398,8 @@ export const TEXTE = {
         land: { de: 'Verteilung auf Bundeslandebene (Referenz)', en: 'Distribution at state level (reference)' },
       },
       hinweis: {
-        de: 'Jede Antwort ist ein Array von Value-Groups (eine pro Domäne). Die Komponente benötigt aufbereitete rows-Objekte — siehe Verwendungsbeispiel für das Mapping.',
-        en: 'Every response is an array of value groups (one per domain). The component needs prepared rows objects — see the usage example for the mapping.',
+        de: 'Jede Antwort ist ein Array von Value-Groups (eine pro Domäne). Die Komponente benötigt aufbereitete rows-Objekte; das Mapping zeigt das Verwendungsbeispiel.',
+        en: 'Every response is an array of value groups (one per domain). The component needs prepared rows objects; the usage example shows the mapping.',
       },
     },
 
@@ -411,7 +411,7 @@ export const TEXTE = {
         xAxisLabel: { de: "'Lösungsquote (%)'", en: "'Solution rate (%)'" },
       },
       eins: {
-        titel: { de: 'Klasse vs. Schule — Lösungshäufigkeit', en: 'Class vs. school — solution frequency' },
+        titel: { de: 'Klasse vs. Schule: Lösungshäufigkeit', en: 'Class vs. school: solution frequency' },
         beschreibung: {
           de: 'Diamant = Lösungshäufigkeit der Klasse pro Aufgabe. Aufgaben sortiert nach Bandmitte, sodass das Band als „blauer Fluss“ von oben-rechts nach unten-links fließt. Sinnvoll für Aggregate: beide Seiten sind Mittelwerte, kein Einzelpersonenvergleich.',
           en: 'Diamond = the class’s solution frequency per exercise. Exercises sorted by the middle of the band, so the band flows as a “blue river” from top right to bottom left. Useful for aggregates: both sides are means, not a comparison of individuals.',
@@ -430,7 +430,7 @@ export const TEXTE = {
         band: { de: 'Schulverteilung (MW ± 1 SD)', en: 'School distribution (mean ± 1 SD)' },
       },
       zwei: {
-        titel: { de: 'Schule vs. Bundesland — Lösungshäufigkeit', en: 'School vs. state — solution frequency' },
+        titel: { de: 'Schule vs. Bundesland: Lösungshäufigkeit', en: 'School vs. state: solution frequency' },
         beschreibung: {
           de: 'Diamant = schulweite Lösungshäufigkeit pro Aufgabe. Band = Landesverteilung (MW ± 1 SD) als Referenz.',
           en: 'Diamond = the school-wide solution frequency per exercise. Band = state distribution (mean ± 1 SD) as the reference.',
@@ -443,8 +443,8 @@ export const TEXTE = {
           en: '<code>/schools/{id}/items</code> → diamond &nbsp;·&nbsp; <code>/states/{id}/items</code> → band (reference). The API delivers mean&nbsp;+&nbsp;SD already aggregated.',
         },
         apiHinweis: {
-          de: 'Beide Werte kommen direkt aus den API-Endpunkten — keine granularen Schülerdaten nötig.',
-          en: 'Both values come straight from the API endpoints — no granular student data needed.',
+          de: 'Beide Werte kommen direkt aus den API-Endpunkten; granulare Schülerdaten sind nicht nötig.',
+          en: 'Both values come straight from the API endpoints; granular student data is not needed.',
         },
         marker: { de: 'Schulmittelwert', en: 'School mean' },
         band: { de: 'Landesverteilung (MW ± 1 SD)', en: 'State distribution (mean ± 1 SD)' },
@@ -504,8 +504,8 @@ export const TEXTE = {
           en: 'State-wide solution rates for the band (variant 2)',
         },
         schueler: {
-          de: 'Schülerindividuelle Lösungen — Grundlage des Perzentilrang-Modus (Schüler:in gegen Klasse)',
-          en: 'Per-student answers — the basis of the percentile mode (student against class)',
+          de: 'Schülerindividuelle Lösungen, Grundlage des Perzentilrang-Modus (Schüler:in gegen Klasse)',
+          en: 'Per-student answers, the basis of the percentile mode (student against class)',
         },
       },
       hinweis: {
@@ -516,8 +516,8 @@ export const TEXTE = {
 
     tabelle: {
       titel: {
-        de: 'Lösungsquoten auf Aufgabenebene — Klasse · Schule · Bundesland',
-        en: 'Solution rates at exercise level — class · school · state',
+        de: 'Lösungsquoten auf Aufgabenebene: Klasse · Schule · Bundesland',
+        en: 'Solution rates at exercise level: class · school · state',
       },
       beschreibung: {
         de: 'Eine Tabelle je Domäne, sortierbar nach jeder Spalte: Aufgabennummer, Name der Aufgabe, Kompetenzstufe, Lösungsquote der Lerngruppe und die Abweichung von der gewählten Referenz.',
@@ -605,8 +605,8 @@ export const TEXTE = {
       },
       endpunkte: {
         schueler: {
-          de: 'Schülerindividuelle Item-Lösungsquoten — Basis für X/Y-Position im Scatter',
-          en: 'Per-student item solution rates — the basis for the x/y position in the scatter plot',
+          de: 'Schülerindividuelle Item-Lösungsquoten, Basis für die X/Y-Position im Scatter',
+          en: 'Per-student item solution rates, the basis for the x/y position in the scatter plot',
         },
       },
       hinweis: {
@@ -617,8 +617,8 @@ export const TEXTE = {
 
     bista: {
       titel: {
-        de: 'Kompetenzverteilung Einzelschüler — BISTA-Werte-Strahl',
-        en: 'Competence distribution per student — BISTA scale',
+        de: 'Kompetenzverteilung Einzelschüler: BISTA-Werte-Strahl',
+        en: 'Competence distribution per student: BISTA scale',
       },
       beschreibung: {
         de: 'Zeigt alle Schüler*innen als Avatar mit Initialen auf einem horizontalen BISTA-Wertestrahl; wer denselben Wert hat, steht übereinander. Die Kompetenzstreifen (KS I–III) kommen von außen, weil ihre Schwellen an Fach und Jahrgang hängen. Mouseover öffnet den Hinweis des Bausteins, ein Klick meldet <code>schueler-gewaehlt</code>.',
@@ -633,8 +633,8 @@ export const TEXTE = {
         en: 'Student data with BISTA values · class or school level',
       },
       tooltipZusatz: {
-        de: 'Standalone — kann überall eingebettet werden',
-        en: 'Standalone — can be embedded anywhere',
+        de: 'Standalone, kann überall eingebettet werden',
+        en: 'Standalone, can be embedded anywhere',
       },
       props: {
         schueler: {
@@ -661,13 +661,13 @@ export const TEXTE = {
       },
       endpunkte: {
         schueler: {
-          de: 'Schülerindividuelle Items inkl. Gesamtscore — Basis für BISTA-Werte',
-          en: 'Per-student items including the overall score — the basis for the BISTA values',
+          de: 'Schülerindividuelle Items inkl. Gesamtscore, Basis für die BISTA-Werte',
+          en: 'Per-student items including the overall score, the basis for the BISTA values',
         },
       },
       hinweis: {
-        de: 'Der Baustein benötigt BISTA-Werte pro Schüler:in. Diese werden typischerweise aus dem ?type=students-Endpunkt abgeleitet (Gesamtscore → BISTA-Skala). In welcher Zone ein Wert liegt, ergibt sich aus den übergebenen Schwellen — der Baustein schreibt keine fest.',
-        en: 'The building block needs a BISTA value per student. These are typically derived from the ?type=students endpoint (overall score → BISTA scale). Which band a value falls into follows from the thresholds you pass — the building block fixes none of them.',
+        de: 'Der Baustein benötigt BISTA-Werte pro Schüler:in. Diese werden typischerweise aus dem ?type=students-Endpunkt abgeleitet (Gesamtscore → BISTA-Skala). In welcher Zone ein Wert liegt, ergibt sich aus den übergebenen Schwellen; der Baustein legt keine fest.',
+        en: 'The building block needs a BISTA value per student. These are typically derived from the ?type=students endpoint (overall score → BISTA scale). Which band a value falls into follows from the thresholds you pass; the building block sets none of them.',
       },
     },
 
@@ -681,12 +681,12 @@ export const TEXTE = {
         en: 'A sortable table with stacked bars of correct, skipped and wrong per student and competence area. Rows can be selected; absent students are listed last, with the reason.',
       },
       merkmale: {
-        de: 'Kein Rot gegen Grün — die Balken nehmen Marken- und Bewertungsfarbe des Themas · Sortierbar nach jedem Bereich · Auswahl meldet `auswahl-geaendert`',
-        en: 'No red against green — the bars take the theme’s brand and rating colours · sortable by any area · selection emits `auswahl-geaendert`',
+        de: 'Kein Rot gegen Grün: die Balken nehmen Marken- und Bewertungsfarbe des Themas · Sortierbar nach jedem Bereich · Auswahl meldet `auswahl-geaendert`',
+        en: 'No red against green: the bars take the theme’s brand and rating colours · sortable by any area · selection emits `auswahl-geaendert`',
       },
       ausgewaehlt: {
-        de: '{n} Schüler:innen ausgewählt — die Ansicht hält die Auswahl, das Element meldet sie nur.',
-        en: '{n} students selected — the view keeps the selection, the element only reports it.',
+        de: '{n} Schüler:innen ausgewählt. Die Ansicht hält die Auswahl, das Element meldet sie nur.',
+        en: '{n} students selected. The view keeps the selection, the element only reports it.',
       },
       bereiche: {
         insgesamt: { de: 'Insgesamt', en: 'Overall' },
@@ -719,18 +719,18 @@ export const TEXTE = {
           en: 'Area key to sort by, or “name”. Absent students stay at the end regardless.',
         },
         auswahl: {
-          de: 'Kennungen der ausgewählten Zeilen. Wer sie bindet, behält die Auswahl über Datenwechsel hinweg in der Hand.',
-          en: 'Ids of the selected rows. Binding them keeps the selection under your control across data changes.',
+          de: 'Kennungen der ausgewählten Zeilen. Gebunden bleibt die Auswahl auch bei wechselnden Daten erhalten.',
+          en: 'Ids of the selected rows. When bound, the selection persists across data changes.',
         },
         auswaehlbar: {
-          de: 'Auswahlspalte überhaupt zeigen. Ohne Auswahl bleibt die Tabelle eine reine Anzeige.',
-          en: 'Whether to show the selection column at all. Without it the table is display-only.',
+          de: 'Ob die Auswahlspalte gezeigt wird. Ohne sie ist die Tabelle eine reine Anzeige.',
+          en: 'Whether to show the selection column. Without it the table is display-only.',
         },
       },
       endpunkte: {
         schueler: {
-          de: 'Schülerindividuelle Lösungsquoten — eine Value-Group pro Schüler:in und Domäne',
-          en: 'Per-student solution rates — one value group per student and domain',
+          de: 'Schülerindividuelle Lösungsquoten, eine Value-Group pro Schüler:in und Domäne',
+          en: 'Per-student solution rates, one value group per student and domain',
         },
       },
       hinweis: {
@@ -749,8 +749,8 @@ export const TEXTE = {
         en: '<strong>Error bar of the learning group simulated:</strong> ± 200 / √n percentage points. The interface provides no confidence interval.',
       },
       titel: {
-        de: 'Mittlere Lösungsquote — Klasse · Schule · Fairer Vergleich · Bundesland',
-        en: 'Mean solution rate — class · school · fair comparison · state',
+        de: 'Mittlere Lösungsquote: Klasse · Schule · Fairer Vergleich · Bundesland',
+        en: 'Mean solution rate: class · school · fair comparison · state',
       },
       beschreibung: {
         de: 'Diamant-Marker auf einer horizontalen Skala zeigen die mittlere Lösungsquote je Ebene.',
@@ -793,7 +793,7 @@ export const TEXTE = {
         de: 'Zeigt für jede Aufgabe, ob die Klasse über oder unter dem statistisch erwarteten Wert liegt. Der Erwartungswert wird clientseitig via <strong>Rasch-Modell</strong> aus den BISTA-Schwierigkeitsparametern und dem geschätzten Klassen-Niveau berechnet.',
         en: 'Shows, for every exercise, whether the class is above or below the statistically expected value. The expected value is computed on the client via the <strong>Rasch model</strong>, from the BISTA difficulty parameters and the estimated class level.',
       },
-      keinEndpunkt: { de: '— kein zusätzlicher Endpunkt', en: '— no extra endpoint' },
+      keinEndpunkt: { de: '(kein zusätzlicher Endpunkt)', en: '(no extra endpoint)' },
       rotHinweis: {
         de: 'Rot = systematisch unter Erwartung → didaktischer Handlungsbedarf.',
         en: 'Red = systematically below expectation → a need for teaching action.',
@@ -833,8 +833,8 @@ export const TEXTE = {
         en: 'Levels of the Common European Framework of Reference: there is no minimum standard for them. Which level would correspond to it depends on the educational track. The distribution is therefore shown without the two key figures.',
       },
       titel: {
-        de: 'Kompetenzübersicht — Ringe und Schlüsselkennzahlen',
-        en: 'Competence overview — rings and key figures',
+        de: 'Kompetenzübersicht: Ringe und Schlüsselkennzahlen',
+        en: 'Competence overview: rings and key figures',
       },
       karten: {
         verteilung: { de: 'Kompetenzstufen', en: 'Competence levels' },
@@ -847,8 +847,8 @@ export const TEXTE = {
         V: { de: 'Optimalstandard', en: 'Optimal standard' },
       },
       beschreibung: {
-        de: 'Drei Karten nebeneinander: die Verteilung auf die Kompetenzstufen und die beiden Aussagen, auf die es ankommt — „Mindeststandard und darüber“ gegen „Unter Mindeststandard“. Jede Karte trägt ihre Kennzahl im Ring und klappt auf Wunsch die Einzelwerte auf.',
-        en: 'Three cards side by side: the distribution across competence levels and the two figures that matter — “at or above the minimum standard” against “below the minimum standard”. Each card carries its figure inside the ring and unfolds the individual values on demand.',
+        de: 'Drei Karten nebeneinander: die Verteilung auf die Kompetenzstufen und die beiden Kennzahlen „Mindeststandard und darüber“ und „Unter Mindeststandard“. Jede Karte trägt ihre Kennzahl im Ring und klappt auf Wunsch die Einzelwerte auf.',
+        en: 'Three cards side by side: the distribution across competence levels and the two key figures “at or above the minimum standard” and “below the minimum standard”. Each card carries its figure inside the ring and unfolds the individual values on demand.',
       },
       props: {
         karten: {
@@ -860,8 +860,8 @@ export const TEXTE = {
           en: 'Optional heading above the cards (here the subject).',
         },
         geoeffnet: {
-          de: 'Kennungen der aufgeklappten Karten. Wer sie bindet, behält in der Hand, was offen ist.',
-          en: 'Ids of the unfolded cards. Binding them keeps control over what is open.',
+          de: 'Kennungen der aufgeklappten Karten. Gebunden lässt sich steuern, welche Karten offen sind.',
+          en: 'Ids of the unfolded cards. When bound, you control which cards are open.',
         },
         spalten: {
           de: 'Wie viele Karten nebeneinander passen sollen. Schmale Schirme brechen trotzdem um.',
@@ -888,17 +888,17 @@ export const TEXTE = {
     ContextRing: {
       titel: { de: 'Kontextmerkmal als Ring', en: 'Context characteristic as a ring' },
       beschreibung: {
-        de: 'Ein kategoriales Merkmal der Gruppe als Ring — Geschlecht, Sprache zuhause, sozioökonomischer Status. Die Mitte trägt die Gesamtzahl, bei geordneten Kategorien den Median. Aus der Schulrückmeldung von indibit, wo vier davon nebeneinander stehen.',
-        en: 'One categorical characteristic of the group as a ring — gender, language at home, socio-economic status. The centre carries the total, or the median for ordered categories. From indibit’s school report, where four of them stand side by side.',
+        de: 'Ein kategoriales Merkmal der Gruppe als Ring, etwa Geschlecht, Sprache zuhause oder sozioökonomischer Status. Die Mitte trägt die Gesamtzahl, bei geordneten Kategorien den Median. Aus der Schulrückmeldung von indibit, wo vier davon nebeneinander stehen.',
+        en: 'One categorical characteristic of the group as a ring, such as gender, language at home or socio-economic status. The centre carries the total, or the median for ordered categories. From indibit’s school report, where four of them stand side by side.',
       },
       faelle: {
         de: [
-          'Wer ist diese Gruppe? Eine Lösungsquote ist ohne sie nicht einzuordnen',
+          'Die Zusammensetzung der Gruppe, ohne die eine Lösungsquote nicht einzuordnen ist',
           'Kovariaten je Schüler:in, die die Schnittstelle bereits führt',
           'Ungeordnete Kategorien bekommen eigene Farben statt der Stufenskala',
         ],
         en: [
-          'Who is this group? A solution rate cannot be placed without it',
+          'The composition of the group, without which a solution rate cannot be interpreted',
           'Covariates per student that the API already carries',
           'Unordered categories get their own colours instead of the level scale',
         ],
@@ -907,17 +907,17 @@ export const TEXTE = {
     StandardAttainment: {
       titel: { de: 'Erreichung der Bildungsstandards', en: 'Attainment of the educational standards' },
       beschreibung: {
-        de: 'Eine große Zahl mit ihrer Aufschlüsselung: wie viele erreichen den Mindeststandard, und wie verteilt sich das über die Domänen. Beides gehört zusammen — 80 % gesamt, davon eine Domäne bei 55 %, ist kein Ergebnis von 80 %.',
-        en: 'One headline figure with its breakdown: how many reach the minimum standard, and how that spreads across the domains. The two belong together — 80 % overall with one domain at 55 % is not a result of 80 %.',
+        de: 'Eine Gesamtzahl mit ihrer Aufschlüsselung: wie viele den Mindeststandard erreichen und wie sich das über die Domänen verteilt. Beides gehört zusammen, denn bei 80 % gesamt kann eine Domäne bei 55 % liegen.',
+        en: 'One overall figure with its breakdown: how many reach the minimum standard and how that spreads across the domains. The two belong together, because at 80 % overall one domain can be at 55 %.',
       },
       faelle: {
         de: [
-          'Die Zahl, nach der in jeder Konferenz zuerst gefragt wird',
+          'Die Zahl, nach der in Konferenzen meist zuerst gefragt wird',
           'Auffällige Domänen werden eingefärbt, nicht nur aufgelistet',
           'Der Gesamtwert wird nach Gruppengröße gewichtet',
         ],
         en: [
-          'The figure asked for first in every meeting',
+          'The figure usually asked for first in meetings',
           'Conspicuous domains are coloured, not merely listed',
           'The overall value is weighted by group size',
         ],
@@ -926,18 +926,18 @@ export const TEXTE = {
     ReportSentences: {
       titel: { de: 'Zeugnissätze', en: 'Report card sentences' },
       beschreibung: {
-        de: 'Der einzige Baustein, dessen Ausgabe Text ist: aus Vorlagen gefüllte Sätze zum Übernehmen. Jeder nennt die Zahl, aus der er stammt. Aus der Messwiederholung des kompetenztest.de, wo „Zeugnissätze" ein eigener Reiter neben Grafik und Tabelle ist.',
-        en: 'The only block whose output is text: sentences filled from templates, ready to adopt. Each names the figure it came from. From kompetenztest.de’s repeated measurement, where “report card sentences” is a tab of its own.',
+        de: 'Der einzige Baustein, der Text ausgibt: aus Vorlagen gefüllte Sätze zum Übernehmen. Jeder nennt die Zahl, aus der er stammt. Aus der Messwiederholung des kompetenztest.de, wo „Zeugnissätze" ein eigener Reiter neben Grafik und Tabelle ist.',
+        en: 'The only block that outputs text: sentences filled from templates, ready to adopt. Each names the figure it came from. From kompetenztest.de’s repeated measurement, where “report card sentences” is a tab of its own.',
       },
       faelle: {
         de: [
           'Der Schritt nach der Rückmeldung: aus einem Ergebnis wird ein Satz',
-          'Der Baustein formuliert nicht selbst — die Vorlagen kommen von außen',
+          'Der Baustein formuliert nicht selbst; die Vorlagen kommen von außen',
           'Bedingungen sind Objekte, kein ausgewerteter Ausdruck',
         ],
         en: [
           'The step after the report: a result becomes a sentence',
-          'The block does not formulate on its own — templates come from outside',
+          'The block does not formulate on its own; templates come from outside',
           'Conditions are objects, not an evaluated expression',
         ],
       },
@@ -958,15 +958,15 @@ export const TEXTE = {
         en: [
           'Which exercises did the class solve better or worse than expected?',
           'Spot where teaching action is needed, exercise by exercise',
-          'Rasch expectation from bistaPoints — no new endpoint required',
+          'Rasch expectation from bistaPoints, no new endpoint required',
         ],
       },
     },
     MeanComparisonChart: {
       titel: { de: 'Mittlere Lösungsquote im Vergleich', en: 'Mean solution rate compared' },
       beschreibung: {
-        de: 'Mittlere Lösungsquote als Diamant-Marker auf einer horizontalen Skala. Vergleicht Klasse, Schule, Fairen Vergleich (⚖ Standorttyp) und Bundesland — inkl. optionaler Konfidenzintervalle.',
-        en: 'Mean solution rate as a diamond marker on a horizontal scale. Compares class, school, fair comparison (⚖ site type) and state — with optional confidence intervals.',
+        de: 'Mittlere Lösungsquote als Diamant-Marker auf einer horizontalen Skala. Vergleicht Klasse, Schule, Fairen Vergleich (⚖ Standorttyp) und Bundesland, wahlweise mit Konfidenzintervallen.',
+        en: 'Mean solution rate as a diamond marker on a horizontal scale. Compares class, school, fair comparison (⚖ site type) and state, optionally with confidence intervals.',
       },
       faelle: {
         de: [
@@ -1023,13 +1023,13 @@ export const TEXTE = {
       },
       faelle: {
         de: [
-          'Klasse vs. Schule — Lösungshäufigkeit',
-          'Schule vs. Bundesland — Lösungshäufigkeit',
+          'Klasse vs. Schule: Lösungshäufigkeit',
+          'Schule vs. Bundesland: Lösungshäufigkeit',
           'Schüler*in Perzentilrang in der Klasse',
         ],
         en: [
-          'Class vs. school — solution frequency',
-          'School vs. state — solution frequency',
+          'Class vs. school: solution frequency',
+          'School vs. state: solution frequency',
           'A student’s percentile rank within the class',
         ],
       },

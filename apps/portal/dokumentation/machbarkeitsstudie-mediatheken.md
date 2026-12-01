@@ -21,7 +21,7 @@ Die Abfragen an MEM und an die Beispieldaten stammen vom 14.10.2026.
   Die Rückmeldungen nennen ihre Kompetenzen nur als Kürzel ohne Bezugssystem.
   Und die Mediathek lässt sich nicht nach Leitidee oder Bildungsstandard
   durchsuchen, weil ihre Materialien nicht danach erschlossen sind.
-- **MEM kann eine Seite der Brücke tragen, nicht beide.** Der
+- **MEM kann nur eine der beiden Lücken schließen.** Der
   Ontologieserver führt die KMK-Bildungsstandards mit stabilen Adressen und
   löst zum Beispiel die Mathematik-Leitideen L1 bis L5 auf. Die Verbindung zum
   Material fehlt dort aber genauso wie in der Mediathek.
@@ -159,8 +159,7 @@ leistet er nichts, was die Lehrkraft nicht auch in einem zweiten Browserfenster
 hätte.
 
 Damit die Rückmeldung selbst die Suche anstoßen kann, müssten beide Seiten
-dieselbe Sprache sprechen. Das tun sie heute nicht, und zwar auf keiner der
-beiden Seiten.
+dieselben Begriffe verwenden. Das tut heute keine der beiden Seiten.
 
 ### Lücke 1: Die Rückmeldungen nennen ihre Kompetenzen nur als Kürzel
 
@@ -173,13 +172,13 @@ gefüllt:
 |---|---|
 | `domain` (Teilbereich) | Zweibuchstabige Kürzel (`le`, `ho`, `zo`, `gm`, `ms` …), `id` immer `null` |
 | `competences[].name` | Kürzel wie `3.3.b`, `1.09m`, `L4`, `K2` |
-| `competences[].description` | in keinem einzigen Eintrag gefüllt |
+| `competences[].description` | in keinem Eintrag gefüllt |
 | `competences[].id` | immer `null` |
 | `competenceLevel.id` | immer `null` |
 
-Die Leitidee steht also da, nur eben als `L4`. Das Problem ist, dass ein solches
+Die Leitidee steht also da, aber nur als `L4`. Das Problem ist, dass ein solches
 Kürzel erst zusammen mit seinem Bezugssystem etwas bedeutet. Das zeigt sich
-deutlich, wenn man es nachschlägt. Die Schreibweise `3.3` tragen in MEM
+beim Nachschlagen. Die Schreibweise `3.3` tragen in MEM
 39 verschiedene Standards aus 38 Kompetenzkatalogen, von „Texte erschließen“
 (Deutsch, Primarstufe) bis „Wirkung von Katalysatoren“ (Chemie). Auch die
 Mathematik-Leitideen sind nicht eindeutig. Die Bildungsstandards von 2004
@@ -283,7 +282,7 @@ Rückmeldung          MEM                          Mediathek
 2. **Das Material muss mit denselben Begriffen erschlossen sein.** Hier hilft
    MEM nicht. Die Ontologie beschreibt Lehrpläne und Standards, sie verbindet
    sie aber nicht mit Medien. Solange MUNDO-Materialien keine Bildungsstandards
-   tragen, findet auch die beste Adresse nichts. Das ist der teure Teil: eine
+   tragen, findet auch eine eindeutige Adresse nichts. Das ist der teure Teil: eine
    redaktionelle oder maschinell unterstützte Nacherschließung des Bestands.
 3. **Vom Standard zum Landeslehrplan führt in MEM kein Weg.** Kein Lehrplan der
    fünf Länder verweist dort auf einen Bildungsstandard. Wer Material über den
@@ -298,8 +297,8 @@ der Lehrkraft die Bezeichnungen der Standards darunter als Suchvorschläge
 anbieten. Das macht aus der leeren Suchmaske eine vorbelegte. Damit es geht,
 muss die Anwendung die Fassung kennen (pro Test fest hinterlegt), und MUNDO
 muss einen Suchbegriff beim Start annehmen. Treffsicherer wird die Suche
-dadurch nur so weit, wie die Volltextsuche reicht. Es bleibt eine Hilfe beim
-Formulieren der Suche, eine Zuordnung ist es nicht.
+dadurch nur so weit, wie die Volltextsuche reicht. Es hilft beim
+Formulieren der Suche, ordnet aber kein Material zu.
 
 ## Was daraus folgt
 
@@ -309,7 +308,7 @@ Formulieren der Suche, eine Zuordnung ist es nicht.
   Deployment funktionieren.
 - **„Passendes Material zur Rückmeldung“ sollte man nicht versprechen**,
   solange beide Lücken offen sind. Ein Knopf, der nach einer Empfehlung
-  aussieht und eine leere Suchmaske öffnet, enttäuscht beim ersten Mal.
+  aussieht und eine leere Suchmaske öffnet, weckt eine Erwartung, die er nicht erfüllt.
 - **Der günstigste Hebel liegt auf der Seite der Rückmeldung:**
   `competences[].id` mit der IQB-Adresse füllen. Das kostet wenig, das Feld
   existiert bereits, und jede spätere Anbindung an eine Mediathek, an MEM oder

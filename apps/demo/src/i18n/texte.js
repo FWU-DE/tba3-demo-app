@@ -94,8 +94,8 @@ export const TEXTE = {
       en: 'Turn observer mode off',
     },
     beobachterAus: {
-      de: 'Observer-Modus aktivieren — Namen werden unkenntlich gemacht',
-      en: 'Turn observer mode on — names are obscured',
+      de: 'Observer-Modus aktivieren (Namen werden unkenntlich gemacht)',
+      en: 'Turn observer mode on (names are obscured)',
     },
     beobachter: { de: 'Observer', en: 'Observer' },
     namen: { de: 'Namen', en: 'Names' },
@@ -172,8 +172,8 @@ export const TEXTE = {
   elemente: {
     titel: { de: 'Rückmeldeelemente des Konsortiums', en: 'Report elements of the consortium' },
     einleitung: {
-      de: 'Elf Rückmeldungen aus vier Einrichtungen, gebaut in fünf Technologien — und immer wieder dieselben Darstellungen. Hier stehen sie nach der fachlichen Frage geordnet statt nach der Ressource der Schnittstelle, gezeichnet mit den Daten der gewählten Ebene. Was ein anderer Reiter schon zeigt, steht hier noch einmal: der Vergleich ist der Zweck dieser Ansicht.',
-      en: 'Eleven reports from four institutions, built in five technologies — and the same displays again and again. Here they are ordered by the question they answer rather than by the API resource, drawn with the data of the selected level. What another tab already shows appears here again: the comparison is the point of this view.',
+      de: 'Elf Rückmeldungen aus vier Einrichtungen, gebaut in fünf Technologien, verwenden oft dieselben Darstellungen. Diese Ansicht ordnet sie nach der fachlichen Frage statt nach der Ressource der Schnittstelle und zeichnet sie mit den Daten der gewählten Ebene. Darstellungen, die ein anderer Reiter schon zeigt, erscheinen hier noch einmal, damit man sie vergleichen kann.',
+      en: 'Eleven reports from four institutions, built in five technologies, often use the same displays. This view orders them by the question they answer rather than by the API resource and draws them with the data of the selected level. Displays that another tab already shows appear here again so they can be compared.',
     },
     einrichtung: { de: 'Einrichtung', en: 'Institution' },
     alleEinrichtungen: { de: 'Alle Einrichtungen', en: 'All institutions' },
@@ -221,8 +221,8 @@ export const TEXTE = {
     insgesamt: { de: 'Insgesamt', en: 'Overall' },
     ohneDomaene: { de: 'Ohne Domäne', en: 'No domain' },
     ohneDaten: {
-      de: 'Der Baustein ist da, die Daten nicht: dafür bräuchte es {daten}.',
-      en: 'The building block exists, the data does not: this would need {daten}.',
+      de: 'Den Baustein gibt es, die Daten fehlen: er braucht {daten}.',
+      en: 'The building block exists, but the data is missing: it needs {daten}.',
     },
     ohneBaustein: {
       de: 'Dafür gibt es noch keinen Baustein in der Bibliothek.',
@@ -303,8 +303,8 @@ export const TEXTE = {
     schuelerinnen: { de: 'Schüler*innen', en: 'Students' },
     unterStandard: { de: 'Unter Standard', en: 'Below standard' },
     ohneStandard: {
-      de: 'Die Stufen dieses Fachs folgen dem Europäischen Referenzrahmen (A1 bis C1). Ein Mindeststandard ist dafür nicht hinterlegt — er hängt am Bildungsgang —, deshalb bleiben die Anteile leer.',
-      en: 'The levels of this subject follow the Common European Framework (A1 to C1). No minimum standard is defined for them — it depends on the school track — so the shares stay empty.',
+      de: 'Die Stufen dieses Fachs folgen dem Europäischen Referenzrahmen (A1 bis C1). Dafür ist kein Mindeststandard hinterlegt, weil er vom Bildungsgang abhängt. Deshalb bleiben die Anteile leer.',
+      en: 'The levels of this subject follow the Common European Framework (A1 to C1). No minimum standard is defined for them because it depends on the school track. The shares therefore stay empty.',
     },
     stufeI: { de: 'Stufe I', en: 'Level I' },
     ueberStandard: { de: 'Über Standard', en: 'Above standard' },
@@ -598,7 +598,7 @@ export const TEXTE = {
     zuweisenEines: { de: '{n} Material zuweisen', en: 'Assign {n} material' },
     zuweisenMehrere: { de: '{n} Materialien zuweisen', en: 'Assign {n} materials' },
     materialWaehlen: { de: 'Material auswählen', en: 'Select a material' },
-    erfolgreich: { de: '✓ Erfolgreich zugewiesen!', en: '✓ Assigned.' },
+    erfolgreich: { de: '✓ Zugewiesen.', en: '✓ Assigned.' },
     modusStufe: { de: 'Nach Kompetenzstufe', en: 'By competence level' },
     modusGruppe: { de: 'Nach Gruppe', en: 'By group' },
     stufeWaehlen: { de: 'Kompetenzstufe wählen', en: 'Choose a competence level' },
@@ -641,7 +641,7 @@ export const TEXTE = {
     modusSchnittstelle: { de: 'Aus der Schnittstelle', en: 'From the API' },
     quelleSchnittstelle: { de: 'Schnittstelle', en: 'API' },
     schnittstelleEinleitung: {
-      de: 'Diese Materialien kommen aus <code>/materials</code> — nicht aus dem lokalen Pool. Der Entwurf kennt sechs Zuordnungsarten; gezeigt wird, woran jedes Material hängt.',
+      de: 'Diese Materialien kommen aus <code>/materials</code>, nicht aus dem lokalen Pool. Der Entwurf kennt sechs Zuordnungsarten; die Liste zeigt, woran jedes Material hängt.',
       en: 'These materials come from <code>/materials</code>, not from the local pool. The draft defines six kinds of attachment; what each material is attached to is shown below.',
     },
     schnittstelleLaedt: { de: 'Materialien werden geladen …', en: 'Loading materials…' },
@@ -684,12 +684,12 @@ export const TEXTE = {
 
     autoTitel: { de: 'Automatisch zuweisen', en: 'Assign automatically' },
     autoUnterzeile: {
-      de: 'Was die Metadaten hergeben, ordnet die Anwendung selbst zu — den Rest nicht.',
-      en: 'Whatever the metadata settles, the application assigns itself — and nothing beyond that.',
+      de: 'Die Anwendung ordnet nur zu, was sich aus den Metadaten ergibt.',
+      en: 'The application assigns only what follows from the metadata.',
     },
     autoErklaerung: {
-      de: 'Zugeordnet wird nur, was im Anhang eindeutig steht: ein Material zu einer Kompetenzstufe geht an diese Stufe, ein Material <em>ohne festes Ziel</em> an alle fünf. Was an einem Item, einer Aufgabe oder einem Test hängt, braucht den Einsatzkontext und bleibt Ihre Entscheidung.',
-      en: 'Only unambiguous attachments are assigned: a material for a competence level goes to that level, a material <em>not tied to anything</em> goes to all five. Anything attached to an item, an exercise or a test needs the context it is used in, and stays your call.',
+      de: 'Zugeordnet wird nur, was im Anhang eindeutig steht: ein Material zu einer Kompetenzstufe geht an diese Stufe, ein Material <em>ohne festes Ziel</em> an alle fünf. Was an einem Item, einer Aufgabe oder einem Test hängt, hängt vom Einsatzkontext ab; darüber entscheiden Sie.',
+      en: 'Only unambiguous attachments are assigned: a material for a competence level goes to that level, a material <em>not tied to anything</em> goes to all five. Anything attached to an item, an exercise or a test depends on the context it is used in; you decide about it.',
     },
     autoZiel: { de: 'Ziel', en: 'Target' },
     autoMaterialien: { de: 'Materialien', en: 'Materials' },
@@ -697,8 +697,8 @@ export const TEXTE = {
     autoStufe: { de: 'Stufe {stufe}', en: 'Level {stufe}' },
     autoAlleStufen: { de: 'Alle Stufen', en: 'All levels' },
     autoOffen: {
-      de: '{n} Materialien ordnet die Anwendung nicht zu — sie hängen an einem Item, einer Aufgabe, einem Test oder einer Kompetenz, oder ihr Stufenanhang zeigt auf eine Kennung, zu der die Schnittstelle keinen Namen führt.',
-      en: '{n} materials are left alone — they are attached to an item, an exercise, a test or a competence, or their level attachment points at an identifier the API gives no name for.',
+      de: '{n} Materialien ordnet die Anwendung nicht zu. Sie hängen an einem Item, einer Aufgabe, einem Test oder einer Kompetenz, oder ihr Stufenanhang zeigt auf eine Kennung, zu der die Schnittstelle keinen Namen führt.',
+      en: '{n} materials are not assigned. They are attached to an item, an exercise, a test or a competence, or their level attachment points at an identifier the API gives no name for.',
     },
     autoKnopf: { de: '{n} Materialien zuweisen', en: 'Assign {n} materials' },
     autoKnopfEines: { de: '{n} Material zuweisen', en: 'Assign {n} material' },
@@ -801,8 +801,8 @@ export const TEXTE = {
     diagnostik: { de: 'Ergänzende Diagnostik', en: 'Additional diagnostics' },
     optional: { de: 'optional', en: 'optional' },
     diagnostikText: {
-      de: 'Diese kurzen Diagnose-Instrumente helfen, die konkrete Förderbaustelle innerhalb der Kompetenzstufe {stufe} präziser zu bestimmen, bevor mit der Förderung begonnen wird.',
-      en: 'These short diagnostic instruments help pinpoint what exactly to work on within competence level {stufe}, before the support starts.',
+      de: 'Diese kurzen Diagnose-Instrumente helfen, vor Beginn der Förderung genauer zu bestimmen, woran innerhalb der Kompetenzstufe {stufe} gearbeitet werden soll.',
+      en: 'These short diagnostic instruments help to determine more precisely, before the support starts, what to work on within competence level {stufe}.',
     },
   },
 
@@ -875,16 +875,16 @@ export const TEXTE = {
       en: 'MCP server for TBA3 result data',
     },
     einleitung: {
-      de: 'Der MCP-Server läuft <strong>auf dem Server in Docker</strong>. Lokal richten Sie nur die Verbindung ein – keine Installation, kein Projekt-Checkout nötig.',
-      en: 'The MCP server runs <strong>on the server, in Docker</strong>. Locally you only set up the connection – no installation, no project checkout needed.',
+      de: 'Der MCP-Server läuft <strong>auf dem Server in Docker</strong>. Lokal richten Sie nur die Verbindung ein; eine Installation oder ein Projekt-Checkout ist nicht nötig.',
+      en: 'The MCP server runs <strong>on the server, in Docker</strong>. Locally you only set up the connection; no installation or project checkout is needed.',
     },
     dockerTitel: {
       de: 'Auf dem Server: MCP-Server in Docker betreiben',
       en: 'On the server: running the MCP server in Docker',
     },
     dockerUnterzeile: {
-      de: 'Container starten, Umgebungsvariable setzen – fertig.',
-      en: 'Start the container, set one environment variable – done.',
+      de: 'Container starten und eine Umgebungsvariable setzen.',
+      en: 'Start the container and set one environment variable.',
     },
     dockerAbsatz1: {
       de: 'Der MCP-Server wird als eigenes Docker-Image (z. B. <code>ghcr.io/…/…-mcp</code>) bereitgestellt. Auf dem Server Container starten und <strong>TBA3_API_BASE_URL</strong> auf die TBA3-API setzen (z. B. Ihre Mock- oder Backend-API). Der Endpunkt für Clients ist <code>POST /mcp</code> (Streamable HTTP).',
@@ -899,8 +899,8 @@ export const TEXTE = {
       en: 'Locally: connecting from Cursor or Claude',
     },
     clientUnterzeile: {
-      de: 'Nur die Server-URL eintragen – kein Node, kein mcp-server-Checkout.',
-      en: 'Just enter the server URL – no Node, no mcp-server checkout.',
+      de: 'Nur die Server-URL eintragen. Node und ein mcp-server-Checkout sind nicht nötig.',
+      en: 'Enter the server URL. Node and an mcp-server checkout are not needed.',
     },
     clientUrl: {
       de: 'MCP-Server-URL (von Ihrem Deployment):',

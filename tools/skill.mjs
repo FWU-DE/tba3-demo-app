@@ -129,7 +129,7 @@ export function referenzKatalog() {
     '',
     '## Nach Zielgruppe',
     '',
-    'Welche Rückmeldungen sich an wen richten und welche Bausteine sie zeigen — der erprobte Ausgangspunkt.',
+    'Welche Rückmeldungen sich an wen richten und welche Bausteine sie zeigen. Ein guter Ausgangspunkt für eine neue Rückmeldung.',
     '',
   ];
   const nameVon = Object.fromEntries(BAUSTEINE.map((b) => [b.id, b.name.de]));
@@ -155,7 +155,7 @@ export function referenzKatalog() {
         t(b.zweck),
         '',
         `- Daten: ${t(b.daten) || '—'}`,
-        `- Web Component: ${b.element ? `\`<tba3-${b.element}>\`` : 'noch keine — als Text oder eigenes HTML bauen'}`,
+        `- Web Component: ${b.element ? `\`<tba3-${b.element}>\`` : 'noch keine; als Text oder eigenes HTML bauen'}`,
       );
       if (genutzt.length) teile.push(`- In: ${genutzt.join('; ')}`);
       teile.push('');

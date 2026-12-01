@@ -105,7 +105,7 @@ export const BAUPLAN = {
   name: 'glossar',
   titel: 'Glossar mit Suche',
   titelEn: TITEL_EN.glossar,
-  endpunkt: 'keine — datenunabhängig gehalten',
+  endpunkt: 'keine, datenunabhängig gehalten',
   endpunktEn: ENDPUNKT_EN.glossar,
   standard: STANDARD,
   ereignisse: ['suche-geaendert', 'begriff-gewaehlt'],

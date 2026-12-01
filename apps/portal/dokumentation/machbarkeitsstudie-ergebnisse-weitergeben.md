@@ -11,9 +11,8 @@ der Stand kann sich schnell ändern.
 
 - **Fachlich passen beide zusammen.** VERA liefert eine Diagnose, AIS will
   Lehrkräften bei Diagnostik, Förderung und Unterrichtsplanung helfen. Beide
-  dienen ausdrücklich nicht der Benotung. Eine Rückmeldung, die nicht im
-  Bericht endet, sondern in der Planung weiterwirkt, ist genau der Fall, für den
-  AIS gedacht ist.
+  dienen ausdrücklich nicht der Benotung. AIS ist dafür gedacht, dass die
+  Ergebnisse einer Rückmeldung in die Planung eingehen.
 - **Der erste Schritt kommt ohne personenbezogene Daten aus.** Übergeben wird das
   Ergebnis der *Lerngruppe*: wie sich die Klasse auf die Kompetenzstufen
   verteilt und bei welchen Kompetenzen sie unter dem Vergleichswert liegt.
@@ -28,7 +27,7 @@ der Stand kann sich schnell ändern.
 - **Einzelergebnisse sind die hohe Hürde.** VERA-Codes und die Pseudonyme eines
   Lernsystems haben nichts gemeinsam. Eine Verknüpfung müsste die Lehrkraft
   selbst herstellen, und ob die Ergebnisse dafür überhaupt weitergegeben werden
-  dürfen, ist eine Frage an die Länder, nicht an die Technik.
+  dürfen, müssen die Länder klären.
 - **Im AIS-Piloten treffen sich die Jahrgänge nicht.** VERA wird in den Klassen 3
   und 8 geschrieben, der Pilot arbeitet in den Klassen 5 und 6. Für eine
   Erprobung bräuchte es also entweder ältere VERA-3-Ergebnisse als Ausgangslage
@@ -41,7 +40,7 @@ plant danach, meist im Kopf. Die vorigen Teilkonzepte haben untersucht, wie
 *Material* aus der Rückmeldung in die Lernplattform kommt. Hier geht es um die
 *Ergebnisse selbst*: Lassen sie sich an ein System übergeben, das mit ihnen
 weiterarbeitet, etwa indem es Lernpfade vorschlägt oder den Lernstand einer
-Klasse von Anfang an kennt, statt ihn erst mühsam zu ermitteln?
+Klasse von Anfang an kennt, statt ihn erst selbst zu ermitteln?
 
 ## AIS.schule in Kürze
 
@@ -99,7 +98,7 @@ interface PlanAbschnitt {
 |---|---|---|
 | Kompetenz, Leitidee (heute nur als Kürzel) | Planbezug der Art `standard` | **Gut.** Den Bezug auf einen Standard sieht die Planung schon vor. Es fehlen die Kennungen auf TBA3-Seite und eine Zuordnung Standard → Bausteine in AIS. |
 | Stufenverteilung der Gruppe je Teilbereich | `Einordnung` je Baustein im Überblick | **Mittel.** Andere Körnung: VERA misst Teilbereiche, AIS führt feine Bausteine. Für einen Kontext neben dem eigenen Bild (Weg 2) reicht das, für eine Verrechnung nicht. |
-| Stufe I–V einer Person | `Lernstand.beherrschung` mit `versuche = 0` | **Als Startwert denkbar.** Die Unterscheidung zwischen „gemessen“ und „nur geschätzt“ gibt es schon, und ein VERA-Wert gehört klar zur zweiten Sorte. |
+| Stufe I–V einer Person | `Lernstand.beherrschung` mit `versuche = 0` | **Als Startwert denkbar.** Die Unterscheidung zwischen „gemessen“ und „nur geschätzt“ gibt es schon, und ein VERA-Wert gehört zur zweiten Sorte. |
 
 - **Der Lernstand hat mit Absicht keinen Schreibweg von außen.** Eine
   Anwendung darf ihn nicht setzen. Der Weg wurde geschlossen, damit sich
@@ -116,7 +115,7 @@ interface PlanAbschnitt {
 - **Personen gibt es nur als Pseudonym.** Die Schule ist nur als Prüfsumme
   hinterlegt, Klarnamen liegen getrennt in einer eigenen Ablage, und jede
   Datenbank trennt die Mandanten auf Zeilenebene. Einen gemeinsamen Schlüssel
-  mit den VERA-Codes gibt es nicht, und das ist richtig so.
+  mit den VERA-Codes gibt es nicht; für den Datenschutz ist das richtig.
 - **Die Lernanalyse ist kein offener Learning Record Store.** Der Dienst nimmt
   eine feste Liste von Verben an und nur von Diensten mit erhöhten Rechten. Das
   bestätigt die Einschätzung zu Weg 4 weiter unten.
@@ -125,8 +124,8 @@ In der Produktplanung von AIS stehen ein Lernstandsüberblick je Person,
 Übungsempfehlungen aus der Diagnostik und Lerngruppen mit verdichtetem
 Lernstand. Ein Gestaltungsentwurf zeigt den Lernstand je Standard auf einer
 fünfstufigen Skala von „keine“ über Mindest-, Regel- und Regelstandard plus bis
-„optimal“. Das entspricht fast genau den VERA-Stufen I bis V. Gebaut ist davon
-der Entwurf, nicht die Anwendung. Pläne, die TBA3 oder VERA ausdrücklich
+„optimal“. Das entspricht fast genau den VERA-Stufen I bis V. Umgesetzt ist davon
+bisher nur der Gestaltungsentwurf. Pläne, die TBA3 oder VERA ausdrücklich
 nennen, gibt es bisher nicht.
 
 ## Was die Schnittstelle übergeben könnte
@@ -144,7 +143,7 @@ zählen vor allem diese Antworten:
 | dieselben mit `type=students` | dasselbe je Schüler:in, unter einem Code | ja, pseudonym |
 | `/schools/…`, `/states/…` | Vergleichswerte für Schule und Land | nein |
 
-![Fünf Kacheln für die Kompetenzstufen I bis V mit Anzahl und Anteil der Schüler:innen der Lerngruppe 3a Deutsch.](/dokumentation/bilder/lms-stufen-de.png "Die Verteilung einer Lerngruppe auf die Kompetenzstufen, wie die Schnittstelle sie liefert. Genau diese Angabe, je Kompetenz statt je Test, wäre der Kern einer Übergabe.")
+![Fünf Kacheln für die Kompetenzstufen I bis V mit Anzahl und Anteil der Schüler:innen der Lerngruppe 3a Deutsch.](/dokumentation/bilder/lms-stufen-de.png "Die Verteilung einer Lerngruppe auf die Kompetenzstufen, wie die Schnittstelle sie liefert. Diese Angabe, je Kompetenz statt je Test, wäre der Kern einer Übergabe.")
 
 ## Vier Wege, nach Eignung geordnet
 
@@ -199,7 +198,7 @@ ermitteln. Das wäre der größte Gewinn und die höchste Hürde:
 ### 4. Lernanalyse-Standards wie xAPI
 
 xAPI beschreibt einzelne Lernhandlungen („hat Aufgabe 3 gelöst“) und sammelt sie
-in einem Learning Record Store. VERA-Ergebnisse sind das Gegenteil: verdichtete
+in einem Learning Record Store. VERA-Ergebnisse sind dagegen verdichtete
 Testergebnisse, oft auf Gruppenebene. Man kann sie in Statements zerlegen, aber
 dabei geht verloren, was sie aussagekräftig macht (Stufe, Vergleichswert,
 Bezugsgruppe). Für die Übergabe von Ergebnissen ist ein eigenes, kleines
@@ -247,7 +246,7 @@ Zahlen sind zur Veranschaulichung gesetzt:
 }
 ```
 
-- **Die Kennung ist eine Adresse, das Kürzel nur Beiwerk.** `kennung` zeigt auf
+- **Die Kennung ist eine Adresse.** `kennung` zeigt auf
   den Standard im Vokabular des IQB, wie es der Ontologieserver
   [MEM](machbarkeitsstudie-mediatheken.md#könnte-mem-die-zwischenschicht-sein)
   führt. Ein empfangendes System kann sie nachschlagen, statt eine Liste von
@@ -291,9 +290,8 @@ aufwendigsten:
 | Link | Die Rückmeldung öffnet das Lernsystem und gibt das Paket beim Aufruf mit, zum Beispiel als Parameter eines LTI-Starts. | Ein Klick. | Beide Systeme müssen sich kennen. |
 | Server zu Server | Das Lernsystem holt die Ergebnisse selbst über die Schnittstelle. | Immer aktuell. | Braucht Zugangsrechte auf die Ergebnisse; das ist datenschutzrechtlich der schwerste Fall. |
 
-Für eine Erprobung reicht die Datei. Sie trennt die Systeme sauber und
-lässt die Entscheidung über die Weitergabe dort, wo sie hingehört, bei der
-Lehrkraft.
+Für eine Erprobung reicht die Datei. Sie hält die Systeme getrennt und
+lässt die Entscheidung über die Weitergabe bei der Lehrkraft.
 
 ## Was dafür auf beiden Seiten fehlt
 
@@ -315,8 +313,8 @@ Lehrkraft.
   Mediathek, und ohne sie kann auch ein Lernsystem mit den Ergebnissen nichts
   anfangen. `competences[].id` zu füllen, nützt allen drei Teilkonzepten zugleich.
 - **Die eigentliche Arbeit liegt im Lernsystem.** Es muss Bildungsstandards auf
-  die eigenen Lernziele abbilden. Das ist fachliche, nicht technische Arbeit, und
-  sie entscheidet darüber, ob die Vorschläge taugen.
+  die eigenen Lernziele abbilden. Das ist fachliche Arbeit, und
+  von ihr hängt ab, ob die Vorschläge taugen.
 - **Einzelergebnisse erst nach einer rechtlichen Klärung.** Technisch ließe sich
   eine Verknüpfung so bauen, dass kein System die Kennungen des anderen erfährt.
   Ob sie gebaut werden darf, entscheiden die Länder.

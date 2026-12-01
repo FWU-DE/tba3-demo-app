@@ -11,8 +11,8 @@ quickly.
 
 - **In substance the two fit together.** VERA provides a diagnosis; AIS aims
   to help teachers with diagnostics, support and lesson planning. Both are
-  explicitly not meant for grading. A report that does not end in the report
-  but carries on into planning is exactly the case AIS is designed for.
+  explicitly not meant for grading. AIS is designed for reports whose results
+  carry on into planning.
 - **The first step needs no personal data.** What is handed over is the result
   of the *learning group*: how the class is distributed across the competence
   levels and in which competences it is below the reference value. From that, a
@@ -26,8 +26,8 @@ quickly.
   resolvable identifier per competence.
 - **Individual results are the high hurdle.** VERA codes and the pseudonyms of a
   learning system have nothing in common. The teacher would have to create the
-  link, and whether the results may be passed on at all is a question for the
-  states, not for technology.
+  link, and whether the results may be passed on at all is for the
+  states to decide.
 - **In the AIS pilot the grades do not meet.** VERA is taken in grades 3 and 8;
   the pilot works in grades 5 and 6. A trial would therefore need either older
   VERA 3 results as a starting point after the transition to secondary school,
@@ -99,7 +99,7 @@ interface PlanSection {
 |---|---|---|
 | competence, key idea (today only as a code) | planning scope of kind `standard` | **Good.** Planning already provides for a reference to a standard. What is missing are the identifiers on the TBA3 side and a standard → components mapping in AIS. |
 | the group's level distribution per sub-area | `Standing` per component in the overview | **Medium.** Different granularity: VERA measures sub-areas, AIS keeps fine-grained components. Enough for context next to its own picture (route 2), not for merging. |
-| a person's level I–V | `LearningState.mastery` with `attempts = 0` | **Conceivable as a starting value.** The distinction between "measured" and "only estimated" already exists, and a VERA value clearly belongs to the second kind. |
+| a person's level I–V | `LearningState.mastery` with `attempts = 0` | **Conceivable as a starting value.** The distinction between "measured" and "only estimated" already exists, and a VERA value belongs to the second kind. |
 
 - **The learning state deliberately has no write path from outside.** An
   application may not set it. The path was closed so that no one can grade
@@ -118,7 +118,7 @@ interface PlanSection {
 - **People exist only as pseudonyms.** The school is stored only as a hash,
   real names are kept separately in a store of their own, and every database
   separates tenants at row level. There is no shared key with the VERA codes,
-  and rightly so.
+  which is right for data protection.
 - **The learning analytics service is not an open Learning Record Store.** It
   accepts a fixed list of verbs and only from services with elevated rights.
   This confirms the assessment of route 4 below.
@@ -127,8 +127,8 @@ AIS's product planning includes a learning-state overview per person,
 practice recommendations based on diagnostics, and learning groups with
 aggregated learning states. A design draft shows the learning state per
 standard on a five-step scale from "none" through minimum, regular and regular
-plus to "optimal". That corresponds almost exactly to VERA levels I to V. What
-has been built is the draft, not the application. There are no plans so far
+plus to "optimal". That corresponds almost exactly to VERA levels I to V. So far
+only the design draft has been made. There are no plans so far
 that name TBA3 or VERA explicitly.
 
 ## What the API could hand over
@@ -146,7 +146,7 @@ most:
 | the same with `type=students` | the same per student, under a code | yes, pseudonymous |
 | `/schools/…`, `/states/…` | reference values for school and state | no |
 
-![Five tiles for competence levels I to V with number and share of students of the learning group 3a German.](/dokumentation/bilder/lms-stufen-en.png "A learning group's distribution across competence levels, as the API delivers it. Exactly this information, per competence instead of per test, would be the core of a handover.")
+![Five tiles for competence levels I to V with number and share of students of the learning group 3a German.](/dokumentation/bilder/lms-stufen-en.png "A learning group's distribution across competence levels, as the API delivers it. This information, per competence instead of per test, would be the core of a handover.")
 
 ## Four routes, ranked by suitability
 
@@ -201,7 +201,7 @@ This would be the biggest gain and the highest hurdle:
 ### 4. Learning analytics standards such as xAPI
 
 xAPI describes individual learning actions ("solved task 3") and collects them
-in a Learning Record Store. VERA results are the opposite: aggregated test
+in a Learning Record Store. VERA results, by contrast, are aggregated test
 results, often at group level. They can be broken down into statements, but
 that loses what makes them meaningful (level, reference value, reference
 group). For handing over results, a small format of its own fits better. xAPI
@@ -249,7 +249,7 @@ rest of the project:
 }
 ```
 
-- **The identifier is an address; the code is just an extra.** `kennung`
+- **The identifier is an address.** `kennung`
   points to the standard in the IQB vocabulary as held by the ontology server
   [MEM](machbarkeitsstudie-mediatheken.md#could-mem-be-the-intermediate-layer).
   A receiving system can look it up instead of having to maintain a list of
@@ -292,8 +292,8 @@ involved:
 | Link | The report opens the learning system and passes the package along at launch, for example as a parameter of an LTI launch. | One click. | Both systems have to know each other. |
 | Server to server | The learning system fetches the results itself through the API. | Always current. | Needs access rights to the results; the hardest case for data protection. |
 
-For a trial the file is enough. It keeps the systems cleanly apart and leaves
-the decision about passing on data where it belongs, with the teacher.
+For a trial the file is enough. It keeps the systems apart and leaves
+the decision about passing on data with the teacher.
 
 ## What is missing on both sides
 
@@ -315,8 +315,8 @@ the decision about passing on data where it belongs, with the teacher.
   search fails, and without them a learning system cannot do anything with the
   results either. Filling `competences[].id` helps all three sub-concepts at once.
 - **The real work lies in the learning system.** It has to map educational
-  standards to its own learning objectives. That is subject-matter work, not
-  technical work, and it decides whether the suggestions are any good.
+  standards to its own learning objectives. That is subject-matter work, and
+  it decides whether the suggestions are any good.
 - **Individual results only after legal clarification.** Technically, a link
   could be built so that neither system learns the other's identifiers. Whether
   it may be built is for the states to decide.

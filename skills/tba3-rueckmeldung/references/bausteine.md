@@ -594,7 +594,7 @@ Beispiel (Listen gekürzt — `zeilen`: 3 von 4):
 
 ## `<tba3-glossar>` — Glossar mit Suche
 
-- Daten aus: `keine — datenunabhängig gehalten`
+- Daten aus: `keine, datenunabhängig gehalten`
 - Ereignisse: `suche-geaendert`, `begriff-gewaehlt`
 
 Eigenschaften mit Vorgabe:

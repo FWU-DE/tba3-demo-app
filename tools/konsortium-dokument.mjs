@@ -44,23 +44,24 @@ const TEXTE = {
     datum: (d) => d.toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' }),
     kopf: (datum) => `# Bausteine der Rückmeldungen
 
-Elf Rückmeldungen, vier Einrichtungen, fünf Technologien — und immer wieder
-dieselben Darstellungen unter anderen Namen. Dieses Dokument zieht heraus, was
-sich davon nachnutzen lässt: nicht der Code, sondern der **Zuschnitt**. Welche
-Darstellung beantwortet welche fachliche Frage, und woher nimmt sie ihre Daten?
+Elf Rückmeldungen von vier Einrichtungen, gebaut mit fünf Technologien, zeigen
+oft dieselben Darstellungen unter anderen Namen. Dieses Dokument hält fest, was
+sich davon nachnutzen lässt: welche Darstellung welche fachliche Frage
+beantwortet und woher sie ihre Daten nimmt. Der Code selbst ist dafür
+nebensächlich.
 
 Die Grundlage ist der Sachbericht der Abschlusssitzung der Steuergruppe vom ${datum},
 in dem die vier entwickelnden Einrichtungen ihre Ergebnisse zusammengetragen
 haben. Gebaut sind die Rückmeldungen in Vue 3 mit Quasar, Vue 3
 mit Pinia, React 19 mit Material-UI, Angular 21 mit ECharts und Vanilla
-JavaScript mit Tabulator und D3. Genau deshalb steht hier keine Technologie:
-was fünf Umsetzungen gemeinsam haben, ist die Aussage, nicht das Framework.
+JavaScript mit Tabulator und D3. Deshalb nennt dieses Dokument keine
+Technologie: Gemeinsam ist den fünf Umsetzungen die Aussage der Darstellungen.
 
 > **Jede Zuordnung nennt ihren Beleg.** „Genannt von" heißt: die Einrichtung hat
 > den Baustein selbst beschrieben. „Gefunden bei" heißt: er wurde in der
-> laufenden Demo oder im offenen Quelltext gefunden — die Sachberichte sind
-> Zusammenfassungen und nennen längst nicht alles, was gebaut wurde. Was weder
-> das eine noch das andere hat, steht hier nicht.
+> laufenden Demo oder im offenen Quelltext gefunden. Die Sachberichte sind
+> Zusammenfassungen und nennen nicht alles, was gebaut wurde. Was keinen der
+> beiden Belege hat, fehlt hier.
 
 Die Erhebung am Artefakt lief am 15.09.2026: alle zehn Demos im Browser
 geöffnet, dazu die vier offenen Repositorien flach geklont und ihre
@@ -84,7 +85,7 @@ Dieses Dokument wird aus \`apps/shared/konsortium.js\` erzeugt
     nochKeiner: 'noch keiner',
     gefundenBei: 'Gefunden bei',
     genanntVon: 'Genannt von',
-    keinemBericht: 'keinem Sachbericht — der Baustein kommt aus der Bibliothek',
+    keinemBericht: 'keinem Sachbericht; der Baustein kommt aus der Bibliothek',
     original: 'Original',
     nachbauAlt: (el) => `Nachbau als <tba3-${el}>`,
     nachbau: (el) => `Nachbau: <tba3-${el}>, mit Beispieldaten`,
@@ -96,47 +97,46 @@ Demos und ihrem Quelltext.
 
 **Was erst die Erhebung am Artefakt gezeigt hat:**
 ${artefaktNamen}. Keiner davon steht in einem
-Sachbericht — was nichts über ihren Wert sagt, aber alles darüber, wie
-vollständig eine Projektzusammenfassung sein kann. Wer nur die Berichte liest,
-übersieht ein Viertel dessen, was gebaut wurde.
+Sachbericht. Wer nur die Berichte liest, übersieht also einen Teil dessen, was
+gebaut wurde.
 
 **Was mindestens drei der vier Einrichtungen unabhängig voneinander gebaut haben:**
-${mehrfach}. Das ist der belastbare Kern einer
-Rückmeldung — wer eine neue baut, fängt hier an.
+${mehrfach}. Diese Bausteine sind ein guter
+Ausgangspunkt für eine neue Rückmeldung.
 
 **Was noch kein Baustein in \`@tba3/bausteine\` ist** (${ohne} Einträge):
-${ohneNamen}. Ein Teil davon ist keine
-Visualisierung, sondern ein Rahmen und gehört auch nicht in eine
-Visualisierungsbibliothek. Der Rest ist eine Liste offener Arbeit.
+${ohneNamen}. Das sind Eigenschaften der
+ganzen Anwendung, keine einzelne Anzeige; sie gehören deshalb nicht in eine
+Bibliothek von Darstellungen. Die Erkenntnisse aus den Rückmeldungen
+beschreiben sie im Abschnitt „Was für die ganze Anwendung gilt“.
 
 **Was die Bibliothek führt, ohne dass ein Sachbericht es nennt**
 (${nur} Einträge): ${nurNamen}.
-Das ist kein Vorwurf an die Berichte — sie beschreiben, was die Gruppen
-gefordert haben, nicht alles, was auf dem Schirm steht. Aber es ist der Teil des
-Katalogs, für den der Beleg fehlt, und das soll man sehen können.
+Die Berichte beschreiben, was die Gruppen gefordert haben, und nicht jede
+Anzeige. Für diese Einträge fehlt deshalb ein Beleg aus den Berichten.
 `,
   },
   en: {
     datum: (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
     kopf: (datum) => `# Building blocks of the reports
 
-Eleven reports, four institutions, five technologies — and again and again the
-same displays under different names. This document extracts what can be reused:
-not the code, but the **design**. Which display answers which subject question,
-and where does it get its data?
+Eleven reports from four institutions, built with five technologies, often show
+the same displays under different names. This document records what can be
+reused: which display answers which subject question and where it gets its
+data. The code itself matters little for that.
 
 The basis is the progress report of the steering group's closing meeting on ${datum},
 in which the four developing institutions brought their results together. The
 reports are built with Vue 3 and Quasar, Vue 3 and Pinia, React 19 and
 Material-UI, Angular 21 and ECharts, and vanilla JavaScript with Tabulator and
-D3. That is exactly why no technology appears here: what five implementations
-have in common is the statement, not the framework.
+D3. This document therefore names no technology: what the five implementations
+share is what their displays say.
 
 > **Every assignment names its evidence.** “Named by” means the institution
 > described the building block itself. “Found at” means it was found in the
-> running demo or the open source code — the progress reports are summaries and
-> by no means name everything that was built. Whatever has neither does not
-> appear here.
+> running demo or the open source code. The progress reports are summaries and
+> do not name everything that was built. Whatever has neither kind of evidence
+> is left out.
 
 The survey at the artefact ran on 15 September 2026: all ten demos opened in the
 browser, plus shallow clones of the four open repositories and a read through
@@ -160,7 +160,7 @@ This document is generated from \`apps/shared/konsortium.js\`
     nochKeiner: 'none yet',
     gefundenBei: 'Found at',
     genanntVon: 'Named by',
-    keinemBericht: 'no progress report — the building block comes from the library',
+    keinemBericht: 'no progress report; the building block comes from the library',
     original: 'Original',
     nachbauAlt: (el) => `Rebuilt as <tba3-${el}>`,
     nachbau: (el) => `Rebuild: <tba3-${el}>, with sample data`,
@@ -172,24 +172,23 @@ demos and their source code.
 
 **What only the survey at the artefact revealed:**
 ${artefaktNamen}. None of these appears in a
-progress report — which says nothing about their value, but a lot about how
-complete a project summary can be. Anyone who only reads the reports misses a
-quarter of what was built.
+progress report. Reading only the reports therefore misses part of what was
+built.
 
 **What at least three of the four institutions built independently:**
-${mehrfach}. This is the reliable core of a
-report — anyone building a new one starts here.
+${mehrfach}. These building blocks are a good
+starting point for a new report.
 
 **What is not yet a building block in \`@tba3/bausteine\`** (${ohne} entries):
-${ohneNamen}. Some of these are not
-visualisations but frames, and do not belong in a visualisation library either.
-The rest is a list of open work.
+${ohneNamen}. These are properties of the
+whole application rather than single displays, so they do not belong in a
+library of displays. The insights from the reports describe them in the section
+“What applies to the whole application”.
 
 **What the library contains without any progress report naming it**
 (${nur} entries): ${nurNamen}.
-This is no criticism of the reports — they describe what the groups asked for,
-not everything on screen. But it is the part of the catalogue that lacks
-evidence, and that should be visible.
+The reports describe what the groups asked for, not every display. These
+entries therefore lack evidence from the reports.
 `,
   },
 };
