@@ -6,6 +6,9 @@ Request.
 
 ## [Unreleased]
 
+### Added
+- Skill „tba3-rueckmeldung“ für Sprachmodelle unter `/skill/tba3-rueckmeldung/` (Ablauf, Regeln, Datenschutz; Bausteine und Katalog erzeugt, `npm run skill:update`) und `/llms.txt`.
+
 ## [1.1.0] — 2026-11-05
 
 ### Added
