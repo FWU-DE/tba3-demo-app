@@ -7,6 +7,7 @@ Request.
 ## [Unreleased]
 
 ### Added
+- Baustein `<tba3-lernpfade>`: Lernpfade aus Aufgabenempfehlungen mit Fortschritt und Abhaken (ISQ); damit hat jeder Baustein, den die Erhebung vom 1.12.2026 neu aufgenommen hat, ein Element.
 - Skill „tba3-rueckmeldung“ für Sprachmodelle unter `/skill/tba3-rueckmeldung/` (Ablauf, Regeln, Datenschutz; Bausteine und Katalog erzeugt, `npm run skill:update`) und `/llms.txt`.
 - `/llms-full.txt`: Skill und alle Dokumente als ein Markdown.
 - Custom Elements Manifest der Bausteine (`packages/bausteine/custom-elements.json`, `/bausteine/custom-elements.json`; `npm run bausteine:manifest`).

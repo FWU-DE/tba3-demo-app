@@ -184,6 +184,9 @@ export {
 export { NAME as GRUPPEN_PYRAMIDE, STANDARD as gruppenPyramideStandard, pyramide } from './gruppen-pyramide.js';
 export { NAME as NETZDIAGRAMM, STANDARD as netzdiagrammStandard, netz } from './netzdiagramm.js';
 export {
+  NAME as LERNPFADE, STANDARD as lernpfadeStandard, lernpfade, umschalten as lernpfadUmschalten,
+} from './lernpfade.js';
+export {
   NAME as HINWEISE, STANDARD as hinweiseStandard, VERGLEICHE as HINWEIS_VERGLEICHE, auswerten as hinweisAuswerten, hinweise,
 } from './hinweise.js';
 export {

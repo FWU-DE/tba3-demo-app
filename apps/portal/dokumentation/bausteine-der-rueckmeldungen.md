@@ -308,7 +308,7 @@ Von einem Befund zu passendem Fördermaterial, ohne die Anwendung zu verlassen. 
 
 Die Lehrkraft stellt aus empfohlenen Aufgaben Lernpfade zusammen, die Schüler:innen abarbeiten und abhaken. Schließt die Lücke zwischen Befund und Unterricht: was eine Rückmeldung empfiehlt, landet als Aufgabe bei den Kindern.
 
-*Daten:* Aufgabenkatalog und Empfehlungen — nicht Teil der Schnittstelle (Materialentwurf berührt es) · *Bibliothek:* noch keiner · *Gefunden bei:* ISQ Berlin
+*Daten:* Aufgabenkatalog und Empfehlungen — nicht Teil der Schnittstelle (Materialentwurf berührt es) · *Bibliothek:* `<tba3-lernpfade>` · *Gefunden bei:* ISQ Berlin
 
 ### Aufgabenbrowser
 
@@ -494,8 +494,8 @@ vollständig eine Projektzusammenfassung sein kann. Wer nur die Berichte liest,
 Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Verlauf über Messzeitpunkte, Tabelle je Person, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Einzelbericht, Automatische Hinweise, Erklärtexte. Das ist der belastbare Kern einer
 Rückmeldung — wer eine neue baut, fängt hier an.
 
-**Was noch kein Baustein in `@tba3/bausteine` ist** (18 Einträge):
-Gebietskarte, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Geführter Ablauf, Auszeichnungen, Fragebogenskalen neben dem Testergebnis, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit, Aufgabenvorschau, Namen gegen Codes, Export mit Auswahl. Ein Teil davon ist keine
+**Was noch kein Baustein in `@tba3/bausteine` ist** (17 Einträge):
+Gebietskarte, Materialanbindung, Aufgabenbrowser, Einzelbericht, Geführter Ablauf, Auszeichnungen, Fragebogenskalen neben dem Testergebnis, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit, Aufgabenvorschau, Namen gegen Codes, Export mit Auswahl. Ein Teil davon ist keine
 Visualisierung, sondern ein Rahmen und gehört auch nicht in eine
 Visualisierungsbibliothek. Der Rest ist eine Liste offener Arbeit.
 

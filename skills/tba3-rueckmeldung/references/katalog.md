@@ -278,7 +278,7 @@ Von einem Befund zu passendem Fördermaterial, ohne die Anwendung zu verlassen. 
 Die Lehrkraft stellt aus empfohlenen Aufgaben Lernpfade zusammen, die Schüler:innen abarbeiten und abhaken. Schließt die Lücke zwischen Befund und Unterricht: was eine Rückmeldung empfiehlt, landet als Aufgabe bei den Kindern.
 
 - Daten: Aufgabenkatalog und Empfehlungen — nicht Teil der Schnittstelle (Materialentwurf berührt es)
-- Web Component: noch keine — als Text oder eigenes HTML bauen
+- Web Component: `<tba3-lernpfade>`
 - In: Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
 
 #### Aufgabenbrowser

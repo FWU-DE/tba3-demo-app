@@ -179,6 +179,7 @@ originals. Caught up with this survey:
 | Hints following disclosed rules | new: rules over key figures yield cards with a priority, the figures in the sentence, a prompt and the visible rule; fixed comparisons only, never code |
 | Table of subgroups | new: schools or classes sortable, parent levels fixed on top, metric menu, difference by favourable and unfavourable |
 | Scatter plot | Selection by drawing a frame (`auswahlRahmen`, event `auswahl-geaendert`) |
+| Learning paths | new: paths from recommended items with progress; students tick off steps (view `schueler`) |
 | All charts | "Show as table": a toggle on every chart shows the same figures as a table, as zepf does throughout |
 | Homogeneity of the learning group | new: one marker per group from the standard deviation, as in the mathematics class report |
 
@@ -190,10 +191,10 @@ Still open:
 | Learning progress as figures | Click to the individual view |
 | Competence level bar | Switch to difference in percentage points, comparison can be switched off |
 
-Still open:
-
-- **Learning paths** (ISQ) are in the catalogue without an element: item
-  catalogue and recommendations are not part of the API.
+Every building block this comparison added now has an element. The
+**learning paths** (ISQ) get their data from outside, because item catalogue and
+recommendations are not part of the API; the block only computes progress and
+reports what was ticked off.
 
 ## Sources and licences
 

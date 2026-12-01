@@ -93,6 +93,7 @@ Test fehl.
 | `<tba3-abweichung-je-gruppe>` | Ein Balken je Lerngruppe um den Wert der Schule | `/groups/{id}/competence-levels` | `gruppe-gewaehlt` |
 | `<tba3-gruppen-pyramide>` | Zwei Lerngruppen gespiegelt, je Kompetenzstufe | `/groups/{id}/competence-levels` | `stufe-gewaehlt` |
 | `<tba3-netzdiagramm>` | Profil einer Person über Teilbereiche oder Leitideen | `/groups/{id}/items?type=students` | `reihe-gewaehlt` |
+| `<tba3-lernpfade>` | Lernpfade aus empfohlenen Aufgaben mit Fortschritt; in der Schülersicht Schritte abhaken | Aufgabenkatalog und Empfehlungen, nicht Teil der Schnittstelle | `schritt-erledigt`, `pfad-gewaehlt` |
 | `<tba3-hinweise>` | Hinweise aus Regeln über Kennzahlen, mit Priorität, Zahlen im Satz, Impuls und sichtbarer Regel | Kennzahlen aus `/competence-levels` oder `/aggregations` | `hinweis-gewaehlt` |
 | `<tba3-teilgruppen-tabelle>` | Schulen oder Klassen als sortierbare Tabelle, übergeordnete Ebenen fest oben, Kennzahl-Menü, Abstand zum Vergleich | `/schools/{id}/competence-levels?type=group` | `gruppe-gewaehlt`, `sortiert`, `kennzahl-gewaehlt` |
 | `<tba3-aufgabenring>` | Ein Ring je Leitidee, ein Segment je Teilaufgabe, gefärbt nach Abstand zur Erwartung; auffällige Teilaufgaben darunter | `/groups/{id}/items` | `aufgabe-gewaehlt`, `ring-gewaehlt` |

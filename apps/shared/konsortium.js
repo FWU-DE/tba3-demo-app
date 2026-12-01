@@ -954,7 +954,7 @@ export const BAUSTEINE = [
       en: 'The teacher assembles learning paths from recommended items, which students work through and tick off. Closes the gap between finding and teaching: what a report recommends ends up as a task with the children.',
     },
     daten: { de: 'Aufgabenkatalog und Empfehlungen — nicht Teil der Schnittstelle (Materialentwurf berührt es)', en: 'Item catalogue and recommendations — not part of the API (the material draft touches on it)' },
-    element: null,
+    element: 'lernpfade',
     quelle: null,
     reiter: null,
     beleg: 'artefakt',

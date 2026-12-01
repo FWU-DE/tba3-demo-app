@@ -225,6 +225,14 @@ export const NUR_BAUSTEIN = [
     },
   },
   {
+    baustein: 'lernpfade',
+    anzeige: { de: 'Lernpfade aus Aufgabenempfehlungen', en: 'Learning paths from item recommendations' },
+    grund: {
+      de: 'Daten von außen (Aufgabenkatalog, Empfehlungen), nicht aus der Schnittstelle — die Schau zeigt nur, was die Schnittstelle liefert. Aus dem Rückmeldeportal des ISQ (Beta), Erhebung 1.12.2026.',
+      en: 'Data supplied from outside (item catalogue, recommendations), not from the API — the catalogue only shows what the API delivers. From the ISQ feedback portal (beta), survey of 1 Dec 2026.',
+    },
+  },
+  {
     baustein: 'hinweise',
     anzeige: { de: 'Hinweise nach offengelegten Regeln', en: 'Hints following disclosed rules' },
     grund: {

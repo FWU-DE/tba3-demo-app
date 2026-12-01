@@ -4228,6 +4228,130 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/lernpfade.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "LernpfadeElement",
+          "tagName": "tba3-lernpfade",
+          "customElement": true,
+          "summary": "Lernpfade aus Aufgabenempfehlungen",
+          "description": "Lernpfade aus Aufgabenempfehlungen — Die Lehrkraft stellt aus empfohlenen Aufgaben Lernpfade zusammen, die Schüler:innen abarbeiten und abhaken. Schließt die Lücke zwischen Befund und Unterricht: was eine Rückmeldung empfiehlt, landet als Aufgabe bei den Kindern. — Daten aus: Aufgabenkatalog und Empfehlungen, nicht Teil der Schnittstelle",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "pfade",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, titel, fuer?, schritte: [{ id, titel, art?, link?, erledigt? }] }] — `fuer` sagt, für wen der Pfad gedacht ist (etwa „Stufe II, Leseverstehen“), `art` was ein Schritt ist (Aufgabe, Video, Übung …), `link` nur http(s)."
+            },
+            {
+              "kind": "field",
+              "name": "ansicht",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"lehrkraft\"",
+              "description": "'lehrkraft' zeigt den Fortschritt, 'schueler' lässt Schritte abhaken."
+            }
+          ],
+          "events": [
+            {
+              "name": "schritt-erledigt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "pfad-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-ueber",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LernpfadeElement",
+          "declaration": {
+            "name": "LernpfadeElement",
+            "module": "webcomponents/lernpfade.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-lernpfade",
+          "declaration": {
+            "name": "LernpfadeElement",
+            "module": "webcomponents/lernpfade.js"
+          }
+        }
+      ]
     }
   ]
 }

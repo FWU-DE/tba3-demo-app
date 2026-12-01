@@ -9,7 +9,7 @@ import { uebersetzer } from '../kern/texte.js';
 import { DEMODATEN, lokal } from '../../../apps/portal/bausteine/demodaten.js';
 
 /** Selbst Tabelle oder Text — dort wäre ein Umschalter doppelt. */
-const OHNE = ['aufgaben-tabelle', 'schueler-tabelle', 'aufgaben-heatmap', 'teilgruppen-tabelle', 'glossar', 'zeugnissaetze', 'hinweise'];
+const OHNE = ['aufgaben-tabelle', 'schueler-tabelle', 'aufgaben-heatmap', 'teilgruppen-tabelle', 'glossar', 'zeugnissaetze', 'hinweise', 'lernpfade'];
 const t = uebersetzer('de');
 
 describe('Als Tabelle anzeigen', () => {

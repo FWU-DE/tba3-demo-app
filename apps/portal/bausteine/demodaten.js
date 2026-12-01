@@ -326,6 +326,20 @@ export const DEMODATEN = [
         { id: 'land', label: text('Land', 'State'), werte: { sz: 60, sc: 57, le: 62, sp: 55 } },
       ],
     },
+    lernpfade: {
+      titel: text('Lernpfade der 3b', 'Learning paths of 3b'),
+      pfade: [
+        { id: 'lesen-2', titel: text('Genau lesen', 'Reading closely'), fuer: text('Stufe II, Leseverstehen', 'Level II, reading'), schritte: [
+          { id: 'a', titel: 'Geheimsache 1', art: text('Aufgabe', 'Item'), erledigt: true },
+          { id: 'b', titel: 'Geheimsache 2', art: text('Aufgabe', 'Item'), erledigt: true },
+          { id: 'c', titel: text('Fragen an den Text stellen', 'Asking questions of the text'), art: text('Übung', 'Exercise') },
+        ] },
+        { id: 'hoeren-1', titel: text('Gut zuhören', 'Listening well'), fuer: text('Stufe I, Zuhören', 'Level I, listening'), schritte: [
+          { id: 'a', titel: text('Das kranke Kaninchen', 'The sick rabbit'), art: text('Hörtext', 'Listening text') },
+          { id: 'b', titel: text('Nacherzählen', 'Retelling'), art: text('Übung', 'Exercise') },
+        ] },
+      ],
+    },
     hinweise: {
       titel: text('Hinweise zur 3b', 'Hints on 3b'),
       kennzahlen: { unterMindest: 41, schuleUnterMindest: 17, abRegel: 41, zuhoerenUnter: 50 },
@@ -669,6 +683,15 @@ export const DEMODATEN = [
         { id: 'person', label: 'Ben', werte: { zo: 68, gm: 41, rf: 77, fz: 52, dz: 60 } },
         { id: 'klasse', label: '8b', werte: { zo: 59, gm: 50, rf: 62, fz: 48, dz: 56 } },
         { id: 'land', label: text('Land', 'State'), werte: { zo: 57, gm: 53, rf: 58, fz: 51, dz: 55 } },
+      ],
+    },
+    lernpfade: {
+      titel: text('Lernpfade der 8b', 'Learning paths of 8b'),
+      pfade: [
+        { id: 'zahl', titel: text('Zahlen und Operationen sichern', 'Securing numbers and operations'), fuer: text('Stufe II, Mathematik', 'Level II, mathematics'), schritte: [
+          { id: 'a', titel: 'Drei_Ziffern', art: text('Aufgabe', 'Item'), erledigt: true },
+          { id: 'b', titel: 'Hundejahre', art: text('Aufgabe', 'Item') },
+        ] },
       ],
     },
     hinweise: {

@@ -108,6 +108,7 @@ export const {
   Aufgabenring,
   Hinweise,
   TeilgruppenTabelle,
+  Lernpfade,
 } = gebaut;
 
 /** Alle Komponenten, nach Namen. */
