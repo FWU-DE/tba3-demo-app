@@ -132,6 +132,12 @@ Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung
 
 ![Nachbau als <tba3-aufgaben-heatmap>](/dokumentation/bilder/baustein-aufgaben-heatmap-de.png "Nachbau: <tba3-aufgaben-heatmap>, mit Beispieldaten")
 
+### Aufgabenring je Leitidee
+
+Ein Ring je Leitidee (oder allgemeiner Kompetenz, Anforderungsbereich), jedes Segment eine Teilaufgabe, die Füllung die Lösungsquote der Gruppe gegen den Pilotierungswert. Zeigt in einem Blick, in welchem Bereich die Gruppe hängt — und welche einzelnen Aufgaben darin auffallen.
+
+*Daten:* Aufgaben je Ebene, mit Leitidee und Pilotierungswert · *Bibliothek:* noch keiner · *Gefunden bei:* zepf (RPTU)
+
 ### Tabelle je Person
 
 Lösungsanteile je Schüler:in und Teilbereich, sortierbar und auswählbar. Die Tabelle ist die ehrlichste Darstellung: sie verdichtet nichts und verschweigt nichts.
@@ -207,6 +213,12 @@ Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je K
 ![Abweichung der Klassen vom Schulwert in Prozentpunkten, ein Balken je Klasse um eine Nulllinie, für Deutsch Rechtschreibung](/beispiele/bilder/originale/abweichung-je-lerngruppe.jpg "Original: zepf (RPTU), Schulleitung")
 
 ![Nachbau als <tba3-abweichung-je-gruppe>](/dokumentation/bilder/baustein-abweichung-je-gruppe-de.png "Nachbau: <tba3-abweichung-je-gruppe>, mit Beispieldaten")
+
+### Tabelle der Teilgruppen
+
+Die Schulen eines Bezirks oder die Klassen einer Schule als sortierbare Tabelle, die übergeordnete Ebene als feste Zeile oben, mit umschaltbarer Kennzahl (Mindeststandard erreicht, oberer Bereich, Verteilung) und Abstand zum Vergleich. Die Arbeitsliste der Schulaufsicht.
+
+*Daten:* Kompetenzstufen oder Aggregationen je Schule bzw. Lerngruppe · *Bibliothek:* noch keiner · *Gefunden bei:* indibit
 
 ### Zwei Gruppen gespiegelt
 
@@ -289,6 +301,12 @@ Von einem Befund zu passendem Fördermaterial, ohne die Anwendung zu verlassen. 
 *Daten:* Merkmal oder Fördergruppe als Suchanfrage · *Bibliothek:* noch keiner · *Genannt von:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
 
 ![Messzeitpunkt März 2026 mit geöffnetem Fördermaterial „Flugtraining“ für die Gruppe Text/Adler: Lesetandem, Lesepass, Textabschnitte sortieren, Lesepilot, Lesetheater und weitere](/beispiele/bilder/originale/materialanbindung.jpg "Original: kompetenztest.de (FSU Jena), Messwiederholung Deutsch, Klasse 3")
+
+### Lernpfade aus Aufgabenempfehlungen
+
+Die Lehrkraft stellt aus empfohlenen Aufgaben Lernpfade zusammen, die Schüler:innen abarbeiten und abhaken. Schließt die Lücke zwischen Befund und Unterricht: was eine Rückmeldung empfiehlt, landet als Aufgabe bei den Kindern.
+
+*Daten:* Aufgabenkatalog und Empfehlungen — nicht Teil der Schnittstelle (Materialentwurf berührt es) · *Bibliothek:* noch keiner · *Gefunden bei:* ISQ Berlin
 
 ### Aufgabenbrowser
 
@@ -460,12 +478,12 @@ Vor dem Export auswählen, was hineinkommt. Ein Bericht, der alles enthält, wir
 
 ## Bilanz
 
-Der Katalog führt **44 Bausteine** in drei Schichten:
-29 aus den Sachberichten, 15 aus den laufenden
+Der Katalog führt **47 Bausteine** in drei Schichten:
+29 aus den Sachberichten, 18 aus den laufenden
 Demos und ihrem Quelltext.
 
 **Was erst die Erhebung am Artefakt gezeigt hat:**
-Homogenität der Lerngruppe, Lösungsquote nach Merkmal, Abweichung je Lerngruppe, Zwei Gruppen gespiegelt, Netzdiagramm der Teilkompetenzen, Fragebogenskalen neben dem Testergebnis, Kontextmerkmal als Ring, Lernverlauf als Figuren, Standard-Erreichung, Zeugnissätze, Selbsteinschätzung gegen Ergebnis, Aufgabenvorschau, Namen gegen Codes, Glossar mit Suche, Export mit Auswahl. Keiner davon steht in einem
+Homogenität der Lerngruppe, Aufgabenring je Leitidee, Lösungsquote nach Merkmal, Abweichung je Lerngruppe, Tabelle der Teilgruppen, Zwei Gruppen gespiegelt, Netzdiagramm der Teilkompetenzen, Lernpfade aus Aufgabenempfehlungen, Fragebogenskalen neben dem Testergebnis, Kontextmerkmal als Ring, Lernverlauf als Figuren, Standard-Erreichung, Zeugnissätze, Selbsteinschätzung gegen Ergebnis, Aufgabenvorschau, Namen gegen Codes, Glossar mit Suche, Export mit Auswahl. Keiner davon steht in einem
 Sachbericht — was nichts über ihren Wert sagt, aber alles darüber, wie
 vollständig eine Projektzusammenfassung sein kann. Wer nur die Berichte liest,
 übersieht ein Viertel dessen, was gebaut wurde.
@@ -474,8 +492,8 @@ vollständig eine Projektzusammenfassung sein kann. Wer nur die Berichte liest,
 Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Verlauf über Messzeitpunkte, Tabelle je Person, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Einzelbericht, Automatische Hinweise, Erklärtexte. Das ist der belastbare Kern einer
 Rückmeldung — wer eine neue baut, fängt hier an.
 
-**Was noch kein Baustein in `@tba3/bausteine` ist** (18 Einträge):
-Gebietskarte, Materialanbindung, Aufgabenbrowser, Einzelbericht, Geführter Ablauf, Automatische Hinweise, Auszeichnungen, Fragebogenskalen neben dem Testergebnis, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit, Aufgabenvorschau, Namen gegen Codes, Export mit Auswahl. Ein Teil davon ist keine
+**Was noch kein Baustein in `@tba3/bausteine` ist** (21 Einträge):
+Aufgabenring je Leitidee, Gebietskarte, Tabelle der Teilgruppen, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Geführter Ablauf, Automatische Hinweise, Auszeichnungen, Fragebogenskalen neben dem Testergebnis, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit, Aufgabenvorschau, Namen gegen Codes, Export mit Auswahl. Ein Teil davon ist keine
 Visualisierung, sondern ein Rahmen und gehört auch nicht in eine
 Visualisierungsbibliothek. Der Rest ist eine Liste offener Arbeit.
 

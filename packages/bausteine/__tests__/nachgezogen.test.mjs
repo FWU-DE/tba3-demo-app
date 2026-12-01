@@ -6,6 +6,7 @@ import { abweichung, wertung } from '../kern/abweichung-je-gruppe.js';
 import { einschaetzung } from '../kern/selbsteinschaetzung.js';
 import { raster, zustandVon } from '../kern/aufgaben-heatmap.js';
 import { homogenitaet, lage } from '../kern/homogenitaet.js';
+import { verlauf } from '../kern/lernverlauf-figuren.js';
 
 describe('Abweichung je Lerngruppe: günstig und ungünstig statt Richtung (zepf 1.0)', () => {
   it('färbt bei „höher ist besser“ wie bisher', () => {
@@ -108,5 +109,74 @@ describe('Homogenität der Lerngruppe (Klassenbericht Mathematik)', () => {
     expect(h.zeilen[0].streuungText).toBe('17,4');
     expect(h.zeilen[1].ueberMaximum).toBe(true);
     expect(homogenitaet({}).leer).toBe(true);
+  });
+});
+
+describe('Aufgaben-Heatmap: Zeilen auswählen (indibit, für Fördergruppen)', () => {
+  it('markiert die gewählten Zeilen', () => {
+    const g = raster({ auswahl: ['s2'], zeilen: [{ id: 's1' }, { id: 's2' }], spalten: [{ id: 'a' }], werte: [] });
+    expect(g.zeilen.map((z) => z.gewaehlt)).toEqual([false, true]);
+  });
+
+  it('meldet die Auswahl über ein Kästchen je Zeile', async () => {
+    const { registrieren } = await import('../webcomponents/index.js');
+    registrieren();
+    const el = document.createElement('tba3-aufgaben-heatmap');
+    document.body.append(el);
+    el.auswaehlbar = true;
+    el.zeilen = [{ id: 's1', label: 'S-01' }, { id: 's2', label: 'S-02' }];
+    el.spalten = [{ id: 'a', label: 'A' }];
+    el.werte = [{ zeile: 's1', spalte: 'a', wert: 60, erwartet: 50 }];
+    await Promise.resolve();
+    const gemeldet = [];
+    el.addEventListener('auswahl-geaendert', (e) => gemeldet.push(e.detail.auswahl));
+    const kasten = el.shadowRoot.querySelectorAll('input[type=checkbox]');
+    expect(kasten).toHaveLength(2);
+    kasten[1].click();
+    expect(gemeldet).toEqual([['s2']]);
+    el.remove();
+  });
+});
+
+describe('Lernverlauf als Figuren: Zonen je Messzeitpunkt (Messwiederholung)', () => {
+  const zonen3 = [{ label: 'niedrig', von: 0, bis: 20 }, { label: 'hoch', von: 20, bis: 60 }];
+  const zonen4 = [{ label: 'niedrig', von: 0, bis: 30 }, { label: 'hoch', von: 30, bis: 60 }];
+
+  it('teilt die Fläche in Abschnitte mit eigenen Bändern', () => {
+    const v = verlauf({
+      max: 60,
+      zeitpunkte: [{ id: 'k3', label: 'Kl. 3', zonen: zonen3 }, { id: 'k4', label: 'Kl. 4', zonen: zonen4 }],
+      personen: [{ id: 'p', name: 'Ada', werte: [{ zeitpunkt: 'k3', wert: 25 }, { zeitpunkt: 'k4', wert: 25 }] }],
+    });
+    expect(v.abschnitte).toHaveLength(2);
+    expect(v.abschnitte[0].x + v.abschnitte[0].breite).toBeCloseTo(v.abschnitte[1].x);
+    // 25 Punkte sind in Klasse 3 „hoch“, in Klasse 4 noch „niedrig“ — die letzte Messung zählt.
+    expect(v.figuren[0].zone.label).toBe('niedrig');
+    expect(v.zonen.map((z) => z.label)).toEqual(['niedrig', 'hoch']);
+  });
+
+  it('bleibt ohne Zonen je Zeitpunkt bei einem Band über die ganze Fläche', () => {
+    const v = verlauf({ zonen: zonen3, zeitpunkte: [{ id: 'a' }, { id: 'b' }], personen: [] });
+    expect(v.abschnitte).toBeNull();
+  });
+});
+
+describe('Abweichung je Lerngruppe: Kennzahl-Menü (zepf 1.0)', () => {
+  const kennzahlen = [
+    { id: 'ab3', label: 'Anteil ab Stufe III', bezug: { label: 'Schule', wert: 60 }, gruppen: [{ id: 'a', label: '8a', wert: 70 }] },
+    { id: 'unter', label: 'Anteil unter Mindeststandard', richtung: 'niedriger-besser', bezug: { label: 'Schule', wert: 10 }, gruppen: [{ id: 'a', label: '8a', wert: 20 }] },
+  ];
+
+  it('zeigt die gewählte Kennzahl mit ihrer Richtung', () => {
+    expect(abweichung({ kennzahlen }).zeilen[0].wertung).toBe('guenstig');
+    const a = abweichung({ kennzahlen, kennzahl: 'unter' });
+    expect(a.kennzahl.id).toBe('unter');
+    expect(a.zeilen[0].wertung).toBe('unguenstig');
+    expect(a.kennzahlen.map((k) => k.aktiv)).toEqual([false, true]);
+  });
+
+  it('übersteht kaputte Einträge', () => {
+    expect(() => abweichung({ kennzahlen: [null, { label: 'ohne id' }] })).not.toThrow();
+    expect(abweichung({ kennzahlen: [null] }).kennzahlen).toEqual([]);
   });
 });

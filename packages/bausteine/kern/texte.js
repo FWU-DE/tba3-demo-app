@@ -116,6 +116,7 @@ export const TEXTE = {
   'heatmap.richtig': { de: 'richtig', en: 'correct' },
   'heatmap.falsch': { de: 'falsch', en: 'wrong' },
   'heatmap.unbearbeitet': { de: 'nicht bearbeitet', en: 'not attempted' },
+  'heatmap.waehlen': { de: '{zeile} auswählen', en: 'Select {zeile}' },
 
   // ── Kennzahl-Kachel ─────────────────────────────────────────────────────
   'kachel.ohne-wert': { de: 'kein Wert', en: 'no value' },
@@ -176,6 +177,7 @@ export const TEXTE = {
   'abweichung.guenstig': { de: 'günstig', en: 'favourable' },
   'abweichung.unguenstig': { de: 'ungünstig', en: 'unfavourable' },
   'abweichung.im-rahmen': { de: 'im Rahmen', en: 'within range' },
+  'abweichung.kennzahl': { de: 'Kennzahl', en: 'Metric' },
 
   // ── Zwei Gruppen gespiegelt ─────────────────────────────────────────────
   'pyramide.aria': { de: '{titel}: {links} gegen {rechts}', en: '{titel}: {links} versus {rechts}' },

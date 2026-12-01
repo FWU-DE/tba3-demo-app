@@ -20,7 +20,11 @@
 export const NAME = 'lernverlauf-figuren';
 
 export const STANDARD = {
-  /** [{ id?, label }] — die Messzeitpunkte, ältester zuerst. */
+  /**
+   * [{ id?, label, zonen? }] — die Messzeitpunkte, ältester zuerst. Eigene
+   * `zonen` je Zeitpunkt, wenn sich die Bänder verschieben: in der
+   * Messwiederholung hängen sie von der Klassenstufe ab.
+   */
   zeitpunkte: [],
   /** [{ label, von, bis, farbe? }] — benannte Bänder, etwa Kompetenzstufen. */
   zonen: [],
@@ -76,7 +80,7 @@ export function verlauf(props = {}) {
   const spanne = Math.max(1e-6, max - min);
   const y = (wert) => m.oben + m.flaecheHoehe - ((Math.max(min, Math.min(max, wert)) - min) / spanne) * m.flaecheHoehe;
 
-  const baender = zonen.map((zone, i) => {
+  const alsBaender = (liste) => (Array.isArray(liste) ? liste : []).map((zone, i) => {
     const oben = y(zone.bis);
     const unten = y(zone.von);
     return {
@@ -87,6 +91,19 @@ export function verlauf(props = {}) {
       mitteY: (oben + unten) / 2,
     };
   });
+  const baender = alsBaender(zonen);
+
+  // Zonen je Zeitpunkt: jeder Zeitpunkt bekommt den Streifen bis zur Mitte
+  // zwischen sich und seinen Nachbarn, darin seine eigenen Bänder.
+  const jeZeitpunkt = punkteX.some((z) => Array.isArray(z.zonen));
+  const abschnitte = jeZeitpunkt
+    ? punkteX.map((z, i) => {
+        const links = i === 0 ? m.links : (punkteX[i - 1].x + z.x) / 2;
+        const rechts = i === punkteX.length - 1 ? m.links + m.flaecheBreite : (z.x + punkteX[i + 1].x) / 2;
+        return { zeitpunkt: z.id, x: links, breite: Math.max(0, rechts - links), zonen: alsBaender(z.zonen ?? zonen) };
+      })
+    : null;
+  const zonenVon = new Map((abschnitte ?? []).map((a) => [a.zeitpunkt, a.zonen]));
 
   const figuren = personen.map((person, i) => {
     const werte = (person.werte ?? [])
@@ -103,7 +120,8 @@ export function verlauf(props = {}) {
       // Die letzte Messung bestimmt, in welcher Zone die Figur steht — danach
       // wird sie eingefärbt, wenn die Daten keine eigene Farbe nennen.
       zone: werte.length
-        ? baender.find((z) => werte.at(-1).wert >= z.von && werte.at(-1).wert <= z.bis) ?? null
+        ? (zonenVon.get(String(werte.at(-1).zeitpunkt)) ?? baender)
+          .find((z) => werte.at(-1).wert >= z.von && werte.at(-1).wert <= z.bis) ?? null
         : null,
     };
   });
@@ -112,7 +130,10 @@ export function verlauf(props = {}) {
     title,
     yTitel,
     zeitpunkte: punkteX,
-    zonen: baender,
+    // Ohne eigene Zonen je Zeitpunkt null; sonst gelten die Bänder des letzten
+    // Zeitpunkts für die Beschriftung rechts.
+    abschnitte,
+    zonen: abschnitte ? abschnitte.at(-1).zonen : baender,
     figuren,
     leer: figuren.every((f) => f.punkte.length === 0),
     masse: m,

@@ -27,7 +27,23 @@ export const STANDARD = {
    * gefärbt wird nach günstig und ungünstig, nicht nach Richtung (zepf 1.0).
    */
   richtung: 'hoeher-besser',
+  /**
+   * [{ id, label, bezug, gruppen, richtung?, einheit? }] — mehrere Kennzahlen
+   * zum Umschalten, etwa „Anteil ab Stufe III“ und „Anteil unter dem
+   * Mindeststandard“ (zepf 1.0, Kennzahl-Menü). Leer: nur die Werte oben.
+   */
+  kennzahlen: [],
+  /** Id der gezeigten Kennzahl; ohne Angabe die erste. */
+  kennzahl: null,
 };
+
+/** Die gezeigte Kennzahl samt der Werte, die sie mitbringt. */
+export function aktiveKennzahl(props = {}) {
+  const { kennzahlen, kennzahl } = { ...STANDARD, ...props };
+  const liste = (Array.isArray(kennzahlen) ? kennzahlen : []).filter((k) => k && k.id !== undefined);
+  if (!liste.length) return null;
+  return liste.find((k) => k.id === kennzahl) ?? liste[0];
+}
 
 /** 'guenstig' | 'unguenstig' | 'im-rahmen' — die Färbung eines Balkens. */
 export function wertung(delta, schwelle = STANDARD.schwelle, richtung = STANDARD.richtung) {
@@ -46,7 +62,13 @@ export function bewertung(delta, schwelle = STANDARD.schwelle) {
 }
 
 export function abweichung(props = {}) {
-  const { titel, bezug, gruppen, einheit, schwelle, richtung } = { ...STANDARD, ...props };
+  const aktiv = aktiveKennzahl(props);
+  const { titel, bezug, gruppen, einheit, schwelle, richtung, kennzahlen } = {
+    ...STANDARD,
+    ...props,
+    // Eine gewählte Kennzahl bringt Bezug, Gruppen, Richtung und Einheit mit.
+    ...(aktiv ? Object.fromEntries(Object.entries(aktiv).filter(([key]) => ['bezug', 'gruppen', 'richtung', 'einheit'].includes(key))) : {}),
+  };
   const m = MASSE;
   const liste = (Array.isArray(gruppen) ? gruppen : [])
     .filter((g) => g && Number.isFinite(g.wert));
@@ -77,6 +99,8 @@ export function abweichung(props = {}) {
 
   return {
     titel, einheit,
+    kennzahlen: (Array.isArray(kennzahlen) ? kennzahlen : []).filter((kz) => kz && kz.id !== undefined).map((kz) => ({ id: kz.id, label: kz.label ?? String(kz.id), aktiv: aktiv?.id === kz.id })),
+    kennzahl: aktiv ? { id: aktiv.id, label: aktiv.label ?? String(aktiv.id) } : null,
     bezug: basis === null ? null : { label: bezug.label, wert: basis, wertText: `${Math.round(basis)}${einheit}` },
     zeilen,
     mitte,

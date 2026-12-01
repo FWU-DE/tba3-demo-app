@@ -32,6 +32,13 @@ export const STANDARD = {
   spanne: 20,
   /** 'abweichung' färbt nach Erwartung, 'wert' nach roher Quote, 'zustand' nach richtig/falsch/nicht bearbeitet. */
   skala: 'abweichung',
+  /**
+   * Zeilen per Kästchen auswählbar — etwa Kinder, die in eine Fördergruppe
+   * sollen (indibit, solution-rates-heatmap mit studentsSelected).
+   */
+  auswaehlbar: false,
+  /** Ids der ausgewählten Zeilen. */
+  auswahl: [],
 };
 
 /**
@@ -79,7 +86,8 @@ export function farbe(wert) {
 }
 
 export function raster(props = {}) {
-  const { zeilen, spalten, werte, skala, spanne } = { ...STANDARD, ...props };
+  const { zeilen, spalten, werte, skala, spanne, auswahl } = { ...STANDARD, ...props };
+  const gewaehlt = new Set(Array.isArray(auswahl) ? auswahl : []);
   const zeilenListe = Array.isArray(zeilen) ? zeilen : [];
   const spaltenListe = Array.isArray(spalten) ? spalten : [];
   const nachOrt = new Map();
@@ -93,6 +101,7 @@ export function raster(props = {}) {
     return {
       id: zeilenId,
       label: zeile.label ?? String(zeilenId),
+      gewaehlt: gewaehlt.has(zeilenId),
       zellen: spaltenListe.map((spalte, si) => {
         const spaltenId = spalte.id ?? spalte.label ?? String(si);
         const eintrag = nachOrt.get(`${zeilenId}::${spaltenId}`) ?? null;

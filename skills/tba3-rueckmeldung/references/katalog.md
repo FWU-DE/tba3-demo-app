@@ -19,9 +19,9 @@ Welche Rückmeldungen sich an wen richten und welche Bausteine sie zeigen — de
 - **Klassenrückmeldung** (indibit) — https://apps.indibit.eu/tba3/class-teacher
   Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Profil-Heatmap, Fördergruppen, Materialanbindung, Einzelbericht, Tabelle je Person, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Übersichtskarten, Kontextmerkmal als Ring
 - **Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8** (ISQ Berlin) — https://tba3.isqberlin.de/
-  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
+  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
 - **Mathematik, Klasse 3** (zepf (RPTU)) — https://zepf-rptu.github.io/TBA3/ma
-  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Tabelle je Person, Erklärtexte, Glossar mit Suche, Aufgabenvorschau, Export mit Auswahl, Arbeitsstand
+  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Tabelle je Person, Erklärtexte, Aufgabenring je Leitidee, Glossar mit Suche, Aufgabenvorschau, Export mit Auswahl, Arbeitsstand
 - **Englisch, Klasse 8** (zepf (RPTU)) — https://zepf-rptu.github.io/TBA3/en
   Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Tabelle je Person, Erklärtexte, Glossar mit Suche, Aufgabenvorschau, Export mit Auswahl, Punktwolke, Netzdiagramm der Teilkompetenzen, Arbeitsstand
 
@@ -35,16 +35,16 @@ Welche Rückmeldungen sich an wen richten und welche Bausteine sie zeigen — de
 - **Schulrückmeldung** (indibit) — https://apps.indibit.eu/tba3/school-manager
   Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Vergleichsebenen, Filterleiste, Kontextmerkmal als Ring, Standard-Erreichung, Übersichtskarten, Kennzahl mit Vergleich, Profil-Heatmap, Lösungsquote nach Merkmal, Stärken und Entwicklungsbedarfe, Automatische Hinweise
 - **Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8** (ISQ Berlin) — https://tba3.isqberlin.de/
-  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
+  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
 - **Schulleitung** (zepf (RPTU)) — https://zepf-rptu.github.io/TBA3/sl
   Bausteine: Verteilung über die Kompetenzstufen, Vergleichsebenen, Erklärtexte, Verlauf über Messzeitpunkte, Materialanbindung, Glossar mit Suche, Export mit Auswahl, Abweichung je Lerngruppe, Zwei Gruppen gespiegelt, Automatische Hinweise, Fragebogenskalen neben dem Testergebnis, Arbeitsstand
 
 ### Schulaufsicht
 
 - **Schulaufsichtsrückmeldung** (indibit) — https://apps.indibit.eu/tba3/school-supervision
-  Bausteine: Vergleichsebenen, Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Filterleiste, Kennzahl mit Vergleich, Übersichtskarten, Lösungsquote nach Merkmal, Automatische Hinweise
+  Bausteine: Vergleichsebenen, Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Filterleiste, Kennzahl mit Vergleich, Übersichtskarten, Lösungsquote nach Merkmal, Automatische Hinweise, Tabelle der Teilgruppen
 - **Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8** (ISQ Berlin) — https://tba3.isqberlin.de/
-  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
+  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
 
 ### Schüler:in
 
@@ -55,7 +55,7 @@ Welche Rückmeldungen sich an wen richten und welche Bausteine sie zeigen — de
 - **Kompetenzstand Mathematik: Schülerbericht, Klasse 8** (kompetenztest.de (FSU Jena)) — https://kompetenztestde.github.io/kompetenzstand-mathematik-schuelerinnenbericht
   Bausteine: Geführter Ablauf, Einzelbericht, Verteilung über die Kompetenzstufen, Automatische Hinweise, Barrierefreiheit, Stärken und Entwicklungsbedarfe
 - **Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8** (ISQ Berlin) — https://tba3.isqberlin.de/
-  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
+  Bausteine: Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Streubereich je Merkmal, Verlauf über Messzeitpunkte, Gebietskarte, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Lernpfade aus Aufgabenempfehlungen, Aufgabenbrowser, Einzelbericht, Automatische Hinweise, Auszeichnungen, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit
 
 ## Katalog der Bausteine
 
@@ -125,6 +125,14 @@ Aufgaben oder Merkmale gegen Personen oder Lerngruppen, gefärbt nach Abweichung
 - Web Component: `<tba3-aufgaben-heatmap>`
 - In: Kompetenzstand Mathematik: Klassenbericht, Klasse 8; Klassenrückmeldung; Schulrückmeldung
 
+#### Aufgabenring je Leitidee
+
+Ein Ring je Leitidee (oder allgemeiner Kompetenz, Anforderungsbereich), jedes Segment eine Teilaufgabe, die Füllung die Lösungsquote der Gruppe gegen den Pilotierungswert. Zeigt in einem Blick, in welchem Bereich die Gruppe hängt — und welche einzelnen Aufgaben darin auffallen.
+
+- Daten: Aufgaben je Ebene, mit Leitidee und Pilotierungswert
+- Web Component: noch keine — als Text oder eigenes HTML bauen
+- In: Mathematik, Klasse 3
+
 #### Tabelle je Person
 
 Lösungsanteile je Schüler:in und Teilbereich, sortierbar und auswählbar. Die Tabelle ist die ehrlichste Darstellung: sie verdichtet nichts und verschweigt nichts.
@@ -188,6 +196,14 @@ Wie weit liegt jede Klasse über oder unter dem Wert der Schule? Ein Balken je K
 - Daten: Kompetenzstufen oder Lösungsquoten je Lerngruppe und Schule
 - Web Component: `<tba3-abweichung-je-gruppe>`
 - In: Schulleitung
+
+#### Tabelle der Teilgruppen
+
+Die Schulen eines Bezirks oder die Klassen einer Schule als sortierbare Tabelle, die übergeordnete Ebene als feste Zeile oben, mit umschaltbarer Kennzahl (Mindeststandard erreicht, oberer Bereich, Verteilung) und Abstand zum Vergleich. Die Arbeitsliste der Schulaufsicht.
+
+- Daten: Kompetenzstufen oder Aggregationen je Schule bzw. Lerngruppe
+- Web Component: noch keine — als Text oder eigenes HTML bauen
+- In: Schulaufsichtsrückmeldung
 
 #### Zwei Gruppen gespiegelt
 
@@ -256,6 +272,14 @@ Von einem Befund zu passendem Fördermaterial, ohne die Anwendung zu verlassen. 
 - Daten: Merkmal oder Fördergruppe als Suchanfrage
 - Web Component: noch keine — als Text oder eigenes HTML bauen
 - In: Messwiederholung Deutsch, Klasse 3; Klassenrückmeldung; Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8; Schulleitung
+
+#### Lernpfade aus Aufgabenempfehlungen
+
+Die Lehrkraft stellt aus empfohlenen Aufgaben Lernpfade zusammen, die Schüler:innen abarbeiten und abhaken. Schließt die Lücke zwischen Befund und Unterricht: was eine Rückmeldung empfiehlt, landet als Aufgabe bei den Kindern.
+
+- Daten: Aufgabenkatalog und Empfehlungen — nicht Teil der Schnittstelle (Materialentwurf berührt es)
+- Web Component: noch keine — als Text oder eigenes HTML bauen
+- In: Rollenbasiertes Rückmeldeportal VERA 3 / VERA 8
 
 #### Aufgabenbrowser
 

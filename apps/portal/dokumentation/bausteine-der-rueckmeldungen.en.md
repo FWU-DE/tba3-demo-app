@@ -132,6 +132,12 @@ Items or characteristics against people or learning groups, coloured by deviatio
 
 ![Rebuilt as <tba3-aufgaben-heatmap>](/dokumentation/bilder/baustein-aufgaben-heatmap-en.png "Rebuild: <tba3-aufgaben-heatmap>, with sample data")
 
+### Item ring per key idea
+
+One ring per key idea (or general competence, requirement area), each segment one sub-item, the fill the group’s solution rate against the pilot value. Shows at a glance in which area the group struggles — and which single items stand out in it.
+
+*Data:* Items per level, with key idea and pilot value · *Library:* none yet · *Found at:* zepf (RPTU)
+
 ### Table per person
 
 Solution shares per student and sub-domain, sortable and selectable. The table is the most honest display: it compresses nothing and hides nothing.
@@ -207,6 +213,12 @@ How far is each class above or below the school value? One bar per class around 
 ![Deviation of classes from the school value in percentage points, one bar per class around a zero line, for German spelling](/beispiele/bilder/originale/abweichung-je-lerngruppe.jpg "Original: zepf (RPTU), School leadership")
 
 ![Rebuilt as <tba3-abweichung-je-gruppe>](/dokumentation/bilder/baustein-abweichung-je-gruppe-en.png "Rebuild: <tba3-abweichung-je-gruppe>, with sample data")
+
+### Table of subgroups
+
+The schools of a district or the classes of a school as a sortable table, the parent level as a fixed row on top, with a switchable metric (minimum standard reached, upper range, distribution) and distance to the comparison. The working list of school supervision.
+
+*Data:* Competence levels or aggregations per school or learning group · *Library:* none yet · *Found at:* indibit
 
 ### Two groups mirrored
 
@@ -289,6 +301,12 @@ From a finding to fitting support material without leaving the application. The 
 *Data:* A characteristic or support group as a query · *Library:* none yet · *Named by:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
 
 ![March 2026 measurement point with the “flight training” support material opened for the text/eagle group: reading tandem, reading pass, sorting text sections, reading pilot, reader’s theatre and more](/beispiele/bilder/originale/materialanbindung.jpg "Original: kompetenztest.de (FSU Jena), Repeated measurement, German, grade 3")
+
+### Learning paths from item recommendations
+
+The teacher assembles learning paths from recommended items, which students work through and tick off. Closes the gap between finding and teaching: what a report recommends ends up as a task with the children.
+
+*Data:* Item catalogue and recommendations — not part of the API (the material draft touches on it) · *Library:* none yet · *Found at:* ISQ Berlin
 
 ### Item browser
 
@@ -460,12 +478,12 @@ Choosing what goes in before exporting. A report containing everything does not 
 
 ## Summary
 
-The catalogue lists **44 building blocks** in three layers:
-29 from the progress reports, 15 from the running
+The catalogue lists **47 building blocks** in three layers:
+29 from the progress reports, 18 from the running
 demos and their source code.
 
 **What only the survey at the artefact revealed:**
-Homogeneity of the learning group, Solution rate by characteristic, Deviation per learning group, Two groups mirrored, Radar chart of sub-competences, Questionnaire scales next to the test result, Context characteristic as a ring, Learning progress as figures, Standard attainment, Report card sentences, Self-assessment against result, Item preview, Names versus codes, Glossary with search, Export with a selection. None of these appears in a
+Homogeneity of the learning group, Item ring per key idea, Solution rate by characteristic, Deviation per learning group, Table of subgroups, Two groups mirrored, Radar chart of sub-competences, Learning paths from item recommendations, Questionnaire scales next to the test result, Context characteristic as a ring, Learning progress as figures, Standard attainment, Report card sentences, Self-assessment against result, Item preview, Names versus codes, Glossary with search, Export with a selection. None of these appears in a
 progress report — which says nothing about their value, but a lot about how
 complete a project summary can be. Anyone who only reads the reports misses a
 quarter of what was built.
@@ -474,8 +492,8 @@ quarter of what was built.
 Distribution across competence levels, Solution frequency per item, Progress across measurement points, Table per person, Comparison levels, Strengths and development needs, Support groups, Material link-up, Individual report, Automatic insights, Explanatory texts. This is the reliable core of a
 report — anyone building a new one starts here.
 
-**What is not yet a building block in `@tba3/bausteine`** (18 entries):
-Area map, Material link-up, Item browser, Individual report, Guided sequence, Automatic insights, Awards, Questionnaire scales next to the test result, Role views, Filter bar, Working state, Export the report, Explanatory texts, Bilingualism, Accessibility, Item preview, Names versus codes, Export with a selection. Some of these are not
+**What is not yet a building block in `@tba3/bausteine`** (21 entries):
+Item ring per key idea, Area map, Table of subgroups, Material link-up, Learning paths from item recommendations, Item browser, Individual report, Guided sequence, Automatic insights, Awards, Questionnaire scales next to the test result, Role views, Filter bar, Working state, Export the report, Explanatory texts, Bilingualism, Accessibility, Item preview, Names versus codes, Export with a selection. Some of these are not
 visualisations but frames, and do not belong in a visualisation library either.
 The rest is a list of open work.
 

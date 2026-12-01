@@ -5,8 +5,10 @@
 // gleich aus und ist für eine Tastatur eine einzige Fläche.
 //
 //   el.addEventListener('zelle-gewaehlt', (e) => e.detail);
+//   el.addEventListener('auswahl-geaendert', (e) => e.detail); // { auswahl, zuletzt }, mit auswaehlbar
 
 import { STANDARD, ZUSTAENDE, raster, zustandFarbe } from '../kern/aufgaben-heatmap.js';
+import { auswahlUmschalten } from '../kern/schueler-tabelle.js';
 import { elementKlasse } from './baustein-element.js';
 import { h } from './svg.js';
 import { TITEL_EN } from '../kern/texte.js';
@@ -70,7 +72,26 @@ function aufbauen(wurzel, zustand, el, t) {
 
   const koerper = g.zeilen.map((zeile) =>
     h('tr', {}, [
-      h('th', { class: 'zeile', scope: 'row', text: zeile.label }),
+      zustand.auswaehlbar
+        ? h('th', { class: 'zeile', scope: 'row' }, [
+            h('label', {}, [
+              (() => {
+                const kasten = h('input', {
+                  type: 'checkbox',
+                  'aria-label': t('heatmap.waehlen', { zeile: zeile.label }),
+                  onchange: () => {
+                    const auswahl = auswahlUmschalten(zustand.auswahl, zeile.id);
+                    el.props = { auswahl };
+                    el.melden('auswahl-geaendert', { auswahl, zuletzt: zeile.id });
+                  },
+                });
+                kasten.checked = zeile.gewaehlt;
+                return kasten;
+              })(),
+              ` ${zeile.label}`,
+            ]),
+          ])
+        : h('th', { class: 'zeile', scope: 'row', text: zeile.label }),
       ...zeile.zellen.map((zelle) =>
         h('td', {}, [
           h('button', {
@@ -126,7 +147,7 @@ export const BAUPLAN = {
   titelEn: TITEL_EN['aufgaben-heatmap'],
   endpunkt: '/groups/{id}/items',
   standard: STANDARD,
-  ereignisse: ['zelle-gewaehlt'],
+  ereignisse: ['zelle-gewaehlt', 'auswahl-geaendert'],
   stil: STIL,
   aufbauen,
 };

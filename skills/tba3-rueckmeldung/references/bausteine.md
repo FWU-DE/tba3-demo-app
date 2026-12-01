@@ -340,7 +340,7 @@ Beispiel:
 ## `<tba3-aufgaben-heatmap>` — Aufgaben-Heatmap
 
 - Daten aus: `/groups/{id}/items`
-- Ereignisse: `zelle-gewaehlt`
+- Ereignisse: `zelle-gewaehlt`, `auswahl-geaendert`
 
 Eigenschaften mit Vorgabe:
 
@@ -351,7 +351,9 @@ Eigenschaften mit Vorgabe:
   "werte": [],
   "title": "",
   "spanne": 20,
-  "skala": "abweichung"
+  "skala": "abweichung",
+  "auswaehlbar": false,
+  "auswahl": []
 }
 ```
 
@@ -653,7 +655,7 @@ Beispiel:
 ## `<tba3-abweichung-je-gruppe>` — Abweichung je Lerngruppe
 
 - Daten aus: `/groups/{id}/competence-levels · /schools/{id}/competence-levels`
-- Ereignisse: `gruppe-gewaehlt`
+- Ereignisse: `gruppe-gewaehlt`, `kennzahl-gewaehlt`
 
 Eigenschaften mit Vorgabe:
 
@@ -664,7 +666,9 @@ Eigenschaften mit Vorgabe:
   "gruppen": [],
   "einheit": "%",
   "schwelle": 5,
-  "richtung": "hoeher-besser"
+  "richtung": "hoeher-besser",
+  "kennzahlen": [],
+  "kennzahl": null
 }
 ```
 

@@ -167,7 +167,9 @@ originals. Caught up with this survey:
 |---|---|
 | Self-assessment | Level scale (`stufen`) instead of percentages, tolerance in levels (`toleranz`, default 1) |
 | Item heatmap | Answer matrix with three states per cell: correct, wrong, not attempted (`skala: 'zustand'`) |
-| Deviation per learning group | Colouring by favourable and unfavourable (`richtung: 'niedriger-besser'`), read out in words |
+| Item heatmap | Select rows with a checkbox, e.g. children for a support group (`auswaehlbar`, event `auswahl-geaendert`) |
+| Deviation per learning group | Colouring by favourable and unfavourable (`richtung: 'niedriger-besser'`), read out in words; metric menu (`kennzahlen`) |
+| Learning progress as figures | Zones per measurement point (`zonen` on the point), like the per-grade zones of the repeated measurement |
 | Homogeneity of the learning group | new: one marker per group from the standard deviation, as in the mathematics class report |
 
 Still open:
@@ -175,13 +177,14 @@ Still open:
 | Building block | What the original can do in addition |
 |---|---|
 | Self-assessment | Agreed learning goals on the printout |
-| Item heatmap | Colouring by item attribute, sorting, selecting children for support groups |
-| Deviation per learning group | Metric menu |
-| Learning progress as figures | Zones per grade, click to the individual view |
+| Item heatmap | Colouring by item attribute, sorting |
+| Learning progress as figures | Click to the individual view |
 | Scatter plot | Reading against listening with CEFR thresholds, selection as table filter |
 | Competence level bar | Switch to difference in percentage points, comparison can be switched off |
 
-New building blocks that could be built from the API:
+New building blocks that could be built from the API (the item ring, the table of
+subgroups and the learning paths are in the catalogue since this survey, still
+without an element of their own):
 
 - **Hints** following disclosed rules (all four institutions have them, none is
   reusable as a building block).

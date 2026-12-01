@@ -174,7 +174,9 @@ zurückblieben. Mit dieser Erhebung nachgezogen:
 |---|---|
 | Selbsteinschätzung | Stufenskala (`stufen`) statt Prozent, Toleranz in Stufen (`toleranz`, Vorgabe 1) |
 | Aufgaben-Heatmap | Antwortmatrix mit drei Zuständen je Zelle: richtig, falsch, nicht bearbeitet (`skala: 'zustand'`) |
-| Abweichung je Lerngruppe | Färbung nach günstig und ungünstig (`richtung: 'niedriger-besser'`), in Worten vorgelesen |
+| Aufgaben-Heatmap | Zeilen per Kästchen auswählen, etwa Kinder für eine Fördergruppe (`auswaehlbar`, Ereignis `auswahl-geaendert`) |
+| Abweichung je Lerngruppe | Färbung nach günstig und ungünstig (`richtung: 'niedriger-besser'`), in Worten vorgelesen; Kennzahl-Menü (`kennzahlen`) |
+| Lernverlauf als Figuren | Zonen je Messzeitpunkt (`zonen` am Zeitpunkt), wie die Zonen je Klassenstufe der Messwiederholung |
 | Homogenität der Lerngruppe | neu: eine Marke je Gruppe aus der Standardabweichung, wie im Klassenbericht Mathematik |
 
 Noch offen:
@@ -182,13 +184,14 @@ Noch offen:
 | Baustein | Was das Original zusätzlich kann |
 |---|---|
 | Selbsteinschätzung | Vereinbarte Lernziele im Ausdruck |
-| Aufgaben-Heatmap | Färbung nach Aufgabenmerkmal, Sortierung, Auswahl von Kindern für Fördergruppen |
-| Abweichung je Lerngruppe | Kennzahl-Menü |
-| Lernverlauf als Figuren | Zonen je Klassenstufe, Klick zur Einzelansicht |
+| Aufgaben-Heatmap | Färbung nach Aufgabenmerkmal, Sortierung |
+| Lernverlauf als Figuren | Klick zur Einzelansicht |
 | Punktwolke | Lesen gegen Hören mit GER-Schwellen, Auswahl als Tabellenfilter |
 | Kompetenzstufen-Leiste | Umschalter auf Differenz in Prozentpunkten, Vergleich abschaltbar |
 
-Neue Bausteine, die sich aus der Schnittstelle bauen ließen:
+Neue Bausteine, die sich aus der Schnittstelle bauen ließen (der Aufgabenring,
+die Tabelle der Teilgruppen und die Lernpfade stehen seit dieser Erhebung im
+Katalog, noch ohne eigenes Element):
 
 - **Hinweise** nach offengelegten Regeln (alle vier Einrichtungen haben welche,
   keine ist als Baustein nachnutzbar).

@@ -1709,11 +1709,35 @@
               },
               "default": "\"abweichung\"",
               "description": "'abweichung' färbt nach Erwartung, 'wert' nach roher Quote, 'zustand' nach richtig/falsch/nicht bearbeitet."
+            },
+            {
+              "kind": "field",
+              "name": "auswaehlbar",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Zeilen per Kästchen auswählbar — etwa Kinder, die in eine Fördergruppe sollen (indibit, solution-rates-heatmap mit studentsSelected)."
+            },
+            {
+              "kind": "field",
+              "name": "auswahl",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "Ids der ausgewählten Zeilen."
             }
           ],
           "events": [
             {
               "name": "zelle-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "auswahl-geaendert",
               "type": {
                 "text": "CustomEvent"
               }
@@ -2386,7 +2410,7 @@
                 "text": "array"
               },
               "default": "[]",
-              "description": "[{ id?, label }] — die Messzeitpunkte, ältester zuerst."
+              "description": "[{ id?, label, zonen? }] — die Messzeitpunkte, ältester zuerst. Eigene `zonen` je Zeitpunkt, wenn sich die Bänder verschieben: in der Messwiederholung hängen sie von der Klassenstufe ab."
             },
             {
               "kind": "field",
@@ -3033,11 +3057,35 @@
               },
               "default": "\"hoeher-besser\"",
               "description": "'hoeher-besser' oder 'niedriger-besser' — ob ein höherer Wert günstig ist. Beim Anteil unter dem Mindeststandard ist ein Balken nach oben ungünstig; gefärbt wird nach günstig und ungünstig, nicht nach Richtung (zepf 1.0)."
+            },
+            {
+              "kind": "field",
+              "name": "kennzahlen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, label, bezug, gruppen, richtung?, einheit? }] — mehrere Kennzahlen zum Umschalten, etwa „Anteil ab Stufe III“ und „Anteil unter dem Mindeststandard“ (zepf 1.0, Kennzahl-Menü). Leer: nur die Werte oben."
+            },
+            {
+              "kind": "field",
+              "name": "kennzahl",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "null",
+              "description": "Id der gezeigten Kennzahl; ohne Angabe die erste."
             }
           ],
           "events": [
             {
               "name": "gruppe-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "kennzahl-gewaehlt",
               "type": {
                 "text": "CustomEvent"
               }

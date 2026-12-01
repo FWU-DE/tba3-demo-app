@@ -4,6 +4,7 @@
 // Klasse um die Nulllinie des Schulwerts.
 //
 //   el.addEventListener('gruppe-gewaehlt', (e) => e.detail);
+//   el.addEventListener('kennzahl-gewaehlt', (e) => e.detail); // { id }, mit kennzahlen
 
 import { STANDARD, abweichung } from '../kern/abweichung-je-gruppe.js';
 import { elementKlasse } from './baustein-element.js';
@@ -13,6 +14,8 @@ import { TITEL_EN } from '../kern/texte.js';
 const STIL = `
 svg { display: block; max-width: 100%; height: auto; overflow: visible; }
 .titel { font-weight: 600; margin-bottom: 6px; }
+.menue { display: block; margin-bottom: 6px; font-size: 0.9em; color: var(--tba3-_farbe-text-gedaempft); }
+.kennzahl { font: inherit; color: var(--tba3-_farbe-text); }
 .raster { stroke: var(--tba3-_farbe-raster); }
 .null { stroke: var(--tba3-_farbe-text); stroke-width: 1.5; }
 .raster-text { fill: var(--tba3-_farbe-text-gedaempft); font-size: 10px; }
@@ -34,6 +37,18 @@ svg { display: block; max-width: 100%; height: auto; overflow: visible; }
 function aufbauen(wurzel, zustand, el, t) {
   const a = abweichung(zustand);
   if (a.titel) wurzel.append(h('div', { class: 'titel', text: a.titel }));
+  if (a.kennzahlen.length > 1) {
+    const menue = h('select', {
+      class: 'kennzahl', 'aria-label': t('abweichung.kennzahl'),
+      onchange: (ev) => {
+        const id = a.kennzahlen[ev.target.selectedIndex]?.id;
+        el.props = { kennzahl: id };
+        el.melden('kennzahl-gewaehlt', { id });
+      },
+    }, a.kennzahlen.map((kz) => h('option', { text: kz.label })));
+    menue.selectedIndex = Math.max(0, a.kennzahlen.findIndex((kz) => kz.aktiv));
+    wurzel.append(h('label', { class: 'menue' }, [`${t('abweichung.kennzahl')}: `, menue]));
+  }
   const m = a.masse;
   const svg = s('svg', {
     viewBox: `0 0 ${a.breite} ${a.hoehe}`, width: a.breite, height: a.hoehe,
@@ -82,7 +97,7 @@ export const BAUPLAN = {
   titelEn: TITEL_EN['abweichung-je-gruppe'],
   endpunkt: '/groups/{id}/competence-levels · /schools/{id}/competence-levels',
   standard: STANDARD,
-  ereignisse: ['gruppe-gewaehlt'],
+  ereignisse: ['gruppe-gewaehlt', 'kennzahl-gewaehlt'],
   stil: STIL,
   aufbauen,
 };

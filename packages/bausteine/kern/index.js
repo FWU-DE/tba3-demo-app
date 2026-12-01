@@ -179,7 +179,7 @@ export {
 export { NAME as MERKMAL_GRADIENT, STANDARD as merkmalGradientStandard, gradient } from './merkmal-gradient.js';
 export {
   NAME as ABWEICHUNG_JE_GRUPPE, STANDARD as abweichungStandard,
-  bewertung as abweichungBewertung, wertung as abweichungWertung, abweichung,
+  bewertung as abweichungBewertung, wertung as abweichungWertung, aktiveKennzahl as abweichungKennzahl, abweichung,
 } from './abweichung-je-gruppe.js';
 export { NAME as GRUPPEN_PYRAMIDE, STANDARD as gruppenPyramideStandard, pyramide } from './gruppen-pyramide.js';
 export { NAME as NETZDIAGRAMM, STANDARD as netzdiagrammStandard, netz } from './netzdiagramm.js';

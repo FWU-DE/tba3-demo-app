@@ -378,6 +378,7 @@ export const RUECKMELDUNGEN = [
       'uebersichtskarten', // app-overview-dashboard
           'sozialer-gradient', // app-covariate-gradient-chart (Erhebung 14.10.2026)
           'automatische-hinweise', // „Empfohlene Handlungsfelder“ (Erhebung 14.10.2026)
+      'teilgruppen-tabelle', // Reiter „Schulübersicht“; in tba3-elements subgroups-table (Erhebung 1.12.2026)
     ],
   },
   {
@@ -416,6 +417,7 @@ export const RUECKMELDUNGEN = [
       'staerken-und-entwicklungsbedarfe',
       'foerdergruppen',
       'materialanbindung',
+      'lernpfade',
       'aufgabenbrowser',
       'einzelbericht',
       'automatische-hinweise',
@@ -458,6 +460,7 @@ export const RUECKMELDUNGEN = [
       'vergleichsebenen',
       'personen-tabelle',
       'erklaertexte',
+      'aufgabenring', // itemRing: Ringe je Leitidee, gruppierbar, Fokus auf auffällige Teilaufgaben (TBA3 1.0; Erhebung 1.12.2026)
           'glossar-mit-suche', // MaGlossarySearchModule, maGlossary.js
       'aufgabenvorschau', // showItemPreview (Platzhalter ohne Aufgabeninhalt, TBA3 1.0)
       'export-mit-auswahl', // Merkliste: exportCart.js, exportSelectionUI.js (TBA3 1.0)
@@ -716,6 +719,24 @@ export const BAUSTEINE = [
     beleg: 'sachbericht',
   },
   {
+    id: 'aufgabenring',
+    schicht: 'anzeige',
+    name: { de: 'Aufgabenring je Leitidee', en: 'Item ring per key idea' },
+    zweck: {
+      de: 'Ein Ring je Leitidee (oder allgemeiner Kompetenz, Anforderungsbereich), jedes Segment eine Teilaufgabe, die Füllung die Lösungsquote der Gruppe gegen den Pilotierungswert. Zeigt in einem Blick, in welchem Bereich die Gruppe hängt — und welche einzelnen Aufgaben darin auffallen.',
+      en: 'One ring per key idea (or general competence, requirement area), each segment one sub-item, the fill the group’s solution rate against the pilot value. Shows at a glance in which area the group struggles — and which single items stand out in it.',
+    },
+    daten: { de: 'Aufgaben je Ebene, mit Leitidee und Pilotierungswert', en: 'Items per level, with key idea and pilot value' },
+    element: null,
+    quelle: null,
+    reiter: null,
+    offen: {
+      de: 'Noch kein Baustein: die Gruppierung nach Leitidee steht in den Aufgabenparametern (competences), ein Ring je Gruppe wäre aus /items baubar. Vorbild: zepf, packages/modules/src/ma/modules/charts/itemRing (MIT), Erhebung 1.12.2026.',
+      en: 'No building block yet: the grouping by key idea is in the item parameters (competences), one ring per group could be built from /items. Model: zepf, packages/modules/src/ma/modules/charts/itemRing (MIT), survey of 1 Dec 2026.',
+    },
+    beleg: 'artefakt',
+  },
+  {
     id: 'personen-tabelle',
     schicht: 'anzeige',
     name: { de: 'Tabelle je Person', en: 'Table per person' },
@@ -829,6 +850,24 @@ export const BAUSTEINE = [
     beleg: 'artefakt',
   },
   {
+    id: 'teilgruppen-tabelle',
+    schicht: 'anzeige',
+    name: { de: 'Tabelle der Teilgruppen', en: 'Table of subgroups' },
+    zweck: {
+      de: 'Die Schulen eines Bezirks oder die Klassen einer Schule als sortierbare Tabelle, die übergeordnete Ebene als feste Zeile oben, mit umschaltbarer Kennzahl (Mindeststandard erreicht, oberer Bereich, Verteilung) und Abstand zum Vergleich. Die Arbeitsliste der Schulaufsicht.',
+      en: 'The schools of a district or the classes of a school as a sortable table, the parent level as a fixed row on top, with a switchable metric (minimum standard reached, upper range, distribution) and distance to the comparison. The working list of school supervision.',
+    },
+    daten: { de: 'Kompetenzstufen oder Aggregationen je Schule bzw. Lerngruppe', en: 'Competence levels or aggregations per school or learning group' },
+    element: null,
+    quelle: null,
+    reiter: null,
+    offen: {
+      de: 'Noch kein Baustein: Vorbild ist subgroups-table in tba3-elements (indibit, MIT); die Werte kommen aus competence-levels mit type=school bzw. group. Erhebung 1.12.2026.',
+      en: 'No building block yet: the model is subgroups-table in tba3-elements (indibit, MIT); the values come from competence-levels with type=school or group. Survey of 1 Dec 2026.',
+    },
+    beleg: 'artefakt',
+  },
+  {
     id: 'gruppen-gegenueberstellung',
     schicht: 'anzeige',
     name: { de: 'Zwei Gruppen gespiegelt', en: 'Two groups mirrored' },
@@ -913,6 +952,20 @@ export const BAUSTEINE = [
     quelle: null,
     reiter: 'materials',
     beleg: 'sachbericht',
+  },
+  {
+    id: 'lernpfade',
+    schicht: 'element',
+    name: { de: 'Lernpfade aus Aufgabenempfehlungen', en: 'Learning paths from item recommendations' },
+    zweck: {
+      de: 'Die Lehrkraft stellt aus empfohlenen Aufgaben Lernpfade zusammen, die Schüler:innen abarbeiten und abhaken. Schließt die Lücke zwischen Befund und Unterricht: was eine Rückmeldung empfiehlt, landet als Aufgabe bei den Kindern.',
+      en: 'The teacher assembles learning paths from recommended items, which students work through and tick off. Closes the gap between finding and teaching: what a report recommends ends up as a task with the children.',
+    },
+    daten: { de: 'Aufgabenkatalog und Empfehlungen — nicht Teil der Schnittstelle (Materialentwurf berührt es)', en: 'Item catalogue and recommendations — not part of the API (the material draft touches on it)' },
+    element: null,
+    quelle: null,
+    reiter: null,
+    beleg: 'artefakt',
   },
   {
     id: 'aufgabenbrowser',

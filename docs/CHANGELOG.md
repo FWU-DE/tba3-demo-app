@@ -12,7 +12,8 @@ Request.
 - Custom Elements Manifest der Bausteine (`packages/bausteine/custom-elements.json`, `/bausteine/custom-elements.json`; `npm run bausteine:manifest`).
 - Dokument „Erkenntnisse aus den Rückmeldungen“ (DE/EN) aus der Erhebung vom 1.12.2026; der Skill übernimmt die Regeln daraus.
 - Baustein `<tba3-homogenitaet>`: Homogenität der Lerngruppe aus der Standardabweichung (Klassenbericht Mathematik).
-- `<tba3-selbsteinschaetzung>`: Stufenskala mit Toleranz (`stufen`, `toleranz`); `<tba3-aufgaben-heatmap>`: Antwortmatrix (`skala: 'zustand'`); `<tba3-abweichung-je-gruppe>`: Färbung nach günstig/ungünstig (`richtung`).
+- `<tba3-selbsteinschaetzung>`: Stufenskala mit Toleranz (`stufen`, `toleranz`); `<tba3-aufgaben-heatmap>`: Antwortmatrix (`skala: 'zustand'`); `<tba3-abweichung-je-gruppe>`: Färbung nach günstig/ungünstig (`richtung`) und Kennzahl-Menü (`kennzahlen`); `<tba3-aufgaben-heatmap>`: Zeilen auswählen (`auswaehlbar`); `<tba3-lernverlauf-figuren>`: Zonen je Messzeitpunkt.
+- Katalog: Aufgabenring je Leitidee (zepf), Tabelle der Teilgruppen (indibit), Lernpfade (ISQ) — 47 Bausteine.
 
 ### Changed
 - Katalog nach der Erhebung vom 1.12.2026: zepf auf TBA3 1.0, neue Zuordnungen bei kompetenztest.de, Technikangabe indibit; Klassenbericht Mathematik mit Homogenität statt Streubereich je Merkmal.
