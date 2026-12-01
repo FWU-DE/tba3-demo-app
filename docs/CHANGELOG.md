@@ -7,6 +7,7 @@ Request.
 ## [Unreleased]
 
 ### Added
+- Acht Bausteine für Katalogeinträge, die bisher kein Element hatten: `<tba3-materialanbindung>`, `<tba3-auszeichnungen>`, `<tba3-einzelbericht>`, `<tba3-gefuehrter-ablauf>`, `<tba3-gebietskarte>`, `<tba3-fragebogenskalen>`, `<tba3-aufgabenbrowser>`, `<tba3-aufgabenvorschau>`; wo die Daten nicht aus der Schnittstelle kommen, sagt das Element es sichtbar.
 - Baustein `<tba3-lernpfade>`: Lernpfade aus Aufgabenempfehlungen mit Fortschritt und Abhaken (ISQ); damit hat jeder Baustein, den die Erhebung vom 1.12.2026 neu aufgenommen hat, ein Element.
 - Skill „tba3-rueckmeldung“ für Sprachmodelle unter `/skill/tba3-rueckmeldung/` (Ablauf, Regeln, Datenschutz; Bausteine und Katalog erzeugt, `npm run skill:update`) und `/llms.txt`.
 - `/llms-full.txt`: Skill und alle Dokumente als ein Markdown.

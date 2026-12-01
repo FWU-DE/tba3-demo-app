@@ -196,6 +196,14 @@ Every building block this comparison added now has an element. The
 recommendations are not part of the API; the block only computes progress and
 reports what was ticked off.
 
+The eight older entries of the element layer without an element have one too
+since then: material link-up, awards, individual report, guided sequence, area
+map, questionnaire scales, item browser and item preview. Where the data do not
+come from the API (locations, questionnaires, item content) or come from a
+draft (`/materials`), the element says so visibly. Only the framework blocks
+remain without an element, because they are properties of the whole
+application.
+
 ## Sources and licences
 
 | Institution | Source | Licence |

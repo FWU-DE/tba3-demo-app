@@ -225,6 +225,70 @@ export const NUR_BAUSTEIN = [
     },
   },
   {
+    baustein: 'materialanbindung',
+    anzeige: { de: 'Materialanbindung', en: 'Material link-up' },
+    grund: {
+      de: 'Die Schau zeigt nur Auswertungen; Material kommt aus dem Entwurf /materials. Aus den Sachberichten des Konsortiums.',
+      en: 'The catalogue shows only analyses; material comes from the /materials draft. From the consortium’s reports.',
+    },
+  },
+  {
+    baustein: 'auszeichnungen',
+    anzeige: { de: 'Auszeichnungen nach offengelegter Regel', en: 'Awards following disclosed rules' },
+    grund: {
+      de: 'Regeln kommen von außen wie bei den Hinweisen; die Schau hat dafür keine Ansicht. Aus den Sachberichten.',
+      en: 'Rules are supplied from outside as with the hints; the catalogue has no view for them. From the reports.',
+    },
+  },
+  {
+    baustein: 'einzelbericht',
+    anzeige: { de: 'Einzelbericht', en: 'Individual report' },
+    grund: {
+      de: 'Die Sicht einer Person, nicht der Lehrkraft; die Schau zeigt Gruppen. Aus den Sachberichten.',
+      en: 'The view of one person, not of the teacher; the catalogue shows groups. From the reports.',
+    },
+  },
+  {
+    baustein: 'gefuehrter-ablauf',
+    anzeige: { de: 'Geführter Ablauf', en: 'Guided sequence' },
+    grund: {
+      de: 'Ordnet andere Bausteine in Schritte und hat keine eigenen Daten. Aus dem Kompetenzstand Mathematik von kompetenztest.de.',
+      en: 'Arranges other blocks into steps and has no data of its own. From the kompetenztest.de mathematics report.',
+    },
+  },
+  {
+    baustein: 'gebietskarte',
+    anzeige: { de: 'Gebietskarte', en: 'Area map' },
+    grund: {
+      de: 'Ortsangaben sind nicht Teil der Schnittstelle; das Element sagt es sichtbar. Aus den Sachberichten.',
+      en: 'Locations are not part of the API; the element says so visibly. From the reports.',
+    },
+  },
+  {
+    baustein: 'fragebogenskalen',
+    anzeige: { de: 'Fragebogenskalen', en: 'Questionnaire scales' },
+    grund: {
+      de: 'Fragebogendaten sind nicht Teil der Schnittstelle; das Element sagt es sichtbar. Aus den zepf-Rückmeldungen (dort fiktive Werte).',
+      en: 'Questionnaire data are not part of the API; the element says so visibly. From the zepf reports (sample values there).',
+    },
+  },
+  {
+    baustein: 'aufgabenbrowser',
+    anzeige: { de: 'Aufgabenbrowser', en: 'Item browser' },
+    grund: {
+      de: 'Aufgabeninhalte sind nicht Teil der Schnittstelle; das Element sagt es sichtbar. Aus den Sachberichten.',
+      en: 'Item content is not part of the API; the element says so visibly. From the reports.',
+    },
+  },
+  {
+    baustein: 'aufgabenvorschau',
+    anzeige: { de: 'Aufgabenvorschau', en: 'Item preview' },
+    grund: {
+      de: 'Aufgabeninhalte sind nicht Teil der Schnittstelle; das Element sagt es sichtbar. Aus den kompetenztest.de-Rückmeldungen.',
+      en: 'Item content is not part of the API; the element says so visibly. From the kompetenztest.de reports.',
+    },
+  },
+  {
     baustein: 'lernpfade',
     anzeige: { de: 'Lernpfade aus Aufgabenempfehlungen', en: 'Learning paths from item recommendations' },
     grund: {

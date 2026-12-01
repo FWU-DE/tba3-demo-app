@@ -44,6 +44,14 @@ import { BAUPLAN as RINGE, AufgabenringElement } from './aufgabenring.js';
 import { BAUPLAN as HINWEISE, HinweiseElement } from './hinweise.js';
 import { BAUPLAN as TEILGRUPPEN, TeilgruppenTabelleElement } from './teilgruppen-tabelle.js';
 import { BAUPLAN as LERNPFADE, LernpfadeElement } from './lernpfade.js';
+import { BAUPLAN as MATERIAL, MaterialanbindungElement } from './materialanbindung.js';
+import { BAUPLAN as AUSZEICHNUNGEN, AuszeichnungenElement } from './auszeichnungen.js';
+import { BAUPLAN as EINZELBERICHT, EinzelberichtElement } from './einzelbericht.js';
+import { BAUPLAN as ABLAUF, GefuehrterAblaufElement } from './gefuehrter-ablauf.js';
+import { BAUPLAN as KARTE, GebietskarteElement } from './gebietskarte.js';
+import { BAUPLAN as FRAGEBOGEN, FragebogenskalenElement } from './fragebogenskalen.js';
+import { BAUPLAN as BROWSER, AufgabenbrowserElement } from './aufgabenbrowser.js';
+import { BAUPLAN as VORSCHAU, AufgabenvorschauElement } from './aufgabenvorschau.js';
 import { elementKlasse, spracheVon } from './baustein-element.js';
 
 export const PRAEFIX = 'tba3-';
@@ -63,6 +71,7 @@ export const BAUPLAENE = [
   FIGUREN, SELBST, GLOSSAR,
   GRADIENT, ABWEICHUNG, PYRAMIDE, NETZ,
   HOMOGEN, RINGE, HINWEISE, TEILGRUPPEN, LERNPFADE,
+  MATERIAL, AUSZEICHNUNGEN, EINZELBERICHT, ABLAUF, KARTE, FRAGEBOGEN, BROWSER, VORSCHAU,
 ];
 
 /** Elementklassen, nach Elementnamen. */
@@ -94,6 +103,14 @@ export const ELEMENTE = {
   [`${PRAEFIX}${HINWEISE.name}`]: HinweiseElement,
   [`${PRAEFIX}${TEILGRUPPEN.name}`]: TeilgruppenTabelleElement,
   [`${PRAEFIX}${LERNPFADE.name}`]: LernpfadeElement,
+  [`${PRAEFIX}${MATERIAL.name}`]: MaterialanbindungElement,
+  [`${PRAEFIX}${AUSZEICHNUNGEN.name}`]: AuszeichnungenElement,
+  [`${PRAEFIX}${EINZELBERICHT.name}`]: EinzelberichtElement,
+  [`${PRAEFIX}${ABLAUF.name}`]: GefuehrterAblaufElement,
+  [`${PRAEFIX}${KARTE.name}`]: GebietskarteElement,
+  [`${PRAEFIX}${FRAGEBOGEN.name}`]: FragebogenskalenElement,
+  [`${PRAEFIX}${BROWSER.name}`]: AufgabenbrowserElement,
+  [`${PRAEFIX}${VORSCHAU.name}`]: AufgabenvorschauElement,
 };
 
 /**

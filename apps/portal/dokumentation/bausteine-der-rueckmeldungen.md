@@ -194,7 +194,7 @@ Je Bereich eine Karte mit Ring, Kennzahl und aufklappbarem Detail. Die Zusammenf
 
 Schulen und Gebiete auf einer Karte, gekoppelt mit Tabelle und Suche. Für die Schulaufsicht ist die Lage im Bezirk selbst ein Merkmal — in einer Liste ist sie unsichtbar.
 
-*Daten:* Schulen einer Ebene mit Ortsangabe · *Bibliothek:* noch keiner · *Genannt von:* ISQ Berlin
+*Daten:* Schulen einer Ebene mit Ortsangabe · *Bibliothek:* `<tba3-gebietskarte>` · *Genannt von:* ISQ Berlin
 
 ### Lösungsquote nach Merkmal
 
@@ -300,7 +300,7 @@ Lernende nach Förderniveau gebündelt, von Hand nachjustierbar. Der Übergabepu
 
 Von einem Befund zu passendem Fördermaterial, ohne die Anwendung zu verlassen. Der Schritt, an dem sich entscheidet, ob eine Rückmeldung etwas verändert oder nur beschreibt.
 
-*Daten:* Merkmal oder Fördergruppe als Suchanfrage · *Bibliothek:* noch keiner · *Genannt von:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
+*Daten:* Merkmal oder Fördergruppe als Suchanfrage · *Bibliothek:* `<tba3-materialanbindung>` · *Genannt von:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin, zepf (RPTU)
 
 ![Messzeitpunkt März 2026 mit geöffnetem Fördermaterial „Flugtraining“ für die Gruppe Text/Adler: Lesetandem, Lesepass, Textabschnitte sortieren, Lesepilot, Lesetheater und weitere](/beispiele/bilder/originale/materialanbindung.jpg "Original: kompetenztest.de (FSU Jena), Messwiederholung Deutsch, Klasse 3")
 
@@ -314,7 +314,7 @@ Die Lehrkraft stellt aus empfohlenen Aufgaben Lernpfade zusammen, die Schüler:i
 
 Aufgaben suchen, ansehen, sammeln und zuweisen — die Aufgabe selbst statt nur ihrer Kennung. Erst damit lässt sich prüfen, ob eine auffällige Lösungshäufigkeit am Können oder an der Aufgabe lag.
 
-*Daten:* Aufgabenkatalog mit Inhalt · *Bibliothek:* noch keiner · *Genannt von:* kompetenztest.de (FSU Jena), ISQ Berlin
+*Daten:* Aufgabenkatalog mit Inhalt · *Bibliothek:* `<tba3-aufgabenbrowser>` · *Genannt von:* kompetenztest.de (FSU Jena), ISQ Berlin
 
 ![Seite „Fördermaterialien“: Hinweis auf den Aufgabenbrowser mit Vorschaubild und Knopf „Zum Aufgabenbrowser“](/beispiele/bilder/originale/aufgabenbrowser.jpg "Original: kompetenztest.de (FSU Jena), Lernstand-Barometer Deutsch, Klasse 8")
 
@@ -322,7 +322,7 @@ Aufgaben suchen, ansehen, sammeln und zuweisen — die Aufgabe selbst statt nur 
 
 Die Rückmeldung einer einzelnen Person: Was konnte ich schon, wo liegt der nächste Schritt — ohne Rangliste und ohne Note. Dieselben Daten wie die Gruppensicht, eine andere Verantwortung.
 
-*Daten:* Ergebnisse einer Schüler:in · *Bibliothek:* noch keiner · *Genannt von:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin
+*Daten:* Ergebnisse einer Schüler:in · *Bibliothek:* `<tba3-einzelbericht>` · *Genannt von:* kompetenztest.de (FSU Jena), indibit, ISQ Berlin
 
 ![Schülerbericht, Schritt „Das ist uns aufgefallen“: Balken richtig gelöst 60 % gegen falsch gelöst 40 % und eine persönliche Einordnung](/beispiele/bilder/originale/einzelbericht.jpg "Original: kompetenztest.de (FSU Jena), Kompetenzstand Mathematik: Schülerbericht, Klasse 8")
 
@@ -330,7 +330,7 @@ Die Rückmeldung einer einzelnen Person: Was konnte ich schon, wo liegt der näc
 
 Der Bericht als nummerierte Schrittfolge statt als Dashboard. Wer nicht täglich mit Testdaten umgeht, bekommt eine Reihenfolge — beim Kompetenzstand Mathematik sind es sieben Schritte.
 
-*Daten:* Dieselben Daten, nur in fester Reihenfolge · *Bibliothek:* noch keiner · *Genannt von:* kompetenztest.de (FSU Jena)
+*Daten:* Dieselben Daten, nur in fester Reihenfolge · *Bibliothek:* `<tba3-gefuehrter-ablauf>` · *Genannt von:* kompetenztest.de (FSU Jena)
 
 ![Fußleiste des Klassenberichts mit Zurück- und Weiter-Knopf und sieben Punkten für die Schritte, der zweite aktiv](/beispiele/bilder/originale/gefuehrter-ablauf.jpg "Original: kompetenztest.de (FSU Jena), Kompetenzstand Mathematik: Klassenbericht, Klasse 8")
 
@@ -346,7 +346,7 @@ Aus Verteilung, Vergleich und Entwicklung erzeugte Sätze, abhängig von den ges
 
 Regelbasierte Hervorhebungen — „deutlich über dem Bezirksdurchschnitt", „übertrifft strukturell vergleichbare Schulen". Wirkt nur, solange die Regel offenliegt; sonst ist es eine Rangliste mit freundlichem Namen.
 
-*Daten:* Vergleichswerte plus eine offengelegte Regel · *Bibliothek:* noch keiner · *Genannt von:* kompetenztest.de (FSU Jena), ISQ Berlin
+*Daten:* Vergleichswerte plus eine offengelegte Regel · *Bibliothek:* `<tba3-auszeichnungen>` · *Genannt von:* kompetenztest.de (FSU Jena), ISQ Berlin
 
 ![Fachkonferenz-Ansicht: je Aufgabe und Klasse ein farbiges Feld „Exzellent“, „Gut“, „Okay“, „Nicht gut“ relativ zum fairen Vergleichswert](/beispiele/bilder/originale/auszeichnungen.jpg "Original: kompetenztest.de (FSU Jena), Lernstand-Barometer Deutsch, Klasse 8")
 
@@ -354,7 +354,7 @@ Regelbasierte Hervorhebungen — „deutlich über dem Bezirksdurchschnitt", „
 
 Selbstwirksamkeit und Unterrichtsqualität aus dem Begleitfragebogen, je Klasse als Boxplot oder gestapelter Balken und im Verlauf. Stellt neben das Testergebnis, wie die Klasse ihren Unterricht und sich selbst sieht.
 
-*Daten:* Fragebogendaten — nicht Teil der Schnittstelle · *Bibliothek:* noch keiner · *Gefunden bei:* zepf (RPTU)
+*Daten:* Fragebogendaten — nicht Teil der Schnittstelle · *Bibliothek:* `<tba3-fragebogenskalen>` · *Gefunden bei:* zepf (RPTU)
 
 ![Gestapelte Balken der Selbstwirksamkeit je Klasse und Schule in vier Bewertungsstufen](/beispiele/bilder/originale/fragebogenskalen.jpg "Original: zepf (RPTU), Schulleitung")
 
@@ -392,7 +392,7 @@ Was die Schüler:in sich zutraut, neben dem, was der Test misst. Die Lücke zwis
 
 Die Aufgabe selbst in einem Überlagerungsfenster, aus der Tabelle heraus geöffnet. Ohne sie ist eine auffällige Lösungshäufigkeit eine Zahl, über die sich nicht entscheiden lässt, ob sie am Können lag oder an der Aufgabe.
 
-*Daten:* Aufgabeninhalt, nicht nur Kennung und Statistik · *Bibliothek:* noch keiner · *Gefunden bei:* kompetenztest.de (FSU Jena), zepf (RPTU)
+*Daten:* Aufgabeninhalt, nicht nur Kennung und Statistik · *Bibliothek:* `<tba3-aufgabenvorschau>` · *Gefunden bei:* kompetenztest.de (FSU Jena), zepf (RPTU)
 
 ![Aufgeklappte Aufgabe 1.1 „Sportunterricht“: Klassenmittelwert und fairer Vergleichswert, richtige Lösung, Teilaufgabenmerkmale und Vorschaubilder von Stimulus und Aufgabe](/beispiele/bilder/originale/aufgabenvorschau.jpg "Original: kompetenztest.de (FSU Jena), Lernstand-Barometer Deutsch, Klasse 8")
 
@@ -494,8 +494,8 @@ vollständig eine Projektzusammenfassung sein kann. Wer nur die Berichte liest,
 Verteilung über die Kompetenzstufen, Lösungshäufigkeit je Aufgabe, Verlauf über Messzeitpunkte, Tabelle je Person, Vergleichsebenen, Stärken und Entwicklungsbedarfe, Fördergruppen, Materialanbindung, Einzelbericht, Automatische Hinweise, Erklärtexte. Das ist der belastbare Kern einer
 Rückmeldung — wer eine neue baut, fängt hier an.
 
-**Was noch kein Baustein in `@tba3/bausteine` ist** (17 Einträge):
-Gebietskarte, Materialanbindung, Aufgabenbrowser, Einzelbericht, Geführter Ablauf, Auszeichnungen, Fragebogenskalen neben dem Testergebnis, Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit, Aufgabenvorschau, Namen gegen Codes, Export mit Auswahl. Ein Teil davon ist keine
+**Was noch kein Baustein in `@tba3/bausteine` ist** (9 Einträge):
+Rollensichten, Filterleiste, Arbeitsstand, Bericht ausgeben, Erklärtexte, Zweisprachigkeit, Barrierefreiheit, Namen gegen Codes, Export mit Auswahl. Ein Teil davon ist keine
 Visualisierung, sondern ein Rahmen und gehört auch nicht in eine
 Visualisierungsbibliothek. Der Rest ist eine Liste offener Arbeit.
 

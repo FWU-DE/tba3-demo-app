@@ -4352,6 +4352,996 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/materialanbindung.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MaterialanbindungElement",
+          "tagName": "tba3-materialanbindung",
+          "customElement": true,
+          "summary": "Materialanbindung",
+          "description": "Materialanbindung — Von einem Befund zu passendem Fördermaterial, ohne die Anwendung zu verlassen. Der Schritt, an dem sich entscheidet, ob eine Rückmeldung etwas verändert oder nur beschreibt. — Daten aus: /materials (Entwurf), Anfrage aus Fach, Stufe und Bereich",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "befund",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Der Befund in Worten, etwa „12 Kinder auf Stufe I im Leseverstehen“."
+            },
+            {
+              "kind": "field",
+              "name": "anfrage",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "description": "{ fach?, stufe?, bereich? } — woraus die Suche besteht."
+            },
+            {
+              "kind": "field",
+              "name": "materialien",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, titel, beschreibung?, art?, fach?, stufen?: [], bereiche?: [], link? }] — etwa aus /materials."
+            },
+            {
+              "kind": "field",
+              "name": "hoechstens",
+              "type": {
+                "text": "number"
+              },
+              "default": "6"
+            }
+          ],
+          "events": [
+            {
+              "name": "material-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-hervorhebung",
+              "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MaterialanbindungElement",
+          "declaration": {
+            "name": "MaterialanbindungElement",
+            "module": "webcomponents/materialanbindung.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-materialanbindung",
+          "declaration": {
+            "name": "MaterialanbindungElement",
+            "module": "webcomponents/materialanbindung.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/auszeichnungen.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "AuszeichnungenElement",
+          "tagName": "tba3-auszeichnungen",
+          "customElement": true,
+          "summary": "Auszeichnungen nach offengelegter Regel",
+          "description": "Auszeichnungen nach offengelegter Regel — Regelbasierte Hervorhebungen — „deutlich über dem Bezirksdurchschnitt\", „übertrifft strukturell vergleichbare Schulen\". Wirkt nur, solange die Regel offenliegt; sonst ist es eine Rangliste mit freundlichem Namen. — Daten aus: Kennzahlen aus /aggregations oder /competence-levels, Regeln von außen",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "kennzahlen",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}",
+              "description": "{ name: zahl } — etwa { regelstandard: 71, bezirk: 58 }."
+            },
+            {
+              "kind": "field",
+              "name": "regeln",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, kennzahl, vergleich: '>'|'>='|'<'|'<=', wert, bezug?, text }] wie bei <tba3-hinweise>."
+            }
+          ],
+          "events": [
+            {
+              "name": "auszeichnung-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-mono",
+              "description": "Vorgabe: ui-monospace, SFMono-Regular, Menlo, monospace"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-hervorhebung",
+              "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
+            },
+            {
+              "name": "--tba3-farbe-ueber",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AuszeichnungenElement",
+          "declaration": {
+            "name": "AuszeichnungenElement",
+            "module": "webcomponents/auszeichnungen.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-auszeichnungen",
+          "declaration": {
+            "name": "AuszeichnungenElement",
+            "module": "webcomponents/auszeichnungen.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/einzelbericht.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "EinzelberichtElement",
+          "tagName": "tba3-einzelbericht",
+          "customElement": true,
+          "summary": "Einzelbericht",
+          "description": "Einzelbericht — Die Rückmeldung einer einzelnen Person: Was konnte ich schon, wo liegt der nächste Schritt — ohne Rangliste und ohne Note. Dieselben Daten wie die Gruppensicht, eine andere Verantwortung. — Daten aus: /groups/{id}/items je Schüler:in, Stufen aus /competence-levels",
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Name oder Code der Person."
+            },
+            {
+              "kind": "field",
+              "name": "stufen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[\"I\",\"II\",\"III\",\"IV\",\"V\"]",
+              "description": "Die Stufen in Reihenfolge."
+            },
+            {
+              "kind": "field",
+              "name": "bereiche",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, label, stufe, gekonnt?: [Text], naechsterSchritt? }]"
+            }
+          ],
+          "events": [
+            {
+              "name": "bereich-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-hervorhebung",
+              "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
+            },
+            {
+              "name": "--tba3-farbe-ueber",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #6fc785"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EinzelberichtElement",
+          "declaration": {
+            "name": "EinzelberichtElement",
+            "module": "webcomponents/einzelbericht.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-einzelbericht",
+          "declaration": {
+            "name": "EinzelberichtElement",
+            "module": "webcomponents/einzelbericht.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/gefuehrter-ablauf.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "GefuehrterAblaufElement",
+          "tagName": "tba3-gefuehrter-ablauf",
+          "customElement": true,
+          "summary": "Geführter Ablauf",
+          "description": "Geführter Ablauf — Der Bericht als nummerierte Schrittfolge statt als Dashboard. Wer nicht täglich mit Testdaten umgeht, bekommt eine Reihenfolge — beim Kompetenzstand Mathematik sind es sieben Schritte. — Daten aus: keine eigenen Daten, ordnet andere Bausteine in Schritte",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "schritte",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, titel, text? }] — der Inhalt kommt als Kind mit slot=\"id\" herein."
+            },
+            {
+              "kind": "field",
+              "name": "aktiv",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Index des offenen Schritts."
+            }
+          ],
+          "events": [
+            {
+              "name": "schritt-gewechselt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-text-invers",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GefuehrterAblaufElement",
+          "declaration": {
+            "name": "GefuehrterAblaufElement",
+            "module": "webcomponents/gefuehrter-ablauf.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-gefuehrter-ablauf",
+          "declaration": {
+            "name": "GefuehrterAblaufElement",
+            "module": "webcomponents/gefuehrter-ablauf.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/gebietskarte.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "GebietskarteElement",
+          "tagName": "tba3-gebietskarte",
+          "customElement": true,
+          "summary": "Gebietskarte",
+          "description": "Gebietskarte — Schulen und Gebiete auf einer Karte, gekoppelt mit Tabelle und Suche. Für die Schulaufsicht ist die Lage im Bezirk selbst ein Merkmal — in einer Liste ist sie unsichtbar. — Daten aus: Werte je Schule aus /schools/{id}/…, Ortsangaben von außen (nicht in der Schnittstelle)",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "schulen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, name, lat, lon, wert? }] — lat/lon in Grad, wert etwa ein Anteil in %."
+            },
+            {
+              "kind": "field",
+              "name": "kennzahl",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Wie der Wert heißt, etwa „Mindeststandard erreicht“."
+            },
+            {
+              "kind": "field",
+              "name": "richtung",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"hoeher-besser\"",
+              "description": "'hoeher-besser' oder 'niedriger-besser' — wofür die dunkle Farbe steht."
+            }
+          ],
+          "events": [
+            {
+              "name": "schule-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-flaeche",
+              "description": "Vorgabe hell: #f8f8f8, dunkel: #23262d"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-hervorhebung",
+              "description": "Vorgabe hell: rgba(0, 0, 0, 0.04), dunkel: rgba(255, 255, 255, 0.06)"
+            },
+            {
+              "name": "--tba3-stufe-1",
+              "description": "Vorgabe hell: #cf3f3f, dunkel: #f07070"
+            },
+            {
+              "name": "--tba3-stufe-3",
+              "description": "Vorgabe hell: #d9b23a, dunkel: #e8c65e"
+            },
+            {
+              "name": "--tba3-stufe-5",
+              "description": "Vorgabe hell: #2f7a44, dunkel: #4da86a"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GebietskarteElement",
+          "declaration": {
+            "name": "GebietskarteElement",
+            "module": "webcomponents/gebietskarte.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-gebietskarte",
+          "declaration": {
+            "name": "GebietskarteElement",
+            "module": "webcomponents/gebietskarte.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/fragebogenskalen.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "FragebogenskalenElement",
+          "tagName": "tba3-fragebogenskalen",
+          "customElement": true,
+          "summary": "Fragebogenskalen neben dem Testergebnis",
+          "description": "Fragebogenskalen neben dem Testergebnis — Selbstwirksamkeit und Unterrichtsqualität aus dem Begleitfragebogen, je Klasse als Boxplot oder gestapelter Balken und im Verlauf. Stellt neben das Testergebnis, wie die Klasse ihren Unterricht und sich selbst sieht. — Daten aus: Fragebogendaten von außen (nicht Teil der Schnittstelle)",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "antworten",
+              "type": {
+                "text": "object"
+              },
+              "default": "{\"min\":1,\"max\":4,\"unten\":\"\",\"oben\":\"\"}",
+              "description": "Die Antwortskala: { min, max, unten, oben } — etwa 1 bis 4, „trifft nicht zu“ bis „trifft zu“."
+            },
+            {
+              "kind": "field",
+              "name": "skalen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, label }]"
+            },
+            {
+              "kind": "field",
+              "name": "gruppen",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, label, werte: { [skala]: { min, q1, median, q3, max } } }]"
+            }
+          ],
+          "events": [
+            {
+              "name": "skala-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-raster",
+              "description": "Vorgabe hell: #ededed, dunkel: #2c3038"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-stufe-3",
+              "description": "Vorgabe hell: #d9b23a, dunkel: #e8c65e"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "FragebogenskalenElement",
+          "declaration": {
+            "name": "FragebogenskalenElement",
+            "module": "webcomponents/fragebogenskalen.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-fragebogenskalen",
+          "declaration": {
+            "name": "FragebogenskalenElement",
+            "module": "webcomponents/fragebogenskalen.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/aufgabenbrowser.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "AufgabenbrowserElement",
+          "tagName": "tba3-aufgabenbrowser",
+          "customElement": true,
+          "summary": "Aufgabenbrowser",
+          "description": "Aufgabenbrowser — Aufgaben suchen, ansehen, sammeln und zuweisen — die Aufgabe selbst statt nur ihrer Kennung. Erst damit lässt sich prüfen, ob eine auffällige Lösungshäufigkeit am Können oder an der Aufgabe lag. — Daten aus: Aufgabenkatalog mit Inhalt von außen, Lösungshäufigkeit aus /items",
+          "members": [
+            {
+              "kind": "field",
+              "name": "titel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "aufgaben",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "[{ id, titel, text?, fach?, stufe?, bereich?, loesungshaeufigkeit? }]"
+            },
+            {
+              "kind": "field",
+              "name": "sammlung",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "description": "Kennungen der gesammelten Aufgaben."
+            }
+          ],
+          "events": [
+            {
+              "name": "aufgabe-gewaehlt",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "sammlung-geaendert",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-text-invers",
+              "description": "Vorgabe hell: #ffffff, dunkel: #16181d"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AufgabenbrowserElement",
+          "declaration": {
+            "name": "AufgabenbrowserElement",
+            "module": "webcomponents/aufgabenbrowser.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-aufgabenbrowser",
+          "declaration": {
+            "name": "AufgabenbrowserElement",
+            "module": "webcomponents/aufgabenbrowser.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "webcomponents/aufgabenvorschau.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "AufgabenvorschauElement",
+          "tagName": "tba3-aufgabenvorschau",
+          "customElement": true,
+          "summary": "Aufgabenvorschau",
+          "description": "Aufgabenvorschau — Die Aufgabe selbst in einem Überlagerungsfenster, aus der Tabelle heraus geöffnet. Ohne sie ist eine auffällige Lösungshäufigkeit eine Zahl, über die sich nicht entscheiden lässt, ob sie am Können lag oder an der Aufgabe. — Daten aus: Aufgabeninhalt von außen, Lösungshäufigkeit aus /items",
+          "members": [
+            {
+              "kind": "field",
+              "name": "aufgabe",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "null",
+              "description": "{ id, titel, text?, bild?, bildText?, stufe?, loesungshaeufigkeit?, erwartet? }"
+            },
+            {
+              "kind": "field",
+              "name": "offen",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "eingebettet",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "true zeigt die Aufgabe an Ort und Stelle statt als Überlagerung, etwa in einer Übersicht."
+            }
+          ],
+          "events": [
+            {
+              "name": "geschlossen",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--tba3-schrift",
+              "description": "Vorgabe: system-ui, sans-serif"
+            },
+            {
+              "name": "--tba3-schrift-groesse",
+              "description": "Vorgabe: 13px"
+            },
+            {
+              "name": "--tba3-farbe-grund",
+              "description": "Vorgabe: transparent"
+            },
+            {
+              "name": "--tba3-farbe-linie",
+              "description": "Vorgabe hell: #e0e0e0, dunkel: #3a3f48"
+            },
+            {
+              "name": "--tba3-farbe-text",
+              "description": "Vorgabe hell: #1a1a1a, dunkel: #f1f3f5"
+            },
+            {
+              "name": "--tba3-farbe-text-gedaempft",
+              "description": "Vorgabe hell: #6b6b6b, dunkel: #a4aab4"
+            },
+            {
+              "name": "--tba3-farbe-marke",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-farbe-fokus",
+              "description": "Vorgabe hell: #3b5bdb, dunkel: #8aa3ff"
+            },
+            {
+              "name": "--tba3-radius",
+              "description": "Vorgabe: 4px"
+            },
+            {
+              "name": "--tba3-abstand",
+              "description": "Vorgabe: 8px"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AufgabenvorschauElement",
+          "declaration": {
+            "name": "AufgabenvorschauElement",
+            "module": "webcomponents/aufgabenvorschau.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "tba3-aufgabenvorschau",
+          "declaration": {
+            "name": "AufgabenvorschauElement",
+            "module": "webcomponents/aufgabenvorschau.js"
+          }
+        }
+      ]
     }
   ]
 }
